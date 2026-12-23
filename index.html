@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a2b">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Edimburgo, itinerario</title>
 <meta name="claude:search" content="Guida interattiva a un viaggio di sei giorni a Edimburgo a Capodanno: programma ora per ora con tappe fisse e tappe a scelta suggerite in base a vicinanza, luce e chiusure, festa di Hogmanay e gita nelle Highlands. Raccolta di luoghi illustrati con voti a stelle, schede al tocco e anteprime al passaggio del mouse, lista di locali dove mangiare e link a Google Maps. Stile scozzese con tartan e colori dell'erica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f9,#0e1424);--card:light-dark(#fff,#161e33);--ink:light-dark(#16192b,#eceaf3);--mute:light-dark(#5d6178,#a3a6bd);--line:light-dark(#e3e1ea,#262f4a);--navy:#13294b;--heather:#7b3f7c;--thistle:light-dark(#7b3f7c,#c99bd0);--moss:#3f6b4a;--red:#a8262e;--map:light-dark(#eef0f5,#121a2d)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#0f1611);--card:light-dark(#fffdf7,#18221b);--ink:light-dark(#1c2a21,#efe9d8);--mute:light-dark(#5e6b60,#a9b3a6);--line:light-dark(#e4dccb,#2a3a2f);--navy:#1e3a2b;--heather:#2f5a3f;--thistle:light-dark(#1e3a2b,#e6d9b0);--gold:light-dark(#8a5a12,#e0b85a);--moss:#3f6b4a;--red:#a8262e;--map:light-dark(#efeadc,#141d17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
@@ -21,22 +24,55 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <link rel="stylesheet" href="lib/leaflet.css">
 <script src="lib/leaflet.js"></script>
-<style>.lpin span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #fff;color:#fff;font:800 13px "Alegreya Sans",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}.lpin{background:none;border:none}.mapc svg{display:block;width:100%;height:auto}.gmwarn{background:#a8262e;color:#fff;padding:10px 16px;font-weight:700}</style>
+<style>.lpin span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #fff;color:#fff;font:800 13px "Alegreya Sans",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}.lpin{background:none;border:none}.mapc svg{display:block;width:100%;height:auto}.card[hidden]{display:none!important}
+.sunbar{margin:10px 0 4px;max-width:520px}
+.sb{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#1e3a2b,#2c4a37);overflow:hidden}
+.sb .day{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#f3c76b,#ffe7a3 50%,#f3b45b);border-radius:999px}
+.sb i{position:absolute;top:1px;width:3px;height:10px;margin-left:-1px;border-radius:2px;background:rgba(255,255,255,.85)}
+.sb i.ok{background:#3f6b4a}.sb i.bad{background:#a8262e}
+.sl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.ibox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ibox h3{font-size:18px;margin:0 0 6px;color:var(--heather)}
+.ibox p{margin:6px 0;font-size:15px}
+.ibox.emerg{border-color:#a8262e}.ibox.emerg h3{color:#a8262e}
+.offl{background:light-dark(#eef4ef,#16241d);border:1px dashed var(--moss);border-radius:8px;padding:12px 16px;margin-top:8px}
+.offl p{margin:4px 0 10px;font-size:15px}
+body.isoff::after{content:"Sei offline: mappe illustrate";position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:#a8262e;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tl li.slot{padding-right:0}
+.tl .sn{margin:2px 0 8px;font-size:15px;opacity:.8}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 12px 6px 0}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 80%;max-width:320px;scroll-snap-align:start;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.car[data-n="1"] .cc{flex-basis:100%;max-width:none}
+.cc.alt{background:light-dark(#f7f8fa,#1d2229);border-style:dashed}
+.cc.empty{flex-basis:100%;border-style:dashed;background:transparent;padding:12px}
+.cc .cth,.cc svg.cth{width:56px;height:56px;flex:0 0 56px;border-radius:6px;object-fit:cover}
+.cc .cb{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.cc .cn{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--moss)}
+.cc.alt .cn{color:#6b7f93}
+.cc .ct{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .mini{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slotfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-right:12px}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--moss)}
+.tl li .pick.sm{margin-top:6px}.qbox{width:100%;max-width:420px;min-height:44px;margin:8px 12px 8px 0;padding:0 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:var(--card,#fff);color:inherit}.gmwarn{background:#a8262e;color:#fff;padding:10px 16px;font-weight:700}</style>
 </head>
 <body>
 
 <style>
-.tartan{background-color:var(--navy);background-image:repeating-linear-gradient(90deg,rgba(63,107,74,.55) 0 22px,transparent 22px 60px,rgba(168,38,46,.5) 60px 64px,transparent 64px 96px),repeating-linear-gradient(0deg,rgba(63,107,74,.55) 0 22px,transparent 22px 60px,rgba(168,38,46,.5) 60px 64px,transparent 64px 96px)}
-header{color:#fff}
-.hero{background:linear-gradient(180deg,rgba(19,41,75,.55),rgba(19,41,75,.92));padding:26px 0 18px}
+.tartan{background-color:#1e3a2b;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 26px,transparent 26px 58px,rgba(201,162,39,.55) 58px 60px,transparent 60px 92px,rgba(168,38,46,.45) 92px 96px,transparent 96px 120px),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 26px,transparent 26px 58px,rgba(201,162,39,.55) 58px 60px,transparent 60px 92px,rgba(168,38,46,.45) 92px 96px,transparent 96px 120px)}
+header{color:#f4ecd6}
+.hero{background:linear-gradient(180deg,rgba(20,45,32,.45),rgba(20,45,32,.9));padding:26px 0 18px}
 header h1{font-size:clamp(32px,6vw,50px)}
-header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
+header p{margin:8px 0 0;color:#e6dfc8;max-width:62ch}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scroll-snap-type:x mandatory}
 .chip{flex:0 0 132px;scroll-snap-align:start;text-align:left;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:10px 12px;min-height:64px}
 .chip b{display:block;font-size:19px}
-.chip span{font-size:14px;color:#dcd8ea}
-.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
-.chip[aria-pressed=true] span{color:var(--heather)}
+.chip span{font-size:14px;color:#e6dfc8}
+.chip[aria-pressed=true]{background:#f4ecd6;color:#1e3a2b;border-color:#f4ecd6}
+.chip[aria-pressed=true] span{color:#8a5a12}
 </style>
 <header class="tartan">
   <div class="hero">
@@ -64,7 +100,7 @@ header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
 .tl li{position:relative;padding:0 0 16px 22px}
 .tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--heather)}
 .tl li.go::before{background:var(--heather)}
-.tl time{font-weight:800;color:var(--thistle);font-variant-numeric:tabular-nums}
+.tl time{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .tl h3{display:inline;font-size:18px;margin-left:8px}
 .tl p{margin:2px 0 0;color:var(--mute);font-size:16px}
 .dur{display:inline-block;margin:4px 0 0;font-size:14px;font-weight:700;color:var(--moss);background:light-dark(#e8f0ea,#1c2b24);border-radius:4px;padding:1px 8px}
@@ -77,7 +113,7 @@ header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
 .badge.m{background:#c08a12}
 .tl li.meal{background:light-dark(#fbf5e8,#2a2416);border-color:#c08a12}
 .tl li.meal .pick{border-color:#c08a12;color:#9a6c0c}
-.tl li.fix::before{background:var(--heather);box-shadow:0 0 0 4px light-dark(#efe2f0,#2c2340)}
+.tl li.fix::before{background:var(--heather);box-shadow:0 0 0 4px light-dark(#e3ecdf,#1f3326)}
 .tl li.slot{background:light-dark(#f1f5f2,#16241d);border:1px dashed var(--moss);border-radius:8px;padding:10px 12px 12px 22px;margin:0 0 16px 10px}
 .tl li.slot::before{left:-19px;border-color:var(--moss);border-style:dashed}
 .free{font-weight:800;margin-left:8px;color:var(--mute)}
@@ -108,15 +144,15 @@ header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
 <style>
 .vnav{position:sticky;top:0;z-index:30;background:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .vnav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
-.vb{flex:1 0 auto;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:800;font-size:16px}
-.vb[aria-pressed=true]{background:#fff;color:var(--navy)}
+.vb{flex:1 0 auto;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid rgba(244,236,214,.3);background:transparent;color:#f4ecd6;font-weight:800;font-size:16px}
+.vb[aria-pressed=true]{background:#f4ecd6;color:#1e3a2b;border-color:#f4ecd6}
 [data-view][hidden]{display:none!important}
 </style>
-<nav class="vnav" aria-label="Sezioni"><div class="wrap"><button class="vb" data-v="itinerario">Itinerario</button><button class="vb" data-v="luoghi">Luoghi</button><button class="vb" data-v="mangiare">Dove mangiare</button></div></nav>
+<nav class="vnav" aria-label="Sezioni"><div class="wrap"><button class="vb" data-v="itinerario">Itinerario</button><button class="vb" data-v="luoghi">Luoghi</button><button class="vb" data-v="mangiare">Dove mangiare</button><button class="vb" data-v="info">Info utili</button></div></nav>
 <main class="wrap" data-view="itinerario">
   <section class="day" id="day" aria-live="polite">
     <div class="dhead">
-      <div><h2 id="dt"></h2><p id="ds"></p></div>
+      <div><h2 id="dt"></h2><p id="ds"></p><div id="sun"></div></div>
       <a class="btn" id="gm" href="#" hidden>Percorso in Google Maps</a>
     </div>
     <div class="opts" id="opts"></div>
@@ -131,7 +167,11 @@ header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
 .lib{padding:28px 0 8px}
 .lib h2{font-size:clamp(28px,4.5vw,40px);color:var(--thistle)}
 .lib>p{margin:6px 0 0;color:var(--mute);max-width:64ch}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.filters{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.filters::-webkit-scrollbar{display:none}
+.filters .opt{flex:0 0 auto;white-space:nowrap;border-radius:999px;min-height:40px;padding:0 16px;font-size:15px;scroll-snap-align:start;transition:background .15s,color .15s}
+.filters .opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.inprog{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--moss);color:#fff;font-size:13px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(19,41,75,.08)}
 .card svg{display:block;width:100%;height:auto}
@@ -147,7 +187,7 @@ img.th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:
 .card div{padding:12px 14px 14px}
 .card h3{font-size:20px}
 .card p{margin:4px 0 0;font-size:15.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--thistle);margin-bottom:2px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:2px}
 .rt{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin:8px 0 0;font-size:13.5px}
 .rt dt{color:var(--mute)}.rt dd{margin:0;color:#c08a12;letter-spacing:1px}
 .rt.big{font-size:16px;margin-top:12px}
@@ -163,18 +203,34 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:
 .zone{color:var(--mute);font-size:13.5px}
 .edit{margin:28px 0 0;background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px}
 .edit h2{font-size:26px}
-.edit p{margin:6px 0 0;color:#dcd8ea;max-width:70ch}
+.edit p{margin:6px 0 0;color:#e6dfc8;max-width:70ch}
 </style>
 <section class="wrap lib" data-view="luoghi">
   <h2>Luoghi</h2>
   <p>Tutti i posti del viaggio più qualche alternativa per il giorno libero. Tocca una scheda per la descrizione completa e le informazioni pratiche.</p>
   <p class="legend">Voti da 1 a 5: <b>Bellezza</b> quanto colpisce; <b>Imperdibile</b> se è da fare per forza (5) o solo se avanza tempo (1); <b>Harry Potter</b> il legame con la saga; <b>Adatto a gennaio</b> se regge buio, pioggia e chiusure festive; <b>Facile per il ginocchio</b> 5 se è piano, 1 se ci sono salite o scale vere.</p>
   <div class="filters" id="filters"></div>
-  <label class="sortl">Ordina per <select id="sort"><option value="imp">Imperdibile</option><option value="bel">Bellezza</option><option value="hp">Harry Potter</option><option value="win">Adatto a gennaio</option><option value="knee">Facile per il ginocchio</option><option value="none">Ordine della lista</option></select></label>
+  <input id="qlib" class="qbox" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo">
+  <label class="sortl">Ordina per <select id="sort"><option value="az">Ordine alfabetico</option><option value="imp">Imperdibile</option><option value="bel">Bellezza</option><option value="hp">Harry Potter</option><option value="win">Adatto a gennaio</option><option value="knee">Facile per il ginocchio</option><option value="none">Ordine della lista</option></select></label>
   <div class="cards" id="cards"></div>
   <div class="edit">
     <h2>Cambiare il programma</h2>
     <p>Dimmelo a voce o in chat, per esempio “sposta Holyrood al 4” o “aggiungi il Camera Obscura il 1° pomeriggio”: aggiorno io questa pagina, così la versione è una sola anche per gli altri. Le foto sono quelle raccolte da Giordano: nella scheda di ogni luogo si scorrono tutte.</p>
+  </div>
+</section>
+
+<section class="wrap lib info" data-view="info">
+  <h2>Info utili</h2>
+  <div class="offl" id="offl"><b>Usarla senza internet</b><p>Sulla pagina pubblicata su GitHub, tocca qui col wifi: salvo testi e foto sul telefono e poi funziona anche offline (le mappe diventano quelle illustrate).</p><button class="btn" id="dl">Scarica tutto per l'offline</button> <span id="dlst" class="mini"></span></div>
+  <div class="igrid">
+   <div class="ibox"><h3>Casa</h3><p><b>Milligan Road, EH16 4ZD</b><br>Zona The Wisp, circa 8 km dal centro.</p><p>Check-in <b>31/12 dalle 16:00</b> · check-out <b>5/1 entro le 11:00</b>. Chiavi in cassaforte: il codice lo manda l'host.</p><div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Milligan%20Road%2C%20EH16%204ZD%2C%20Edinburgh&travelmode=transit">Portami a casa</a><a class="ghost" href="tel:+441316776626">Chiama l'host</a></div><p class="mini">Host: +44 131 677 6626, oppure messaggio da Booking.</p></div>
+   <div class="ibox"><h3>Bus</h3><p><b>Linea 14</b>: fermata Milligan Drive ↔ South Bridge, circa 20 minuti, di giorno ogni 15 minuti circa.</p><p>Si paga col contactless a bordo (carta o telefono): avvicinate ognuno la propria carta, il sistema applica il tetto giornaliero.</p><p>Notte del 31: dalle 18 c'è il biglietto Hogmanay di Lothian; per il ritorno dopo la festa c'è la linea notturna verso Greendykes. Controllate l'app <b>Lothian Buses</b> per orari e ultime corse.</p></div>
+   <div class="ibox"><h3>Voli</h3><p><b>Andata FR5590</b> · gio 31/12<br>Ciampino 11:40 → Edimburgo 13:50 (ora UK)</p><p><b>Ritorno FR5739</b> · mar 5/1<br>Edimburgo 09:05 → Ciampino 13:05<br>Taxi <b>da prenotare</b>: partenza da casa alle 06:00.</p><p class="mini">Serve il passaporto e l'ETA UK di ognuno: senza non si imbarca.</p></div>
+   <div class="ibox"><h3>Hogmanay Street Party</h3><p>Princes Street · cancelli dalle <b>20:00</b>, ultimo ingresso <b>23:00</b>, fuochi a mezzanotte, fine verso le 00:50.</p><p>Biglietto QR scaricato sul telefono prima (lì internet va male). Si entra tutti insieme dallo stesso cancello. Niente ombrelli né vetro, borse al massimo A3, chi esce non rientra.</p></div>
+   <div class="ibox"><h3>Gita del 2 gennaio</h3><p>Ritrovo al <b>190 High Street</b> (Royal Mile). L'orario esatto è sul biglietto: arrivate 10 minuti prima. Il 2 gennaio i bus hanno l'orario festivo.</p></div>
+   <div class="ibox emerg"><h3>Emergenze</h3><p><a href="tel:999"><b>999</b></a> (o 112): ambulanza, polizia, vigili del fuoco.<br><a href="tel:111"><b>111</b></a>: NHS, problemi di salute non urgenti.</p><p>Consolato Generale d'Italia: 32 Melville Street, Edimburgo.</p></div>
+   <div class="ibox"><h3>Da sapere</h3><p><b>Ora</b>: un'ora indietro rispetto all'Italia.<br><b>Prese</b>: tipo G, serve l'adattatore.<br><b>Soldi</b>: sterline, la carta si usa quasi ovunque.<br><b>Luce</b>: fa buio verso le 15:50, alba verso le 8:45.</p></div>
+   <div class="ibox"><h3>Parcheggio a Ciampino</h3><p>Parking Blu · Via di Fioranello 159/A, Roma<br><a href="tel:+390671353269">06 71353269</a> · navetta per l'aeroporto 24 ore.<br>Consegnate il riepilogo stampato con l'auto.</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Parking%20Blu%20Ciampino%2C%20Via%20di%20Fioranello%20159%2FA%2C%2000134%20Roma">Apri in Google Maps</a></div></div>
   </div>
 </section>
 
@@ -183,7 +239,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:
   <p>I locali della lista della vostra amica, controllati uno per uno, più qualche correzione. Tocca una scheda per i dettagli, Maps e foto.</p>
   <p class="legend">Voti da 1 a 5: <b>Bellezza del locale</b> quanto è bello l'ambiente; <b>Imperdibile</b> se vale il viaggio; <b>Costo</b> la spesa indicativa a persona in sterline; <b>Velocità</b> 5 se si prende al volo, 1 se è una cena lunga o c'è coda; <b>Adatto a 6 persone</b> se è facile trovare posto per tutti.</p>
   <div class="filters" id="ffilters"></div>
-  <label class="sortl">Ordina per <select id="fsort"><option value="imp">Imperdibile</option><option value="bel">Bellezza del locale</option><option value="cheap">Più economici</option><option value="fast">Più veloci</option><option value="group">Adatti a 6 persone</option></select></label>
+  <input id="qfood" class="qbox" type="search" placeholder="Cerca un locale, una zona o un piatto" aria-label="Cerca un locale">
+  <label class="sortl">Ordina per <select id="fsort"><option value="az">Ordine alfabetico</option><option value="imp">Imperdibile</option><option value="bel">Bellezza del locale</option><option value="cheap">Più economici</option><option value="fast">Più veloci</option><option value="group">Adatti a 6 persone</option></select></label>
   <div id="fmap"></div>
   <div class="cards" id="fcards" style="margin-top:16px"></div>
 </section>
@@ -199,8 +256,8 @@ dialog svg{display:block;width:100%;height:auto}
 .dl .knee{color:#b45309;font-size:16px}
 .dl .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .ghost{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
-footer{margin-top:32px;color:#dcd8ea;font-size:14px}
-footer .wrap{padding:18px 16px;background:rgba(19,41,75,.9)}
+footer{margin-top:32px;color:#e6dfc8;font-size:14px}
+footer .wrap{padding:18px 16px;background:rgba(20,45,32,.92)}
 </style>
 <dialog id="dlg" aria-labelledby="dlh"><div id="dlb"></div></dialog>
 <div id="hov" hidden></div>
@@ -423,6 +480,22 @@ const OUT = new Set(["calton","dean","ross","circus","vennel","grassmarket","pot
 const mins = t => { const [h,m]=t.replace("~","").split(":").map(Number); return h*60+m; };
 const walk = (a,b) => { if(!a||!b) return 0; const r=6371,t=Math.PI/180,dl=(b.lng-a.lng)*t,dp=(b.lat-a.lat)*t; const h=Math.sin(dp/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dl/2)**2; return Math.round(2*r*Math.asin(Math.sqrt(h))*1.3/4.5*60); };
 const durMin = t => { if(!t) return 30; const n=parseFloat(t.replace(",",".")); if(/or[ae]/.test(t)) return n*60+(/e 30/.test(t)?30:0); return n||30; };
+const FXK = (d,id) => "fx:"+d.k+":"+id;
+const TL = (d, tl) => (tl||[]).map(e=>{ if(Array.isArray(e)&&P[e[1]]){ const v=st.pick[FXK(d,e[1])]; const c=[...e]; c.orig=e[1]; if(v&&P[v]) c[1]=v; return c; } return e; });
+function PLANNED(){ const b=new Set(); Dy.forEach(d=>{ const tls=d.opt?Object.values(d.opt).map(o=>o.tl):[d.tl]; tls.forEach(tl=>{ let prev=null; const used=new Set(); TL(d,tl).forEach(e=>{ if(Array.isArray(e)){ if(P[e[1]]){ b.add(e[1]); prev=P[e[1]]; used.add(e[1]); } } else if(e&&e.slot){ const v=st.pick[e.slot] ?? rank(e,d.k,prev,used).find(x=>!x.closed&&!x.used)?.id; if(P[v]){ b.add(v); used.add(v); prev=P[v]; } } }); }); }); return b; }
+function extrasPlan(){ const out={}, shown=new Set(); Dy.forEach(d=>{ if(d.opt) return; let prev=null; const used=new Set(); TL(d,d.tl).forEach(e=>{ if(Array.isArray(e)){ if(P[e[1]]){ prev=P[e[1]]; used.add(e[1]); } return; } if(e&&e.slot){ const v=st.pick[e.slot] ?? rank(e,d.k,prev,used).find(x=>!x.closed&&!x.used)?.id; if(P[v]){ used.add(v); prev=P[v]; const ex=extrasFor(e,d.k,v,used,shown); ex.forEach(x=>x&&shown.add(x)); out[e.slot]=ex; } else out[e.slot]=[null,null]; } }); }); return out; }
+function extrasFor(slot, day, main, used, shown){
+ const stored = (st.extra[slot.slot]||[]);
+ const base = P[main] || null;
+ const pool = new Set(slot.c);
+ if (base) Object.keys(P).forEach(id=>{ if(P[id].c!=="none"&&P[id].c!=="high"&&walk(base,P[id])<=12) pool.add(id); });
+ const busy = PLANNED();
+ const evening = mins(slot.from) >= 17*60;
+ const ranked = rank({...slot, c:[...pool]}, day, base, used).filter(x=>!x.closed&&!x.used&&x.id!==main&&!shown.has(x.id)&&!busy.has(x.id)&&(evening||x.id!=="magic")&&x.r[4]>1);
+ const out=[]; const taken=new Set([main]);
+ for (let i=0;i<2;i++){ const v=stored[i]; if(v==="none"){ out.push(null); continue; } if(v&&P[v]&&!taken.has(v)){ out.push(v); taken.add(v); continue; } const a=ranked.find(x=>!taken.has(x.id)&&!stored.includes(x.id)); if(a){ out.push(a.id); taken.add(a.id); } else out.push(null); }
+ return out;
+}
 const OTHER = (day) => { const o=new Set(); Dy.forEach(d=>{ if(d.k===day||!d.tl) return; d.tl.forEach(e=>{ if(!Array.isArray(e)&&e.slot&&st.pick[e.slot]&&st.pick[e.slot]!=="none") o.add(st.pick[e.slot]); if(!Array.isArray(e)&&e.slot&&!(e.slot in st.pick)&&e.c.length) o.add(e.c[0]); }); }); return o; };
 function rank(slot, day, prev, used){
  const other = OTHER(day);
@@ -435,7 +508,7 @@ function rank(slot, day, prev, used){
 }
 function mealPlan(){
  const out={}, used=new Set();
- Dy.forEach(d=>{ const tl=d.opt?d.opt[st.opt].tl:d.tl; let prev=null;
+ Dy.forEach(d=>{ const tl=TL(d, d.opt?d.opt[st.opt].tl:d.tl); let prev=null;
   tl.forEach(e=>{ if(Array.isArray(e)){ if(P[e[1]]) prev=P[e[1]]; return; }
    if(e.slot){ const v=st.pick[e.slot] ?? e.c[0]; if(P[v]) prev=P[v]; return; }
    if(e.meal){ const v = e.meal in st.pick ? st.pick[e.meal] : frank(e,d.k,prev,used).find(x=>!x.closed)?.id; out[e.meal]=v; if(FD[v]){ used.add(v); prev=FD[v]; } }
@@ -600,12 +673,12 @@ const Dy = [
       ["13:45","britannia","Ultimo ingresso alle 15: non arrivate dopo le 14.","1 ora e 45","",1],
       {slot:"4b",from:"15:35",to:"16:30",c:["shore"],note:"A Leith, al tramonto"},
       {slot:"4c",from:"17:00",to:"18:30",c:["camera","whisky","writers","marykings"],note:"Rientro in centro, al coperto"},
-      {meal:"m4c",k:"cen",from:"19:00",to:"20:30",note:"Ultima sera: poi valigie e taxi prenotato per le 6"}],
+      {meal:"m4c",k:"cen",from:"19:00",to:"20:30",note:"Ultima sera: poi valigie. Taxi per le 6 da prenotare prima"}],
   tips:["Se la gita salta per il meteo, questo giorno fa da riserva.","Britannia e Holyrood si prenotano online e costano meno."]},
  {k:"5",chip:"Mar 5",sub:"Rientro",t:"5 gennaio, rientro",
   d:"Sveglia presto, volo alle 9:05 e auto da Ciampino a casa.",
   tl:[["05:15","Sveglia e check-out","Lasciate la casa in ordine e le chiavi come indicato."],
-      ["06:00","Taxi per l'aeroporto","Prenotato la sera prima: due auto o un XL, circa 30–35 minuti."],
+      ["06:00","Taxi per l'aeroporto","Da prenotare con qualche giorno di anticipo: due auto o un XL per sei con valigie, circa 30–35 minuti."],
       ["06:45","In aeroporto","Controlli: al mattino presto a Edimburgo c'è spesso coda."],
       ["09:05","Volo per Roma Ciampino","Circa 3 ore."],
       ["13:05","Atterraggio a Ciampino","Ora italiana."],
@@ -616,7 +689,7 @@ const Dy = [
   tips:["Chi guida al ritorno ha dormito poco: fate i cambi.","Tenete documenti e carte d'imbarco a portata di mano già dalla sera prima."]}
 ];
 
-let st = {day:"31",opt:"A",cat:"all",sort:"imp",pick:{},view:"itinerario",fmeal:"all",fsort:"imp"};
+let st = {day:"31",opt:"A",cat:"all",sort:"imp",pick:{},extra:{},view:"itinerario",fmeal:"all",fsort:"imp"};
 try { const s = JSON.parse(localStorage.getItem("edi2")||"null"); if (s) st = Object.assign(st,s); } catch(e) {}
 const save = () => { try { localStorage.setItem("edi2", JSON.stringify(st)); } catch(e) {} };
 const $ = i => document.getElementById(i);
@@ -753,24 +826,25 @@ if (GMAPS_KEY) {
 function gmMount(el, s){
  el.innerHTML=""; el.style.height="420px";
  const g=google.maps, m=new g.Map(el,{gestureHandling:"cooperative",mapTypeControl:false,streetViewControl:true,fullscreenControl:true,clickableIcons:true});
- const b=new g.LatLngBounds(); s.pts.forEach(p=>b.extend({lat:p.lat,lng:p.lng}));
+ const b=new g.LatLngBounds(); s.pts.filter(p=>!p.home).forEach(p=>b.extend({lat:p.lat,lng:p.lng}));
  if (s.pts.length===1){ m.setCenter({lat:s.pts[0].lat,lng:s.pts[0].lng}); m.setZoom(15); } else m.fitBounds(b,40);
- if (s.line && s.pts.length>1) new g.Polyline({map:m,path:s.pts.filter(p=>!p.home).map(p=>({lat:p.lat,lng:p.lng})),strokeColor:"#a8262e",strokeOpacity:s.big?0.9:0,strokeWeight:4,icons:s.big?[]:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#a8262e",scale:3},offset:"0",repeat:"14px"}]});
- s.pts.forEach(p=>{ const mk=new g.Marker({map:m,position:{lat:p.lat,lng:p.lng},title:p.name,label:p.label?{text:String(p.label),color:"#ffffff",fontWeight:"800",fontSize:"13px"}:null,icon:{path:g.SymbolPath.CIRCLE,scale:p.small?7:13,fillColor:p.color,fillOpacity:1,strokeColor:"#ffffff",strokeWeight:2.5}}); mk.addListener("click",()=>open(p.id)); });
+ if (s.line && s.pts.length>1) new g.Polyline({map:m,path:s.pts.filter(p=>!p.home&&!p.extra).map(p=>({lat:p.lat,lng:p.lng})),strokeColor:"#a8262e",strokeOpacity:s.big?0.9:0,strokeWeight:4,icons:s.big?[]:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#a8262e",scale:3},offset:"0",repeat:"14px"}]});
+ s.pts.forEach(p=>{ const mk=new g.Marker({map:m,position:{lat:p.lat,lng:p.lng},title:p.name,label:p.label?{text:String(p.label),color:"#ffffff",fontWeight:"800",fontSize:p.mid?"10px":"13px"}:null,icon:{path:g.SymbolPath.CIRCLE,scale:p.small?7:p.mid?10:13,fillColor:p.color,fillOpacity:1,strokeColor:"#ffffff",strokeWeight:2.5}}); mk.addListener("click",()=>open(p.id)); });
 }
 function mapView(spec){
- const pr = proj(spec.pts, spec.big ? 0.8 : (spec.min||0.016)), xy = spec.pts.map(pr);
+ const core = spec.pts.filter(p=>!p.home); const pr = proj(core.length?core:spec.pts, spec.big ? 0.8 : (spec.min||0.016)), xy = spec.pts.map(pr);
+ spec.pts.forEach((q,i)=>{ if(!q.home) return; const [x,y]=xy[i]; if(x<18||x>582||y<18||y>402){ xy[i]=[Math.max(20,Math.min(580,x)),Math.max(20,Math.min(400,y))]; q.tag="Casa (fuori mappa)"; } });
  let h = baseSVG(pr, spec.big);
- const lxy = xy.filter((p,i)=>!spec.pts[i].home);
+ const lxy = xy.filter((p,i)=>!spec.pts[i].home&&!spec.pts[i].extra);
  if (spec.line && lxy.length>1) h += `<polyline points="${lxy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/><polyline points="${lxy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#a8262e" stroke-width="3.5" stroke-dasharray="${spec.big?"none":"8 6"}" stroke-linejoin="round" stroke-linecap="round"/>`;
- const P2 = xy.map(p=>[p[0],p[1]]), R = spec.pts.map(q=>q.small?8:14);
+ const P2 = xy.map(p=>[p[0],p[1]]), R = spec.pts.map(q=>q.small?8:q.mid?11:14);
  for (let it=0; it<60; it++) for (let i=0;i<P2.length;i++) for (let j=i+1;j<P2.length;j++){ const dx=P2[j][0]-P2[i][0], dy=P2[j][1]-P2[i][1], dd=Math.hypot(dx,dy)||0.01, min=R[i]+R[j]+3; if(dd<min){ const f=(min-dd)/2, ux=dx/dd||1, uy=dy/dd; P2[i][0]-=ux*f; P2[i][1]-=uy*f; P2[j][0]+=ux*f; P2[j][1]+=uy*f; } }
  const boxes = P2.map((p,i)=>[p[0]-R[i],p[1]-R[i],p[0]+R[i],p[1]+R[i]]);
  const hit = b => b[0]<4||b[2]>596||b[1]<4||b[3]>416||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
  let pins="", tags="";
  P2.forEach((p,i)=>{ const q=spec.pts[i], o=xy[i];
   if (Math.hypot(p[0]-o[0],p[1]-o[1])>5) pins += `<line x1="${o[0]}" y1="${o[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${q.color}" stroke-width="1.5"/><circle cx="${o[0]}" cy="${o[1]}" r="2.5" fill="${q.color}"/>`;
-  pins += `<g class="pin" data-id="${q.id}" style="cursor:pointer"><title>${q.name}</title><circle cx="${p[0]}" cy="${p[1]+2}" r="${R[i]}" fill="#000" opacity=".2"/><circle cx="${p[0]}" cy="${p[1]}" r="${R[i]}" fill="${q.color}" stroke="#fff" stroke-width="2.5"/>${q.label?`<text x="${p[0]}" y="${p[1]+4.5}" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">${q.label}</text>`:""}</g>`;
+  pins += `<g class="pin" data-id="${q.id}" style="cursor:pointer"><title>${q.name}</title><circle cx="${p[0]}" cy="${p[1]+2}" r="${R[i]}" fill="#000" opacity=".2"/><circle cx="${p[0]}" cy="${p[1]}" r="${R[i]}" fill="${q.color}" stroke="#fff" stroke-width="2.5"/>${q.label?`<text x="${p[0]}" y="${p[1]+(q.mid?3.5:4.5)}" font-size="${q.mid?10:13}" font-weight="800" text-anchor="middle" fill="#fff">${q.label}</text>`:""}</g>`;
   if (q.tag && !spec.big){ const w=q.tag.length*6.3+4, hh=15;
    for (const [dx,dy,anc] of [[R[i]+4,0,"start"],[-R[i]-4,0,"end"],[0,-R[i]-10,"middle"],[0,R[i]+12,"middle"]]){
     const x0 = anc==="start"?p[0]+dx: anc==="end"?p[0]+dx-w : p[0]-w/2, y0=p[1]+dy-hh/2-1, bx=[x0,y0,x0+w,y0+hh];
@@ -789,53 +863,71 @@ function mountMaps(){
  q.forEach(s=>{ try{ const el=document.getElementById(s.id); if(!el) return; el.innerHTML=""; el.style.height="420px";
   const m=L.map(el,{scrollWheelZoom:false}); LMAPS.push(m);
   L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
-  const ll=s.pts.map(p=>[p.lat,p.lng]);
+  const ll=s.pts.filter(p=>!p.home).map(p=>[p.lat,p.lng]);
   if (ll.length===1) m.setView(ll[0],15); else m.fitBounds(ll,{padding:[36,36]});
-  const lll=s.pts.filter(p=>!p.home).map(p=>[p.lat,p.lng]);
+  const lll=s.pts.filter(p=>!p.home&&!p.extra).map(p=>[p.lat,p.lng]);
   if (s.line && lll.length>1) L.polyline(lll,{color:"#a8262e",weight:4,dashArray:s.big?null:"8 8"}).addTo(m);
-  s.pts.forEach(p=>L.marker([p.lat,p.lng],{title:p.name,icon:L.divIcon({className:"lpin",html:`<span style="background:${p.color};width:${p.small?16:28}px;height:${p.small?16:28}px">${p.label||""}</span>`,iconSize:[p.small?16:28,p.small?16:28]})}).on("click",()=>open(p.id)).addTo(m));
+  s.pts.forEach(p=>L.marker([p.lat,p.lng],{title:p.name,icon:L.divIcon({className:"lpin",html:`<span style="background:${p.color};width:${p.small?16:p.mid?22:28}px;height:${p.small?16:p.mid?22:28}px;font-size:${p.mid?10:13}px">${p.label||""}</span>`,iconSize:[p.small?16:p.mid?22:28,p.small?16:p.mid?22:28]})}).on("click",()=>open(p.id)).addTo(m));
  }catch(e){ console.warn("mappa",e); } });
 }
 (function(){ try{ const i=new Image(); i.onload=()=>{ LEAF=true; if(!GM) draw(); }; i.src="https://a.basemaps.cartocdn.com/rastertiles/voyager/12/2014/1271.png"; }catch(e){} })();
-function map(route){
+function map(route, EXM={}){
  const big = route.some(id=>P[id].c==="high");
- const pts = route.map((id,i)=>({id,lat:P[id].lat,lng:P[id].lng,name:P[id].n,label:i+1,color:"#13294b",tag:P[id].n.length<22?P[id].n:P[id].n.slice(0,20)+"…"}));
+ const T = n => n.length<22?n:n.slice(0,20)+"…";
+ const pts = [];
+ route.forEach((id,i)=>{ pts.push({id,lat:P[id].lat,lng:P[id].lng,name:P[id].n,label:i+1,color:"#1e3a2b",tag:T(P[id].n)}); (EXM[id]||[]).forEach((e,j)=>pts.push({id:e,lat:P[e].lat,lng:P[e].lng,name:P[e].n+" (se avanza tempo)",label:(i+1)+"bc"[j],color:"#6b7f93",mid:true,extra:true})); });
  if (!big) pts.unshift({id:"home",lat:P.home.lat,lng:P.home.lng,name:P.home.n,label:"⌂",color:"#a8262e",tag:"Casa",home:true});
- return mapView({pts, line:true, big, aria:"Mappa del percorso", note:"⌂ è la casa. Tappe in ordine: tocca un numero per la scheda. Strade e tempi veri con il pulsante Google Maps."});
+ return mapView({pts, line:true, big, aria:"Mappa del percorso", note:"⌂ è la casa. Numeri blu: tappe in ordine; grigi (3b, 3c): se avanza tempo. Tocca per la scheda. Strade e tempi veri con il pulsante Google Maps."});
 }
 
+const SUN = {"31":["08:44","15:48"],"1":["08:44","15:49"],"2":["08:44","15:50"],"3":["08:43","15:52"],"4":["08:43","15:53"],"5":["08:42","15:54"]};
+function sunBar(d, tl){
+ const sn=SUN[d.k]; if(!sn) return "";
+ const a=mins(sn[0]), b=mins(sn[1]), S=7*60, E=23*60, pct=m=>Math.max(0,Math.min(100,(m-S)/(E-S)*100));
+ const light=b-a, h=Math.floor(light/60), m=light%60;
+ const ticks=[]; tl.forEach(e=>{ let t=null, id=null; if(Array.isArray(e)){ t=e[0]; id=e[1]; } else if(e&&e.slot){ t=e.from; id=st.pick[e.slot]; } if(!t||!/^\d/.test(t.replace("~",""))) return; const mm=mins(t.replace("~","")); if(isNaN(mm)||mm<S||mm>E) return; const out=OUT.has(id); ticks.push(`<i style="left:${pct(mm)}%" class="${out&&(mm<a||mm>b)?"bad":out?"ok":""}"></i>`); });
+ return `<div class="sunbar" aria-label="Luce del giorno"><div class="sb"><span class="day" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></span>${ticks.join("")}</div><div class="sl"><span>Alba ${sn[0]}</span><span>${h} h ${m} min di luce</span><span>Tramonto ${sn[1]}</span></div></div>`;
+}
 function day(){
  const d = Dy.find(x=>x.k===st.day) || Dy[0];
  const o = d.opt ? d.opt[st.opt] : null;
- const tl = o ? o.tl : d.tl;
+ const tl = TL(d, o ? o.tl : d.tl);
  $("dt").textContent = d.t;
+ $("sun").innerHTML = sunBar(d, d.opt ? d.opt[st.opt].tl : d.tl);
  $("ds").textContent = d.d + (o ? ` Opzione: ${o.lab}, ${o.dur}.` : "");
  $("opts").innerHTML = d.opt ? Object.entries(d.opt).map(([k,v])=>`<button class="opt" data-o="${k}" aria-pressed="${k===st.opt}">${v.lab} · ${v.dur}</button>`).join("") : "";
- const items = [], used = new Set(); let prev = null; const MP = mealPlan();
+ const items = [], used = new Set(), shown = new Set(); let prev = null; const MP = mealPlan(), EXP = extrasPlan();
  tl.forEach(e=>{
   if (Array.isArray(e)) { if (P[e[1]]) { prev = P[e[1]]; used.add(e[1]); } items.push({e}); return; }
   if (e.meal) { const pk = MP.out[e.meal] ?? ""; items.push({meal:e,pick:pk,auto:!(e.meal in st.pick)}); return; }
   const list = rank(e, d.k, prev, used), pick = st.pick[e.slot] ?? list.find(x=>!x.closed&&!x.used)?.id ?? "";
   if (pick && pick!=="none") { used.add(pick); }
-  items.push({slot:e, pick, auto: !(e.slot in st.pick)});
+  items.push({slot:e, pick, auto: !(e.slot in st.pick), ex: EXP[e.slot] || [null,null]});
+  items[items.length-1].ex.forEach(x=>{ if(x) shown.add(x); });
   if (pick && pick!=="none") prev = P[pick];
  });
  const rt = o ? o.route : items.filter(x=>!x.meal).map(x=>x.slot?(x.pick&&x.pick!=="none"?x.pick:null):(P[x.e[1]]?x.e[1]:null)).filter(Boolean);
  const route = rt.length ? rt : null;
- let n = 0;
+ let n = 0; const NUM = {};
  $("tl").innerHTML = items.map(x=>{
   if (x.meal){ const m=x.meal, f=FD[x.pick];
    return `<li class="slot meal"><time>${m.from}–${m.to}</time><span class="badge m">${MEALN[m.k]}${x.auto&&f?" · suggerito":""}</span>${f?`<button class="pl" data-id="${x.pick}">${f.n}</button>`:`<span class="free">Libero</span>`}<p>${m.note}${f?` · ${f.sv} · ${f.pr}`:""}</p><button class="pick" data-meal="${m.meal}">${f?"Cambia":"Scegli"} locale</button></li>`; }
   if (x.slot){ const sl=x.slot, p=P[x.pick];
-   const num = p ? ++n : 0;
-   return `<li class="slot"><time>${sl.from}–${sl.to}</time><span class="badge s">${x.auto&&p?"Suggerito":p?"Scelto":"Libero"}</span>${p?`<button class="pl" data-id="${x.pick}">${num}. ${p.n}</button>`:`<span class="free">Tappa libera</span>`}<p>${sl.note}${p&&RT[x.pick]?` · ${RT[x.pick][5]}`:""}</p><button class="pick" data-slot="${sl.slot}">${p?"Cambia":"Scegli"} tappa</button></li>`; }
+   const num = p ? ++n : 0; NUM[x.pick]=num;
+   const card = (id, i) => { const q=P[id], r=RT[id]; if(!q) return `<div class="cc empty"><span class="free">Tappa libera</span></div>`;
+    return `<button class="cc${i?" alt":""}" data-id="${id}">${cover(id,"cth")}<span class="cb"><span class="cn">${i?`${num}${"bc"[i-1]} · se avanza tempo`:`${num} · ${x.auto?"suggerito":"scelto"}`}</span><b class="ct">${q.n}</b><span class="mini">${r?r[5]+" · "+r[6]:""}${i&&p?` · ${walk(p,q)} min`:""}</span></span></button>`; };
+   const ids = [x.pick, ...x.ex].filter((v,i)=>i===0||v);
+   const tot = ids.length;
+   return `<li class="slot"><time>${sl.from}–${sl.to}</time><p class="sn">${sl.note}</p><div class="car" data-n="${tot}">${ids.map((id,i)=>card(id,i)).join("")}</div><div class="slotfoot">${tot>1?`<div class="dots">${ids.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`:"<span></span>"}<button class="pick" data-slot="${sl.slot}">${p?"Cambia tappa":"Scegli tappa"}</button></div></li>`; }
   const [t,id,note,stay,wk,fx] = x.e, p = P[id];
   const num = p && route && route.includes(id) ? ++n : 0;
   const head = p ? `<button class="pl" data-id="${id}">${num?num+". ":""}${p.n}</button>` : `<h3>${id}</h3>`;
-  return `<li class="${p?"go":""}${fx?" fix":""}">${t?`<time>${t}</time>`:""}${fx?`<span class="badge">Fisso</span>`:""}${head}${note?`<p>${note}</p>`:""}${stay?`<span class="dur">Sosta ${stay}</span>`:""}</li>${wk?`<li class="walk">${wk}</li>`:""}`;
+  const chg = p && x.e.orig ? `<button class="pick sm" data-fx="${FXK(d,x.e.orig)}" data-orig="${x.e.orig}" data-t="${t||""}">Cambia</button>` : "";
+  return `<li class="${p?"go":""}${fx?" fix":""}">${t?`<time>${t}</time>`:""}${fx?`<span class="badge">Fisso</span>`:""}${head}${note?`<p>${note}</p>`:""}${stay?`<span class="dur">Sosta ${stay}</span>`:""}${chg}</li>${wk?`<li class="walk">${wk}</li>`:""}`;
  }).join("") + (items.some(x=>x.slot||x.meal) ? `<li class="walk" style="font-style:normal"><button class="ghost" id="copy">Copia le mie scelte</button> <span id="copied"></span></li>` : "");
  const side = [];
- if (route) side.push(map(route));
+ const EXM = {}; items.forEach(x=>{ if(x.slot&&P[x.pick]) EXM[x.pick]=x.ex.filter(Boolean); });
+ if (route) side.push(map(route, o?{}:EXM));
  if (d.legs){ const tot=d.legs.reduce((a,l)=>a+l[2],0); side.push(`<div class="legs"><h3 style="font-size:18px">Tempi del viaggio</h3>${d.legs.map(([l,c,v,txt])=>`<div class="leg"><span>${l}</span><div class="bar ${c}" style="width:${Math.max(18,v/tot*100*2.2)}%">${txt}</div></div>`).join("")}</div>`); }
  side.push(`<div class="tips"><h3>Da sapere</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`);
  $("side").innerHTML = side.join("");
@@ -849,33 +941,52 @@ function lib(){
  $("sort").value = st.sort;
  let ids = Object.keys(P).filter(id=>P[id].c!=="none" && (st.cat==="all"||(st.cat==="friend"?P[id].f:P[id].c===st.cat)));
  const si = {imp:1,bel:0,hp:2,win:3,knee:4}[st.sort];
+ if (st.sort==="az") ids.sort((a,b)=>P[a].n.localeCompare(P[b].n,"it"));
  if (si!==undefined) ids.sort((a,b)=>(RT[b]?.[si]||0)-(RT[a]?.[si]||0) || (RT[b]?.[1]||0)-(RT[a]?.[1]||0));
- $("cards").innerHTML = ids.map(id=>{const p=P[id], r=RT[id];return `<button class="card" data-id="${id}">${cover(id)}<div><span class="tag">${CAT[p.c]}${p.f?" · lista amica":""}</span><h3>${p.n}</h3><p>${p.s}</p>${r?`<dl class="rt">${LAB.map((l,i)=>`<dt>${l}</dt><dd aria-label="${r[i]} su 5">${stars(r[i])}</dd>`).join("")}</dl><span class="meta">${r[5]} · ${r[6]}</span>${r[7]?`<span class="warn">${r[7]}</span>`:""}`:""}</div></button>`}).join("");
+ const W = where();
+ $("cards").innerHTML = ids.map(id=>{const p=P[id], r=RT[id];return `<button class="card" data-id="${id}" data-q="${(p.n+" "+CAT[p.c]+" "+p.s+" "+(p.l||"")).toLowerCase().replace(/"/g,"")}">${cover(id)}<div><span class="tag">${CAT[p.c]}${p.f?" · lista amica":""}</span><h3>${p.n}</h3><p>${p.s}</p>${r?`<dl class="rt">${LAB.map((l,i)=>`<dt>${l}</dt><dd aria-label="${r[i]} su 5">${stars(r[i])}</dd>`).join("")}</dl><span class="meta">${r[5]} · ${r[6]}</span>${r[7]?`<span class="warn">${r[7]}</span>`:""}`:""}${W[id]?`<span class="inprog">Nel programma: ${W[id].join(", ")}</span>`:""}</div></button>`}).join("");
+ filt("qlib","cards");
 }
 
+function where(){
+ const out={}, add=(id,lab)=>{ if(!id) return; (out[id]=out[id]||[]).includes(lab)||out[id].push(lab); }; const EXq=[];
+ const mp = mealPlan().out;
+ Dy.forEach(d=>{
+  const lists = d.opt ? Object.entries(d.opt).map(([k,o])=>[TL(d,o.tl), d.chip+(Object.keys(d.opt).length>1?" (opz. "+k+")":"")]) : [[TL(d,d.tl), d.chip]];
+  lists.forEach(([tl,lab])=>{ let prev=null; const used=new Set();
+   tl.forEach(e=>{
+    if (Array.isArray(e)){ if(P[e[1]]){ prev=P[e[1]]; used.add(e[1]); add(e[1],lab); } return; }
+    if (e.meal){ const v = d.opt && lab.includes("opz.") && !lab.endsWith("opz. "+st.opt+")") ? null : mp[e.meal]; if(FD[v]) add(v,lab); return; }
+    if (e.slot){ const v = st.pick[e.slot] ?? rank(e,d.k,prev,used).find(x=>!x.closed&&!x.used)?.id; if(P[v]){ used.add(v); prev=P[v]; add(v,lab); EXq.push([e,d.k,v,lab,new Set(used)]); } }
+   });
+  });
+ });
+ const EXP=extrasPlan(); EXq.forEach(([e,k,v,lab])=>{ (EXP[e.slot]||[]).forEach(x=>{ if(x) add(x,lab+" · se avanza tempo"); }); });
+ return out;
+}
 function open(id){
  if (id.startsWith("f_")) return openFood(id);
  const p = P[id]; if(!p) return;
- const when = Dy.filter(d=>(d.route||[]).includes(id) || (d.opt&&Object.values(d.opt).some(o=>o.route.includes(id)))).map(d=>d.chip).join(", ");
- $("dlb").innerHTML = `${gallery(id)}<div class="dl"><h3 id="dlh">${p.n}</h3><p>${p.s}</p>${p.l?`<p>${p.l}</p>`:""}${p.i?`<p class="info">${p.i}</p>`:""}${RT[id]?`<dl class="rt big">${LAB.map((l,i)=>`<dt>${l}</dt><dd>${stars(RT[id][i])}</dd>`).join("")}</dl><p class="info">Durata: ${RT[id][5]} · Costo: ${RT[id][6]}</p>`:""}${RT[id]?.[7]?`<p class="warn">${RT[id][7]}</p>`:""}${p.k?`<p class="knee">${p.k}</p>`:""}${when?`<p class="info">Nel programma: ${when}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${q(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
+ const when = (where()[id]||[]).join(", ");
+ $("dlb").innerHTML = `${gallery(id)}<div class="dl"><h3 id="dlh">${p.n}</h3><p>${p.s}</p>${p.l?`<p>${p.l}</p>`:""}${p.i?`<p class="info">${p.i}</p>`:""}${RT[id]?`<dl class="rt big">${LAB.map((l,i)=>`<dt>${l}</dt><dd>${stars(RT[id][i])}</dd>`).join("")}</dl><p class="info">Durata: ${RT[id][5]} · Costo: ${RT[id][6]}</p>`:""}${RT[id]?.[7]?`<p class="warn">${RT[id][7]}</p>`:""}${p.k?`<p class="knee">${p.k}</p>`:""}${when?`<p class="inprog">Nel programma: ${when}</p>`:`<p class="mini">Non è nel programma: puoi aggiungerlo con «Cambia tappa».</p>`}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${q(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
  const dlg=$("dlg"); try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
 }
 
-function picker(slotId){
+function picker(slotId, idx=0, fx=null){
  const d = Dy.find(x=>x.k===st.day); let prev=null; const used=new Set(); let slot=null;
- for (const e of d.tl){ if(Array.isArray(e)){ if(P[e[1]]){prev=P[e[1]];used.add(e[1]);} continue; }
+ for (const e of TL(d,d.tl)){ if(Array.isArray(e)){ if(fx && e.orig===fx.orig){ const t=fx.t||"10:00"; slot={slot:slotId,from:t,to:t,c:[fx.orig],note:"Tappa fissa: puoi sostituirla con un altro luogo"}; break; } if(P[e[1]]){prev=P[e[1]];used.add(e[1]);} continue; }
   if (e.slot===slotId){ slot=e; break; }
   const l=rank(e,d.k,prev,used), pk=st.pick[e.slot] ?? l.find(x=>!x.closed&&!x.used)?.id; if(pk&&pk!=="none"){used.add(pk);prev=P[pk];} }
  const list = rank(slot,d.k,prev,used);
  const rest = rank({...slot, c:Object.keys(P).filter(id=>P[id].c!=="none"&&P[id].c!=="high"&&!slot.c.includes(id))},d.k,prev,used);
- const row = c => {const p=P[c.id];return `<li class="${c.closed?"off":""}" data-n="${p.n.toLowerCase()}">${cover(c.id,"th")}<div><b>${p.n}</b><span class="mini">Bellezza ${stars(c.r[0])} · Imperdibile ${stars(c.r[1])} · HP ${stars(c.r[2])}</span><span class="mini">${c.w?`${c.w} min a piedi dalla tappa prima · `:""}${c.r[5]} · ${c.r[6]}</span>${c.closed?`<span class="warn">Chiuso questo giorno</span>`:""}${c.dark?`<span class="warn" style="color:#b45309">All'aperto col buio</span>`:""}${c.used?`<span class="warn" style="color:#b45309">Già in programma oggi</span>`:""}<div class="row"><button class="btn" data-choose="${c.id}" data-s="${slotId}">Scegli</button><button class="ghost" data-info="${c.id}">Dettagli</button></div></div></li>`};
- $("dlb").innerHTML = `<div class="dl"><h3 id="dlh">Tappa ${slot.from}–${slot.to}</h3><p>${slot.note}. In alto i suggeriti, sotto tutti gli altri luoghi in ordine di convenienza: puoi scegliere quello che vuoi.</p><input id="qs" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo"><h4 class="sec">Suggeriti</h4><ul class="cands">${list.map(row).join("")}</ul><h4 class="sec">Tutti gli altri luoghi</h4><ul class="cands">${rest.map(row).join("")}</ul><div class="row"><button class="ghost" data-choose="none" data-s="${slotId}">Lascia libero</button><button class="ghost" data-choose="auto" data-s="${slotId}">Torna al suggerito</button><button class="ghost" id="close">Chiudi</button></div></div>`;
+ const row = c => {const p=P[c.id];return `<li class="${c.closed?"off":""}" data-n="${p.n.toLowerCase()}">${cover(c.id,"th")}<div><b>${p.n}</b><span class="mini">Bellezza ${stars(c.r[0])} · Imperdibile ${stars(c.r[1])} · HP ${stars(c.r[2])}</span><span class="mini">${c.w?`${c.w} min a piedi dalla tappa prima · `:""}${c.r[5]} · ${c.r[6]}</span>${c.closed?`<span class="warn">Chiuso questo giorno</span>`:""}${c.dark?`<span class="warn" style="color:#b45309">All'aperto col buio</span>`:""}${c.used?`<span class="warn" style="color:#b45309">Già in programma oggi</span>`:""}<div class="row"><button class="btn" data-choose="${c.id}" data-s="${slotId}" data-i="${idx}">Scegli</button><button class="ghost" data-info="${c.id}">Dettagli</button></div></div></li>`};
+ $("dlb").innerHTML = `<div class="dl"><h3 id="dlh">${fx?"Tappa fissa "+slot.from:idx?"Opzione in più "+slot.from+"–"+slot.to:"Tappa "+slot.from+"–"+slot.to}</h3><p>${slot.note}. In alto i suggeriti, sotto tutti gli altri luoghi in ordine di convenienza: puoi scegliere quello che vuoi.</p><input id="qs" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo"><h4 class="sec">Suggeriti</h4><ul class="cands">${list.map(row).join("")}</ul><h4 class="sec">Tutti gli altri luoghi</h4><ul class="cands">${rest.map(row).join("")}</ul><div class="row"><button class="ghost" data-choose="none" data-s="${slotId}" data-i="${idx}">${idx?"Togli questa opzione":"Lascia libero"}</button><button class="ghost" data-choose="auto" data-s="${slotId}" data-i="${idx}">${fx?"Torna all'originale":"Torna al suggerito"}</button><button class="ghost" id="close">Chiudi</button></div></div>`;
  $("qs").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();document.querySelectorAll(".cands li").forEach(li=>{li.hidden=!!v&&!li.dataset.n.includes(v);});});
  const dlg=$("dlg"); if(!dlg.open){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } }
  dlg.scrollTop=0;
 }
 function fpicker(mealId){
- const d = Dy.find(x=>x.k===st.day), o=d.opt?d.opt[st.opt]:null, tl=o?o.tl:d.tl; let prev=null, m=null; const used=new Set();
+ const d = Dy.find(x=>x.k===st.day), o=d.opt?d.opt[st.opt]:null, tl=TL(d,o?o.tl:d.tl); let prev=null, m=null; const used=new Set();
  for (const e of tl){ if(Array.isArray(e)){ if(P[e[1]]) prev=P[e[1]]; continue; } if(e.meal===mealId){ m=e; break; } if(e.slot){ const l=rank(e,d.k,prev,used), pk=st.pick[e.slot] ?? l.find(x=>!x.closed&&!x.used)?.id; if(pk&&pk!=="none"){used.add(pk);prev=P[pk];} } }
  const mp = mealPlan(); mp.used.delete(mp.out[mealId]); const list = frank(m,d.k,prev,mp.used);
  const rest = Object.keys(FD).filter(id=>!FD[id].ms.includes(m.k)).map(id=>({id,r:FD[id].r,closed:(FD[id].cl||[]).includes(d.k),w:walk(prev,FD[id])})).sort((a,b)=>a.w-b.w);
@@ -889,17 +1000,20 @@ function openFood(id){
  const f=FD[id]; if(!f) return;
  const n = FPH.has(id) ? 5 : 0;
  const gal = n ? `<div class="gal"><div class="track" id="trk">${[1,2,3,4,5].map(i=>`<img src="img/${id}_${i}.jpg" alt="${f.n}, foto ${i}" ${i>1?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / 5</span></div>` : fcover(id,"ph");
- $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3><p class="mini" style="font-size:15px">${f.ms.map(x=>MEALN[x]).join(" · ")} · ${f.z}</p><p>${f.s}</p>${f.l?`<p>${f.l}</p>`:""}${f.i?`<p class="info">${f.i}</p>`:""}<dl class="rt big">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><p class="info">Servizio: ${f.sv} · Spesa: ${f.pr} a persona</p>${f.w?`<p class="warn">${f.w}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${fq(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
+ $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3><p class="mini" style="font-size:15px">${f.ms.map(x=>MEALN[x]).join(" · ")} · ${f.z}</p><p>${f.s}</p>${f.l?`<p>${f.l}</p>`:""}${f.i?`<p class="info">${f.i}</p>`:""}<dl class="rt big">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><p class="info">Servizio: ${f.sv} · Spesa: ${f.pr} a persona</p>${(()=>{const w=(where()[id]||[]).join(", ");return w?`<p class="inprog">Nel programma: ${w}</p>`:"";})()}${f.w?`<p class="warn">${f.w}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${fq(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
  const dlg=$("dlg"); try{ if(!dlg.open) dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
 }
+function filt(inp, box){ const v=($(inp)?.value||"").trim().toLowerCase(); let n=0; document.querySelectorAll("#"+box+" .card").forEach(c=>{ const ok=!v||c.dataset.q.includes(v); c.hidden=!ok; if(ok) n++; }); let e=$(box+"-none"); if(!e){ e=document.createElement("p"); e.id=box+"-none"; e.className="mini"; $(box).after(e); } e.textContent = n? "" : "Nessun risultato per «"+v+"»."; }
 function food(){
  $("ffilters").innerHTML = [["all","Tutti"],...Object.entries(MEALN)].map(([k,v])=>`<button class="opt" data-fm="${k}" aria-pressed="${k===st.fmeal}">${v}</button>`).join("");
  $("fsort").value = st.fsort;
  let ids = Object.keys(FD).filter(id=>st.fmeal==="all"||FD[id].ms.includes(st.fmeal));
- const key = {imp:r=>r[1]*10+r[0], bel:r=>r[0]*10+r[1], cheap:r=>(6-r[2])*10+r[1], fast:r=>r[3]*10+r[1], group:r=>r[4]*10+r[1]}[st.fsort];
- ids.sort((a,b)=>key(FD[b].r)-key(FD[a].r));
+ const key = {az:null, imp:r=>r[1]*10+r[0], bel:r=>r[0]*10+r[1], cheap:r=>(6-r[2])*10+r[1], fast:r=>r[3]*10+r[1], group:r=>r[4]*10+r[1]}[st.fsort];
+ if (key) ids.sort((a,b)=>key(FD[b].r)-key(FD[a].r)); else ids.sort((a,b)=>FD[a].n.localeCompare(FD[b].n,"it"));
+ const FW = where();
  $("fmap").innerHTML = fmap(ids); mountMaps();
- $("fcards").innerHTML = ids.map(id=>{const f=FD[id];return `<button class="card" data-id="${id}">${fcover(id)}<div><span class="tag">${f.ms.map(x=>MEALN[x]).join(" · ")}</span><h3>${f.n}</h3><p>${f.s}</p><dl class="rt">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><span class="meta">${f.sv} · ${f.pr}</span><span class="mini">${f.z}</span>${f.w?`<span class="warn">${f.w}</span>`:""}</div></button>`}).join("");
+ $("fcards").innerHTML = ids.map(id=>{const f=FD[id];return `<button class="card" data-id="${id}" data-q="${(f.n+" "+f.z+" "+f.s+" "+f.l+" "+f.ms.map(x=>MEALN[x]).join(" ")).toLowerCase().replace(/"/g,"")}">${fcover(id)}<div><span class="tag">${f.ms.map(x=>MEALN[x]).join(" · ")}</span><h3>${f.n}</h3><p>${f.s}</p><dl class="rt">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><span class="meta">${f.sv} · ${f.pr}</span><span class="mini">${f.z}</span>${f.w?`<span class="warn">${f.w}</span>`:""}${FW[id]?`<span class="inprog">Nel programma: ${FW[id].join(", ")}</span>`:""}</div></button>`}).join("");
+ filt("qfood","fcards");
 }
 function fmap(ids){
  const col = {col:"#c08a12",pra:"#3f6b4a",cen:"#7b3f7c",dop:"#13294b"};
@@ -923,34 +1037,52 @@ function showHov(el){
 }
 const hideSoon = () => { ht=setTimeout(()=>{hov.hidden=true;},250); };
 if (fine){
- document.addEventListener("mouseover",e=>{ const t=e.target.closest(".pl,.pin"); if(t) showHov(t); else if(e.target.closest("#hov")) clearTimeout(ht); });
- document.addEventListener("mouseout",e=>{ if(e.target.closest(".pl,.pin,#hov") && !e.relatedTarget?.closest?.("#hov")) hideSoon(); });
+ document.addEventListener("mouseover",e=>{ const t=e.target.closest(".pl,.pin,.cc[data-id]"); if(t) showHov(t); else if(e.target.closest("#hov")) clearTimeout(ht); });
+ document.addEventListener("mouseout",e=>{ if(e.target.closest(".pl,.pin,.cc[data-id],#hov") && !e.relatedTarget?.closest?.("#hov")) hideSoon(); });
 }
 
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.day=b.dataset.k;save();chips();day();});
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;st.opt=b.dataset.o;save();day();});
 $("filters").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;st.cat=b.dataset.c;save();lib();});
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;save();lib();});
+$("tl").addEventListener("scroll",e=>{ const c=e.target; if(!c.classList||!c.classList.contains("car")) return; const w=c.firstElementChild?.offsetWidth||1; const i=Math.round(c.scrollLeft/(w+10)); const dots=c.nextElementSibling; if(dots&&dots.classList.contains("dots")) [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i)); }, true);
+try{ if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
+function allAssets(){ const a=["./","index.html","lib/leaflet.js","lib/leaflet.css","manifest.json","icon-192.png","icon-512.png"]; Object.keys(P).forEach(id=>phs(id).forEach(n=>a.push(`img/${id}_${n}.jpg`))); FPH.forEach(id=>{ for(let i=1;i<=5;i++) a.push(`img/${id}_${i}.jpg`); }); return a; }
+$("dl").addEventListener("click", async ()=>{ const st2=$("dlst");
+ if(!("caches" in window) || !/github\.io$/.test(location.hostname)){ st2.textContent="Funziona solo sulla pagina GitHub Pages, non qui dentro Claude."; return; }
+ const list=allAssets(); let ok=0, ko=0; const c=await caches.open("edi-img");
+ for (let i=0;i<list.length;i+=8){ await Promise.all(list.slice(i,i+8).map(u=>c.add(u).then(()=>ok++,()=>ko++))); st2.textContent=`Scaricati ${ok} di ${list.length}…`; }
+ st2.textContent = ko ? `Fatto: ${ok} file salvati, ${ko} non riusciti (riprova col wifi).` : `Fatto: tutto salvato (${ok} file). Ora funziona anche senza internet.`;
+ try{ localStorage.setItem("edi-offline", new Date().toLocaleString("it-IT")); }catch(e){} });
+try{ const t=localStorage.getItem("edi-offline"); if(t) $("dlst").textContent="Ultimo salvataggio offline: "+t; }catch(e){}
+addEventListener("offline",()=>document.body.classList.add("isoff")); addEventListener("online",()=>document.body.classList.remove("isoff")); if(navigator.onLine===false) document.body.classList.add("isoff");
+$("qlib").addEventListener("input",()=>filt("qlib","cards"));
+$("qfood").addEventListener("input",()=>filt("qfood","fcards"));
 $("fsort").addEventListener("change",e=>{st.fsort=e.target.value;save();food();});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare"].includes(h)){st.view=h;view();}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare","info"].includes(h)){st.view=h;view();}});
 document.addEventListener("click",e=>{
  const gn=e.target.closest(".gnav"); if(gn){ const t=$("trk"); if(t) t.scrollBy({left:(gn.classList.contains("next")?1:-1)*t.clientWidth,behavior:"smooth"}); return; }
  const vb=e.target.closest(".vb"); if(vb){ st.view=vb.dataset.v; save(); view(); try{ history.replaceState(null,"","#"+st.view); }catch(err){} try{scrollTo({top:0})}catch(err){}; return; }
  const fm=e.target.closest("[data-fm]"); if(fm){ st.fmeal=fm.dataset.fm; save(); food(); return; }
- const fc=e.target.closest("[data-fchoose]"); if(fc){ const v=fc.dataset.fchoose; if(v==="auto") delete st.pick[fc.dataset.s]; else st.pick[fc.dataset.s]=v; save(); day(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
+ const fc=e.target.closest("[data-fchoose]"); if(fc){ const v=fc.dataset.fchoose; if(v==="auto") delete st.pick[fc.dataset.s]; else st.pick[fc.dataset.s]=v; save(); day(); lib(); food(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
  const pm=e.target.closest(".pick[data-meal]"); if(pm){fpicker(pm.dataset.meal);return;}
- const pk=e.target.closest(".pick"); if(pk){picker(pk.dataset.slot);return;}
- const ch=e.target.closest("[data-choose]"); if(ch){ const v=ch.dataset.choose; if(v==="auto") delete st.pick[ch.dataset.s]; else st.pick[ch.dataset.s]=v; save(); day(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
+ const fxb=e.target.closest(".pick[data-fx]"); if(fxb){ picker(fxb.dataset.fx, 0, {orig:fxb.dataset.orig, t:fxb.dataset.t}); return; }
+ const fb=e.target.closest("[data-first]"); if(fb){ const sid=fb.dataset.first, i=+fb.dataset.i; const cur=[...document.querySelectorAll(`.pick[data-slot="${sid}"]`)]; const ids=cur.map(b=>b.closest(".cc")?.querySelector(".pl")?.dataset.id); const main=ids[0], alt=ids[i]; if(main&&alt){ st.pick[sid]=alt; const ex=(st.extra[sid]||[null,null]).slice(); while(ex.length<2) ex.push(null); for(let k=0;k<2;k++) if(!ex[k]) ex[k]=ids[k+1]||null; ex[i-1]=main; st.extra[sid]=ex; save(); day(); lib(); } return; }
+ const pk=e.target.closest(".pick"); if(pk){picker(pk.dataset.slot, +(pk.dataset.i||0));return;}
+ const ch=e.target.closest("[data-choose]"); if(ch){ const v=ch.dataset.choose, i=+(ch.dataset.i||0), sid=ch.dataset.s;
+  if (i>0){ const ex=(st.extra[sid]||[null,null]).slice(); while(ex.length<2) ex.push(null); ex[i-1] = v==="auto"?null:v; st.extra[sid]=ex; }
+  else if (sid.startsWith("fx:")){ if(v==="auto"||v==="none") delete st.pick[sid]; else st.pick[sid]=v; }
+  else { if(v==="auto") delete st.pick[sid]; else st.pick[sid]=v; delete st.extra[sid]; } save(); day(); lib(); food(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
  const inf=e.target.closest("[data-info]"); if(inf){open(inf.dataset.info);return;}
  if(e.target.id==="copy"){ const txt=Dy.flatMap(d=>(d.tl||[]).filter(x=>x.slot||x.meal).map(x=>{const k=x.slot||x.meal, v=st.pick[k]; return `${d.chip} ${x.from}: ${(P[v]||FD[v])?.n||(v==="none"?"libero":"suggerito")}`;})).join("\n"); try{ navigator.clipboard.writeText(txt).then(()=>{$("copied").textContent="Copiato: incollalo in chat";},()=>{$("copied").textContent=txt;}); }catch(err){ $("copied").textContent=txt; } return; }
- const t=e.target.closest(".pl,.card,.pin"); if(t){open(t.dataset.id);return;}
+ const t=e.target.closest(".pl,.card,.pin,.cc[data-id]"); if(t){open(t.dataset.id);return;}
  if(e.target.id==="close"){ $("dlg").close?.(); $("dlg").removeAttribute("open"); }
 });
 $("dlg").addEventListener("click",e=>{ if(e.target===e.currentTarget) e.currentTarget.close?.(); });
 
 const h = window.claude?.hot;
 h?.snapshot?.(()=>st);
-const start = d => { if (d && d.day) st = Object.assign(st,d); st.pick = st.pick||{}; const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare"].includes(h)) st.view=h; draw(); };
+const start = d => { if (d && d.day) st = Object.assign(st,d); st.pick = st.pick||{}; st.extra = st.extra||{}; const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare","info"].includes(h)) st.view=h; draw(); };
 h?.ready ? h.ready(start) : start(h?.data ?? {});
 }
 </script>
