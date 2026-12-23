@@ -364,6 +364,7 @@ const P = {
   s:"Bar sotterraneo a tema maghi dove si preparano cocktail-pozione, con due escape room per gruppi fino a 6.",
   l:"In Blair Street, nella Old Town. Non ha legami ufficiali con Harry Potter, ma il tema è quello. L'esperienza cocktail dura circa 1 ora e 15: siete esattamente in sei.",
   i:"Prenotazione necessaria.",k:"Locale sotterraneo, con scale."},
+ home:{n:"Casa vacanze, Milligan Road",c:"none",lat:55.9322,lng:-3.1130,m:"spire",s:"Il vostro alloggio: Milligan Road, EH16 4ZD, zona The Wisp. Check-in dal 31 alle 16, check-out il 5 entro le 11.",l:"Bus 14 dalla fermata Milligan Drive verso South Bridge, circa 20 minuti."},
  meet:{n:"190 High Street",c:"none",lat:55.9500,lng:-3.1890,m:"spire",s:"Punto di ritrovo della gita sulla Royal Mile.",l:""}
 };
 const CAT = {all:"Tutti",hp:"Harry Potter",view:"Panorami e vie",museum:"Musei e interni",north:"Stockbridge e Leith",high:"Highlands",friend:"Dalla lista dell'amica"};
@@ -665,7 +666,7 @@ function art(m, w=320, h=180, id="a"){
 const ORDER = {kilmahog:[5,2,1,4,3],spean:[5,1,2,4,3],magic:[1,3,4,2,5]};
 const NPH = 5;
 const FPH = new Set(["f_alandas", "f_bross", "f_browns", "f_cairngorm", "f_chartroom", "f_clarinda", "f_coro", "f_doric", "f_fortitude", "f_frank", "f_guildford", "f_howies", "f_jolly", "f_kitchin", "f_lannan", "f_lastdrop", "f_lyla", "f_magicbar", "f_milkman", "f_mimis", "f_mitre", "f_noto", "f_oink", "f_polar", "f_queens", "f_rmtavern", "f_rosebrew", "f_rumours", "f_scran", "f_snax", "f_soderberg", "f_spence", "f_stack", "f_streetfood", "f_tattie", "f_timberyard", "f_twelve", "f_whiski", "f_witchery", "f_worldsend"]);
-const phs = id => P[id] && id!=="meet" ? (ORDER[id]||[1,2,3,4,5]).slice(0,NPH) : [];
+const phs = id => P[id] && P[id].c!=="none" ? (ORDER[id]||[1,2,3,4,5]).slice(0,NPH) : [];
 const cover = (id, cls="ph") => phs(id).length ? `<img class="${cls}" src="img/${id}_${phs(id)[0]}.jpg" alt="${P[id].n}" loading="lazy" decoding="async">` : art(P[id].m,320,180,cls+id);
 const gallery = id => { const l=phs(id); if(!l.length) return art(P[id].m,320,180,"d"+id); return `<div class="gal"><div class="track" id="trk">${l.map((n,i)=>`<img src="img/${id}_${n}.jpg" alt="${P[id].n}, foto ${i+1} di ${l.length}" ${i?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / ${l.length}</span></div>`; };
 function chips(){
@@ -754,13 +755,14 @@ function gmMount(el, s){
  const g=google.maps, m=new g.Map(el,{gestureHandling:"cooperative",mapTypeControl:false,streetViewControl:true,fullscreenControl:true,clickableIcons:true});
  const b=new g.LatLngBounds(); s.pts.forEach(p=>b.extend({lat:p.lat,lng:p.lng}));
  if (s.pts.length===1){ m.setCenter({lat:s.pts[0].lat,lng:s.pts[0].lng}); m.setZoom(15); } else m.fitBounds(b,40);
- if (s.line && s.pts.length>1) new g.Polyline({map:m,path:s.pts.map(p=>({lat:p.lat,lng:p.lng})),strokeColor:"#a8262e",strokeOpacity:s.big?0.9:0,strokeWeight:4,icons:s.big?[]:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#a8262e",scale:3},offset:"0",repeat:"14px"}]});
+ if (s.line && s.pts.length>1) new g.Polyline({map:m,path:s.pts.filter(p=>!p.home).map(p=>({lat:p.lat,lng:p.lng})),strokeColor:"#a8262e",strokeOpacity:s.big?0.9:0,strokeWeight:4,icons:s.big?[]:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#a8262e",scale:3},offset:"0",repeat:"14px"}]});
  s.pts.forEach(p=>{ const mk=new g.Marker({map:m,position:{lat:p.lat,lng:p.lng},title:p.name,label:p.label?{text:String(p.label),color:"#ffffff",fontWeight:"800",fontSize:"13px"}:null,icon:{path:g.SymbolPath.CIRCLE,scale:p.small?7:13,fillColor:p.color,fillOpacity:1,strokeColor:"#ffffff",strokeWeight:2.5}}); mk.addListener("click",()=>open(p.id)); });
 }
 function mapView(spec){
  const pr = proj(spec.pts, spec.big ? 0.8 : (spec.min||0.016)), xy = spec.pts.map(pr);
  let h = baseSVG(pr, spec.big);
- if (spec.line && xy.length>1) h += `<polyline points="${xy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/><polyline points="${xy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#a8262e" stroke-width="3.5" stroke-dasharray="${spec.big?"none":"8 6"}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const lxy = xy.filter((p,i)=>!spec.pts[i].home);
+ if (spec.line && lxy.length>1) h += `<polyline points="${lxy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/><polyline points="${lxy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#a8262e" stroke-width="3.5" stroke-dasharray="${spec.big?"none":"8 6"}" stroke-linejoin="round" stroke-linecap="round"/>`;
  const P2 = xy.map(p=>[p[0],p[1]]), R = spec.pts.map(q=>q.small?8:14);
  for (let it=0; it<60; it++) for (let i=0;i<P2.length;i++) for (let j=i+1;j<P2.length;j++){ const dx=P2[j][0]-P2[i][0], dy=P2[j][1]-P2[i][1], dd=Math.hypot(dx,dy)||0.01, min=R[i]+R[j]+3; if(dd<min){ const f=(min-dd)/2, ux=dx/dd||1, uy=dy/dd; P2[i][0]-=ux*f; P2[i][1]-=uy*f; P2[j][0]+=ux*f; P2[j][1]+=uy*f; } }
  const boxes = P2.map((p,i)=>[p[0]-R[i],p[1]-R[i],p[0]+R[i],p[1]+R[i]]);
@@ -789,14 +791,17 @@ function mountMaps(){
   L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
   const ll=s.pts.map(p=>[p.lat,p.lng]);
   if (ll.length===1) m.setView(ll[0],15); else m.fitBounds(ll,{padding:[36,36]});
-  if (s.line && ll.length>1) L.polyline(ll,{color:"#a8262e",weight:4,dashArray:s.big?null:"8 8"}).addTo(m);
+  const lll=s.pts.filter(p=>!p.home).map(p=>[p.lat,p.lng]);
+  if (s.line && lll.length>1) L.polyline(lll,{color:"#a8262e",weight:4,dashArray:s.big?null:"8 8"}).addTo(m);
   s.pts.forEach(p=>L.marker([p.lat,p.lng],{title:p.name,icon:L.divIcon({className:"lpin",html:`<span style="background:${p.color};width:${p.small?16:28}px;height:${p.small?16:28}px">${p.label||""}</span>`,iconSize:[p.small?16:28,p.small?16:28]})}).on("click",()=>open(p.id)).addTo(m));
  }catch(e){ console.warn("mappa",e); } });
 }
 (function(){ try{ const i=new Image(); i.onload=()=>{ LEAF=true; if(!GM) draw(); }; i.src="https://a.basemaps.cartocdn.com/rastertiles/voyager/12/2014/1271.png"; }catch(e){} })();
 function map(route){
  const big = route.some(id=>P[id].c==="high");
- return mapView({pts: route.map((id,i)=>({id,lat:P[id].lat,lng:P[id].lng,name:P[id].n,label:i+1,color:"#13294b",tag:P[id].n.length<22?P[id].n:P[id].n.slice(0,20)+"…"})), line:true, big, aria:"Mappa del percorso", note:"Tappe in ordine: tocca un numero per la scheda. Strade e tempi veri con il pulsante Google Maps."});
+ const pts = route.map((id,i)=>({id,lat:P[id].lat,lng:P[id].lng,name:P[id].n,label:i+1,color:"#13294b",tag:P[id].n.length<22?P[id].n:P[id].n.slice(0,20)+"…"}));
+ if (!big) pts.unshift({id:"home",lat:P.home.lat,lng:P.home.lng,name:P.home.n,label:"⌂",color:"#a8262e",tag:"Casa",home:true});
+ return mapView({pts, line:true, big, aria:"Mappa del percorso", note:"⌂ è la casa. Tappe in ordine: tocca un numero per la scheda. Strade e tempi veri con il pulsante Google Maps."});
 }
 
 function day(){
@@ -862,7 +867,7 @@ function picker(slotId){
   if (e.slot===slotId){ slot=e; break; }
   const l=rank(e,d.k,prev,used), pk=st.pick[e.slot] ?? l.find(x=>!x.closed&&!x.used)?.id; if(pk&&pk!=="none"){used.add(pk);prev=P[pk];} }
  const list = rank(slot,d.k,prev,used);
- const rest = rank({...slot, c:Object.keys(P).filter(id=>id!=="meet"&&P[id].c!=="high"&&!slot.c.includes(id))},d.k,prev,used);
+ const rest = rank({...slot, c:Object.keys(P).filter(id=>P[id].c!=="none"&&P[id].c!=="high"&&!slot.c.includes(id))},d.k,prev,used);
  const row = c => {const p=P[c.id];return `<li class="${c.closed?"off":""}" data-n="${p.n.toLowerCase()}">${cover(c.id,"th")}<div><b>${p.n}</b><span class="mini">Bellezza ${stars(c.r[0])} · Imperdibile ${stars(c.r[1])} · HP ${stars(c.r[2])}</span><span class="mini">${c.w?`${c.w} min a piedi dalla tappa prima · `:""}${c.r[5]} · ${c.r[6]}</span>${c.closed?`<span class="warn">Chiuso questo giorno</span>`:""}${c.dark?`<span class="warn" style="color:#b45309">All'aperto col buio</span>`:""}${c.used?`<span class="warn" style="color:#b45309">Già in programma oggi</span>`:""}<div class="row"><button class="btn" data-choose="${c.id}" data-s="${slotId}">Scegli</button><button class="ghost" data-info="${c.id}">Dettagli</button></div></div></li>`};
  $("dlb").innerHTML = `<div class="dl"><h3 id="dlh">Tappa ${slot.from}–${slot.to}</h3><p>${slot.note}. In alto i suggeriti, sotto tutti gli altri luoghi in ordine di convenienza: puoi scegliere quello che vuoi.</p><input id="qs" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo"><h4 class="sec">Suggeriti</h4><ul class="cands">${list.map(row).join("")}</ul><h4 class="sec">Tutti gli altri luoghi</h4><ul class="cands">${rest.map(row).join("")}</ul><div class="row"><button class="ghost" data-choose="none" data-s="${slotId}">Lascia libero</button><button class="ghost" data-choose="auto" data-s="${slotId}">Torna al suggerito</button><button class="ghost" id="close">Chiudi</button></div></div>`;
  $("qs").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();document.querySelectorAll(".cands li").forEach(li=>{li.hidden=!!v&&!li.dataset.n.includes(v);});});
@@ -899,6 +904,7 @@ function food(){
 function fmap(ids){
  const col = {col:"#c08a12",pra:"#3f6b4a",cen:"#7b3f7c",dop:"#13294b"};
  const pts = ids.filter(id=>FD[id].lat>55.94&&FD[id].lat<55.99).map(id=>({id,lat:FD[id].lat,lng:FD[id].lng,name:FD[id].n,color:col[FD[id].ms[0]],small:true}));
+ pts.push({id:"home",lat:P.home.lat,lng:P.home.lng,name:P.home.n,label:"⌂",color:"#a8262e",tag:"Casa",home:true});
  return mapView({pts, line:false, big:false, min:0.03, aria:"Mappa dei locali", note:'Pallini: <span style="color:#c08a12">●</span> colazione · <span style="color:#3f6b4a">●</span> pranzo · <span style="color:#7b3f7c">●</span> cena · <span style="color:#13294b">●</span> dopocena. Tocca un pallino per la scheda.'});
 }
 function view(){ setTimeout(()=>{ LMAPS.forEach(m=>{try{m.invalidateSize()}catch(e){}}); if(GM){ if(st.view==="mangiare") food(); if(st.view==="itinerario") day(); } },50); document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==st.view); document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view)); }
