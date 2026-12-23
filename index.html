@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <link rel="stylesheet" href="lib/leaflet.css">
 <script src="lib/leaflet.js"></script>
-<style>.lpin span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #fff;color:#fff;font:800 13px "Alegreya Sans",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}.lpin{background:none;border:none}.mapc svg{display:block;width:100%;height:auto}</style>
+<style>.lpin span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #fff;color:#fff;font:800 13px "Alegreya Sans",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}.lpin{background:none;border:none}.mapc svg{display:block;width:100%;height:auto}.gmwarn{background:#a8262e;color:#fff;padding:10px 16px;font-weight:700}</style>
 </head>
 <body>
 
@@ -740,7 +740,23 @@ function lab(p,t,k){
  if (p[0]<-80||p[0]>680||p[1]<-40||p[1]>460) return "";
  return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" ${st} paint-order="stroke" stroke="${MC.land}" stroke-width="3" stroke-linejoin="round">${t}</text>`;
 }
-let LEAF = false; const LMAPS = [], MAPQ = [];
+/* ====== GOOGLE MAPS: incolla qui sotto la tua chiave API tra le virgolette ====== */
+const GMAPS_KEY = "AIzaSyBKFgXhSOOLn-MeQ2yGRP08AQDSzfFKp64";
+/* ================================================================================= */
+let LEAF = false, GM = false; const LMAPS = [], MAPQ = [];
+if (GMAPS_KEY) {
+ window.gmReady = () => { GM = true; try{ draw(); }catch(e){} };
+ window.gm_authFailure = () => { GM = false; try{ draw(); }catch(e){} const n=document.createElement("div"); n.className="gmwarn"; n.textContent="Google Maps ha rifiutato la chiave: controlla in Google Cloud che sia attiva la Maps JavaScript API, la fatturazione e che il sito sia tra quelli consentiti."; document.body.prepend(n); };
+ const sc = document.createElement("script"); sc.async = true; sc.src = "https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(GMAPS_KEY)+"&callback=gmReady&loading=async"; document.head.appendChild(sc);
+}
+function gmMount(el, s){
+ el.innerHTML=""; el.style.height="420px";
+ const g=google.maps, m=new g.Map(el,{gestureHandling:"cooperative",mapTypeControl:false,streetViewControl:true,fullscreenControl:true,clickableIcons:true});
+ const b=new g.LatLngBounds(); s.pts.forEach(p=>b.extend({lat:p.lat,lng:p.lng}));
+ if (s.pts.length===1){ m.setCenter({lat:s.pts[0].lat,lng:s.pts[0].lng}); m.setZoom(15); } else m.fitBounds(b,40);
+ if (s.line && s.pts.length>1) new g.Polyline({map:m,path:s.pts.map(p=>({lat:p.lat,lng:p.lng})),strokeColor:"#a8262e",strokeOpacity:s.big?0.9:0,strokeWeight:4,icons:s.big?[]:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:"#a8262e",scale:3},offset:"0",repeat:"14px"}]});
+ s.pts.forEach(p=>{ const mk=new g.Marker({map:m,position:{lat:p.lat,lng:p.lng},title:p.name,label:p.label?{text:String(p.label),color:"#ffffff",fontWeight:"800",fontSize:"13px"}:null,icon:{path:g.SymbolPath.CIRCLE,scale:p.small?7:13,fillColor:p.color,fillOpacity:1,strokeColor:"#ffffff",strokeWeight:2.5}}); mk.addListener("click",()=>open(p.id)); });
+}
 function mapView(spec){
  const pr = proj(spec.pts, spec.big ? 0.8 : (spec.min||0.016)), xy = spec.pts.map(pr);
  let h = baseSVG(pr, spec.big);
@@ -766,6 +782,7 @@ function mapView(spec){
 function mountMaps(){
  const q = MAPQ.splice(0);
  for (let i=LMAPS.length-1;i>=0;i--) if(!document.body.contains(LMAPS[i].getContainer())){ try{LMAPS[i].remove()}catch(e){} LMAPS.splice(i,1); }
+ if (GM && window.google?.maps) { q.forEach(s=>{ try{ const el=document.getElementById(s.id); if(el) gmMount(el,s); }catch(e){ console.warn("gmaps",e); } }); return; }
  if (!LEAF || !window.L) return;
  q.forEach(s=>{ try{ const el=document.getElementById(s.id); if(!el) return; el.innerHTML=""; el.style.height="420px";
   const m=L.map(el,{scrollWheelZoom:false}); LMAPS.push(m);
@@ -776,7 +793,7 @@ function mountMaps(){
   s.pts.forEach(p=>L.marker([p.lat,p.lng],{title:p.name,icon:L.divIcon({className:"lpin",html:`<span style="background:${p.color};width:${p.small?16:28}px;height:${p.small?16:28}px">${p.label||""}</span>`,iconSize:[p.small?16:28,p.small?16:28]})}).on("click",()=>open(p.id)).addTo(m));
  }catch(e){ console.warn("mappa",e); } });
 }
-(function(){ try{ const i=new Image(); i.onload=()=>{ LEAF=true; draw(); }; i.src="https://a.basemaps.cartocdn.com/rastertiles/voyager/12/2014/1271.png"; }catch(e){} })();
+(function(){ try{ const i=new Image(); i.onload=()=>{ LEAF=true; if(!GM) draw(); }; i.src="https://a.basemaps.cartocdn.com/rastertiles/voyager/12/2014/1271.png"; }catch(e){} })();
 function map(route){
  const big = route.some(id=>P[id].c==="high");
  return mapView({pts: route.map((id,i)=>({id,lat:P[id].lat,lng:P[id].lng,name:P[id].n,label:i+1,color:"#13294b",tag:P[id].n.length<22?P[id].n:P[id].n.slice(0,20)+"…"})), line:true, big, aria:"Mappa del percorso", note:"Tappe in ordine: tocca un numero per la scheda. Strade e tempi veri con il pulsante Google Maps."});
@@ -884,7 +901,7 @@ function fmap(ids){
  const pts = ids.filter(id=>FD[id].lat>55.94&&FD[id].lat<55.99).map(id=>({id,lat:FD[id].lat,lng:FD[id].lng,name:FD[id].n,color:col[FD[id].ms[0]],small:true}));
  return mapView({pts, line:false, big:false, min:0.03, aria:"Mappa dei locali", note:'Pallini: <span style="color:#c08a12">●</span> colazione · <span style="color:#3f6b4a">●</span> pranzo · <span style="color:#7b3f7c">●</span> cena · <span style="color:#13294b">●</span> dopocena. Tocca un pallino per la scheda.'});
 }
-function view(){ setTimeout(()=>LMAPS.forEach(m=>{try{m.invalidateSize()}catch(e){}}),50); document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==st.view); document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view)); }
+function view(){ setTimeout(()=>{ LMAPS.forEach(m=>{try{m.invalidateSize()}catch(e){}}); if(GM){ if(st.view==="mangiare") food(); if(st.view==="itinerario") day(); } },50); document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==st.view); document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view)); }
 function draw(){ chips(); day(); lib(); food(); view(); }
 document.addEventListener("scroll",e=>{ if(e.target.id==="trk"){ const t=e.target; $("gc").textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${t.children.length}`; } },true);
 document.addEventListener("keydown",e=>{ const t=$("trk"); if(!t||!$("dlg").open) return; if(e.key==="ArrowRight") t.scrollBy({left:t.clientWidth,behavior:"smooth"}); if(e.key==="ArrowLeft") t.scrollBy({left:-t.clientWidth,behavior:"smooth"}); });
