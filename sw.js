@@ -1,4 +1,4 @@
-const CORE = "edi-core-v1", IMG = "edi-img";
+const CORE = "edi-core-v2", IMG = "edi-img";
 const CORE_FILES = ["./", "index.html", "lib/leaflet.js", "lib/leaflet.css", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(CORE_FILES)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("edi-core") && k !== CORE).map(k => caches.delete(k))))); self.clients.claim(); });
@@ -11,7 +11,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(req).then(res => put(CORE, req, res)).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
     return;
   }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) || u.hostname.endsWith("amazonaws.com")) {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => put(CORE, req, res))));
   }
 });
