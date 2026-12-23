@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edimburgo, itinerario</title>
+<meta name="claude:search" content="Guida interattiva a un viaggio di sei giorni a Edimburgo a Capodanno: programma ora per ora con tappe fisse e tappe a scelta suggerite in base a vicinanza, luce e chiusure, festa di Hogmanay e gita nelle Highlands. Raccolta di luoghi illustrati con voti a stelle, schede al tocco e anteprime al passaggio del mouse, lista di locali dove mangiare e link a Google Maps. Stile scozzese con tartan e colori dell'erica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f9,#0e1424);--card:light-dark(#fff,#161e33);--ink:light-dark(#16192b,#eceaf3);--mute:light-dark(#5d6178,#a3a6bd);--line:light-dark(#e3e1ea,#262f4a);--navy:#13294b;--heather:#7b3f7c;--thistle:light-dark(#7b3f7c,#c99bd0);--moss:#3f6b4a;--red:#a8262e;--map:light-dark(#eef0f5,#121a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+h1,h2{font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #c99bd0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tartan{background-color:var(--navy);background-image:repeating-linear-gradient(90deg,rgba(63,107,74,.55) 0 22px,transparent 22px 60px,rgba(168,38,46,.5) 60px 64px,transparent 64px 96px),repeating-linear-gradient(0deg,rgba(63,107,74,.55) 0 22px,transparent 22px 60px,rgba(168,38,46,.5) 60px 64px,transparent 64px 96px)}
+header{color:#fff}
+.hero{background:linear-gradient(180deg,rgba(19,41,75,.55),rgba(19,41,75,.92));padding:26px 0 18px}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:8px 0 0;color:#dcd8ea;max-width:62ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scroll-snap-type:x mandatory}
+.chip{flex:0 0 132px;scroll-snap-align:start;text-align:left;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:10px 12px;min-height:64px}
+.chip b{display:block;font-size:19px}
+.chip span{font-size:14px;color:#dcd8ea}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.chip[aria-pressed=true] span{color:var(--heather)}
+</style>
+<header class="tartan">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Edimburgo, Hogmanay 2026</h1>
+      <p>Dal 31 dicembre al 5 gennaio, in sei. Scegli un giorno per il programma ora per ora, tocca un luogo per la sua scheda.</p>
+      <div class="chips" id="chips" aria-label="Giorni del viaggio"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.day{padding:22px 0 8px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.dhead h2{font-size:clamp(28px,4.5vw,40px);color:var(--thistle)}
+.dhead p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:6px;background:var(--heather);color:#fff;text-decoration:none;font-weight:700;border:0}
+.btn:hover{background:#5f2f60}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.opt{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 16px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--heather)}
+.tl li.go::before{background:var(--heather)}
+.tl time{font-weight:800;color:var(--thistle);font-variant-numeric:tabular-nums}
+.tl h3{display:inline;font-size:18px;margin-left:8px}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:16px}
+.dur{display:inline-block;margin:4px 0 0;font-size:14px;font-weight:700;color:var(--moss);background:light-dark(#e8f0ea,#1c2b24);border-radius:4px;padding:1px 8px}
+.tl li.walk{padding:0 0 14px 22px;font-size:14px;color:var(--mute);font-style:italic}
+.tl li.walk::before{width:9px;height:9px;left:-6px;top:6px;border:0;background:var(--line)}
+.tl .pl{background:none;border:0;padding:0;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--thistle);text-underline-offset:3px;font-size:18px;margin-left:8px;min-height:32px}
+.side{display:grid;gap:14px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--heather);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.badge.s{background:var(--moss)}
+.badge.m{background:#c08a12}
+.tl li.meal{background:light-dark(#fbf5e8,#2a2416);border-color:#c08a12}
+.tl li.meal .pick{border-color:#c08a12;color:#9a6c0c}
+.tl li.fix::before{background:var(--heather);box-shadow:0 0 0 4px light-dark(#efe2f0,#2c2340)}
+.tl li.slot{background:light-dark(#f1f5f2,#16241d);border:1px dashed var(--moss);border-radius:8px;padding:10px 12px 12px 22px;margin:0 0 16px 10px}
+.tl li.slot::before{left:-19px;border-color:var(--moss);border-style:dashed}
+.free{font-weight:800;margin-left:8px;color:var(--mute)}
+.pick{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 14px;border-radius:6px;border:1px solid var(--moss);background:var(--card);font-weight:700;color:var(--moss)}
+.cands{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.cands li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.cands li svg{border-radius:6px}
+.cands li.off{opacity:.6}
+.cands li[hidden]{display:none}
+.sec{margin:16px 0 0;font-size:17px;color:var(--thistle)}
+#qs{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;margin-top:12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cands b{font-size:18px}
+.mini{display:block;font-size:13.5px;color:var(--mute)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+#hov{position:fixed;z-index:50;width:300px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+#hov svg{display:block;width:100%;height:auto}
+.mapbox{background:var(--map);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+#map{display:block;width:100%;height:auto}
+.note{font-size:14px;color:var(--mute);padding:8px 12px}
+.legs{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.leg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{height:26px;border-radius:4px;background:var(--heather);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar.car{background:var(--moss)}.bar.fly{background:var(--navy)}.bar.wait{background:#8a8da3}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tips h3{font-size:18px;margin-bottom:6px}
+.tips ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:16px}
+</style>
+<style>
+.vnav{position:sticky;top:0;z-index:30;background:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.vnav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
+.vb{flex:1 0 auto;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:800;font-size:16px}
+.vb[aria-pressed=true]{background:#fff;color:var(--navy)}
+[data-view][hidden]{display:none!important}
+</style>
+<nav class="vnav" aria-label="Sezioni"><div class="wrap"><button class="vb" data-v="itinerario">Itinerario</button><button class="vb" data-v="luoghi">Luoghi</button><button class="vb" data-v="mangiare">Dove mangiare</button></div></nav>
+<main class="wrap" data-view="itinerario">
+  <section class="day" id="day" aria-live="polite">
+    <div class="dhead">
+      <div><h2 id="dt"></h2><p id="ds"></p></div>
+      <a class="btn" id="gm" href="#" hidden>Percorso in Google Maps</a>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="dgrid">
+      <ol class="tl" id="tl"></ol>
+      <div class="side" id="side"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.lib{padding:28px 0 8px}
+.lib h2{font-size:clamp(28px,4.5vw,40px);color:var(--thistle)}
+.lib>p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(19,41,75,.08)}
+.card svg{display:block;width:100%;height:auto}
+img.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+img.th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--line)}
+.gal{position:relative;background:#000}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:28px;line-height:1}
+.gnav.prev{left:8px}.gnav.next{right:8px}
+.gcount{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:2px 8px;border-radius:10px}
+.card div{padding:12px 14px 14px}
+.card h3{font-size:20px}
+.card p{margin:4px 0 0;font-size:15.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--thistle);margin-bottom:2px}
+.rt{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin:8px 0 0;font-size:13.5px}
+.rt dt{color:var(--mute)}.rt dd{margin:0;color:#c08a12;letter-spacing:1px}
+.rt.big{font-size:16px;margin-top:12px}
+.meta{display:block;margin-top:6px;font-size:14px;font-weight:700}
+.warn{display:block;margin-top:6px;font-size:14px;font-weight:700;color:#b42318}
+.legend{color:var(--mute);font-size:15.5px;max-width:80ch}
+.sortl{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:14px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.food{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.meal h3{font-size:20px;color:var(--thistle);margin-bottom:6px}
+.meal ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.zone{color:var(--mute);font-size:13.5px}
+.edit{margin:28px 0 0;background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px}
+.edit h2{font-size:26px}
+.edit p{margin:6px 0 0;color:#dcd8ea;max-width:70ch}
+</style>
+<section class="wrap lib" data-view="luoghi">
+  <h2>Luoghi</h2>
+  <p>Tutti i posti del viaggio più qualche alternativa per il giorno libero. Tocca una scheda per la descrizione completa e le informazioni pratiche.</p>
+  <p class="legend">Voti da 1 a 5: <b>Bellezza</b> quanto colpisce; <b>Imperdibile</b> se è da fare per forza (5) o solo se avanza tempo (1); <b>Harry Potter</b> il legame con la saga; <b>Adatto a gennaio</b> se regge buio, pioggia e chiusure festive; <b>Facile per il ginocchio</b> 5 se è piano, 1 se ci sono salite o scale vere.</p>
+  <div class="filters" id="filters"></div>
+  <label class="sortl">Ordina per <select id="sort"><option value="imp">Imperdibile</option><option value="bel">Bellezza</option><option value="hp">Harry Potter</option><option value="win">Adatto a gennaio</option><option value="knee">Facile per il ginocchio</option><option value="none">Ordine della lista</option></select></label>
+  <div class="cards" id="cards"></div>
+  <div class="edit">
+    <h2>Cambiare il programma</h2>
+    <p>Dimmelo a voce o in chat, per esempio “sposta Holyrood al 4” o “aggiungi il Camera Obscura il 1° pomeriggio”: aggiorno io questa pagina, così la versione è una sola anche per gli altri. Le foto sono quelle raccolte da Giordano: nella scheda di ogni luogo si scorrono tutte.</p>
+  </div>
+</section>
+
+<section class="wrap lib" data-view="mangiare">
+  <h2>Dove mangiare</h2>
+  <p>I locali della lista della vostra amica, controllati uno per uno, più qualche correzione. Tocca una scheda per i dettagli, Maps e foto.</p>
+  <p class="legend">Voti da 1 a 5: <b>Bellezza del locale</b> quanto è bello l'ambiente; <b>Imperdibile</b> se vale il viaggio; <b>Costo</b> la spesa indicativa a persona in sterline; <b>Velocità</b> 5 se si prende al volo, 1 se è una cena lunga o c'è coda; <b>Adatto a 6 persone</b> se è facile trovare posto per tutti.</p>
+  <div class="filters" id="ffilters"></div>
+  <label class="sortl">Ordina per <select id="fsort"><option value="imp">Imperdibile</option><option value="bel">Bellezza del locale</option><option value="cheap">Più economici</option><option value="fast">Più veloci</option><option value="group">Adatti a 6 persone</option></select></label>
+  <div id="fmap"></div>
+  <div class="cards" id="fcards" style="margin-top:16px"></div>
+</section>
+
+<style>
+dialog{border:0;padding:0;border-radius:12px;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(14,20,36,.6)}
+dialog svg{display:block;width:100%;height:auto}
+.dl{padding:16px 20px 20px}
+.dl h3{font-size:28px;font-weight:800;color:var(--thistle)}
+.dl p{margin:10px 0 0}
+.dl .info{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:16px}
+.dl .knee{color:#b45309;font-size:16px}
+.dl .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ghost{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+footer{margin-top:32px;color:#dcd8ea;font-size:14px}
+footer .wrap{padding:18px 16px;background:rgba(19,41,75,.9)}
+</style>
+<dialog id="dlg" aria-labelledby="dlh"><div id="dlb"></div></dialog>
+<div id="hov" hidden></div>
+<footer class="tartan"><div class="wrap">Orari e prezzi verificati il 23 dicembre 2026 su siti ufficiali e guide recenti: ricontrolla prima di andare, i festivi cambiano. Tempi di guida e trasferimenti sono stime. Tappe Harry Potter dal reel di travelin.yellow; gite GetYourGuide 331341 e 77719.</div></footer>
+
+<script>
+{
+const P = {
+ castle:{n:"Castello di Edimburgo",c:"hp",lat:55.9486,lng:-3.1999,m:"castle",
+  s:"La fortezza su un vulcano spento che domina la città. Dentro ci sono i gioielli della Corona scozzese, la Pietra del Destino e la cappella più antica di Edimburgo.",
+  l:"È stato residenza reale, prigione e caserma. Da non perdere gli Honours of Scotland (corona, scettro e spada), la Stone of Destiny, il grande cannone Mons Meg e la cappella di St Margaret del XII secolo. Il One O'Clock Gun spara alle 13, ma non la domenica. Dalla spianata d'ingresso si vede tutta la New Town fino al mare.",
+  i:"1° gennaio: apre alle 11, ultimo ingresso 16. Dal 2 gennaio: 9:30–17, ultimo ingresso 16. Ingressi a fascia oraria: prenota online. Calcola almeno 2 ore.",k:"Rampe in salita e acciottolato."},
+ greyfriars:{n:"Greyfriars Kirkyard",c:"hp",lat:55.9466,lng:-3.1920,m:"graves",
+  s:"Cimitero del Seicento le cui lapidi hanno dato nomi alla saga: Thomas Riddell, McGonagall, Moodie e perfino un Potter.",
+  l:"Thomas Riddell morì nel 1806 a 72 anni: la sua tomba è così visitata che il comune ha segnalato l'erosione del terreno intorno. Le lapidi più cercate sono oltre la Flodden Wall, sul lato opposto all'ingresso. All'entrata c'è la statuetta di Greyfriars Bobby, il cane che vegliò per anni la tomba del padrone.",
+  i:"Ingresso libero. Di giorno è affollato: meglio presto la mattina."},
+ victoria:{n:"Victoria Street",c:"hp",lat:55.9485,lng:-3.1935,m:"houses",
+  s:"La strada curva con le facciate colorate che scende verso il Grassmarket: è il posto che più ricorda Diagon Alley.",
+  l:"Ha due livelli: in basso negozi indipendenti e botteghe a tema magico come Museum Context e Diagon House, in alto la Victoria Terrace, da cui si fa la foto della curva dall'alto. Di sera, con le luci accese, è ancora più bella.",
+  i:"Negozi di solito 10–18; a Capodanno orari ridotti.",k:"In salita verso George IV Bridge."},
+ elephant:{n:"The Elephant House",c:"hp",lat:55.9473,lng:-3.1917,m:"cafe",
+  s:"Il caffè su George IV Bridge dove J.K. Rowling scriveva, riaperto nel 2026 dopo l'incendio del 2021.",
+  l:"Rowling vi lavorò al primo libro guardando verso Greyfriars e il castello. Dopo il rogo dell'agosto 2021 il locale è rimasto chiuso più di quattro anni ed è stato ricostruito con una nuova Writers Room. Resta la tradizione delle dediche dei fan nei bagni.",
+  i:"Aperto tutti i giorni 10–18; orari festivi da verificare. A pranzo può esserci coda."},
+ grassmarket:{n:"Grassmarket",c:"hp",lat:55.9475,lng:-3.1962,m:"square",
+  s:"L'antica piazza del mercato ai piedi del castello, oggi piena di pub storici e locali.",
+  l:"Per secoli qui si tennero il mercato del bestiame e le impiccagioni pubbliche: il pub The Last Drop ne porta ancora il ricordo nel nome. Oggi è il posto per una pinta con il castello sopra la testa."},
+ vennel:{n:"The Vennel",c:"hp",lat:55.9466,lng:-3.1985,m:"steps",
+  s:"La scalinata tra Grassmarket e Lauriston Place con la vista più fotografata sul castello.",
+  l:"Lungo la scala restano tratti della Flodden Wall, le mura cinquecentesche della città. La foto classica si fa a metà salita, con i gradini in primo piano e il castello in fondo.",
+  k:"Scalinata ripida: la foto viene bene anche dal fondo."},
+ newcollege:{n:"New College",c:"hp",lat:55.9496,lng:-3.1951,m:"towers",
+  s:"La facoltà di teologia dell'università, con torri neogotiche che fanno pensare a Hogwarts.",
+  l:"Progettato da William Playfair a metà Ottocento in cima al Mound. Nel cortile interno c'è la statua di John Knox, il padre della Riforma scozzese.",
+  i:"Cortile visitabile quando l'edificio è aperto: nei festivi non è garantito."},
+ royalmile:{n:"Royal Mile e St Giles",c:"hp",lat:55.9495,lng:-3.1908,m:"spire",
+  s:"La via principale della Old Town, dal castello a Holyrood, con la cattedrale di St Giles a metà strada.",
+  l:"È lunga circa un miglio scozzese ed è tutta un susseguirsi di close e wynd, vicoli stretti che scendono ai lati. St Giles è la chiesa madre del presbiterianesimo: dentro, la Thistle Chapel è un capolavoro di legno intagliato.",
+  i:"St Giles a ingresso libero, con offerta suggerita.",k:"Tutta in leggera pendenza."},
+ hands:{n:"Impronte di J.K. Rowling",c:"hp",lat:55.9501,lng:-3.1900,m:"hand",
+  s:"Le mani di Rowling, dorate e incastonate nella pietra nel cortile delle City Chambers, di fronte a St Giles.",
+  l:"Sono state fatte per l'Edinburgh Award del 2008 e posate nel 2009 in pietra del Caithness, accanto a quelle di altri premiati. Entra dall'arco principale sulla Royal Mile: sono a terra nel cortile, molti passano senza vederle.",
+  i:"Gratuito, accessibile di giorno."},
+ potterrow:{n:"Potterrow Port",c:"hp",lat:55.9455,lng:-3.1877,m:"arch",
+  s:"Il sottopasso vicino a Bristo Square con la scritta Potterrow: per i fan è la prima foto del giro.",
+  l:"Potterrow è una via storica della zona universitaria. Il nome ha fatto del sottopasso una tappa scherzosa dei tour a tema, ed è comodo come punto di partenza a due passi da Greyfriars."},
+ calton:{n:"Calton Hill",c:"city",lat:55.9554,lng:-3.1826,m:"hill",
+  s:"La collina in centro con il miglior panorama sulla città e una collezione di monumenti neoclassici.",
+  l:"In cima c'è il National Monument, copia incompiuta del Partenone: i lavori si fermarono nel 1829 per mancanza di soldi. Il Nelson Monument ha la forma di un cannocchiale rovesciato e 143 gradini. Dal Dugald Stewart Monument si fa la foto classica verso il castello e la Old Town.",
+  i:"Accesso libero a ogni ora.",k:"Breve salita con scalini da Regent Road."},
+ scott:{n:"Scott Monument",c:"city",lat:55.9524,lng:-3.1933,m:"spire",
+  s:"Torre gotica di 61 metri su Princes Street, il monumento più grande al mondo dedicato a uno scrittore.",
+  l:"È dedicata a Sir Walter Scott. Ha 287 gradini su una scala a chiocciola che si stringe salendo, con quattro gallerie panoramiche. D'inverno, di notte, è illuminata.",
+  i:"Negli ultimi anni chiuso il 1° e 2 gennaio; d'inverno orari ridotti con pausa pranzo 12:30–13:45. Biglietto £8–9.",k:"287 gradini stretti: con il ginocchio basta vederla da fuori."},
+ ross:{n:"Ross Fountain",c:"city",lat:55.9498,lng:-3.2010,m:"fountain",
+  s:"La fontana in ghisa dipinta nei Princes Street Gardens, con il castello alle spalle.",
+  l:"Fusa in Francia e montata qui nel 1872, è stata restaurata pochi anni fa. È l'inquadratura da cartolina: fontana in primo piano e rocca del castello sopra."},
+ dean:{n:"Dean Village",c:"city",lat:55.9524,lng:-3.2177,m:"village",
+  s:"L'antico villaggio dei mulini sul Water of Leith, a dieci minuti dal West End: sembra di essere in campagna.",
+  l:"Nato nel XII secolo, ha avuto fino a undici mulini ad acqua. Il palazzo in arenaria rossa con la torre dell'orologio è Well Court, costruito nel 1886 come case modello per gli operai dal proprietario del giornale The Scotsman. Sopra il villaggio passa il Dean Bridge di Thomas Telford.",
+  i:"Arriva entro le 15 per avere luce.",k:"Discesa da Bells Brae fino al fiume, poi risalita."},
+ holyrood:{n:"Palazzo di Holyroodhouse",c:"extra",lat:55.9527,lng:-3.1722,m:"palace",
+  s:"Il palazzo reale in fondo alla Royal Mile, residenza ufficiale del re in Scozia.",
+  l:"È legato a Maria Stuarda: nei suoi appartamenti fu ucciso davanti a lei il segretario David Rizzio. Accanto ci sono le rovine dell'abbazia e, alle spalle, Arthur's Seat.",
+  i:"D'inverno aperto da giovedì a lunedì, 9:30–16:30, ultimo ingresso 15:15; chiuso martedì e mercoledì. Biglietto circa £22–26."},
+ marykings:{n:"The Real Mary King's Close",c:"extra",lat:55.9500,lng:-3.1904,m:"arch",
+  s:"Un'ora di visita guidata nei vicoli del Seicento rimasti sepolti sotto la Royal Mile.",
+  l:"Le guide in costume raccontano peste, case sovraffollate e fantasmi in un intero close rimasto sotto gli edifici costruiti sopra. I tour partono circa ogni dieci minuti.",
+  i:"Spesso esaurito: prenota online. Biglietto circa £28–30.",k:"Scale ripide nel sottosuolo."},
+ camera:{n:"Camera Obscura",c:"extra",lat:55.9490,lng:-3.1957,m:"lens",
+  s:"Cinque piani di illusioni ottiche e una camera oscura dell'Ottocento, con terrazza panoramica sul tetto.",
+  l:"È in questo edificio dal 1853: oltre cento esperimenti interattivi, il tunnel vortice, il labirinto di specchi e la proiezione dal vivo della città su un tavolo. Buona idea per il pomeriggio col buio o con la pioggia.",
+  i:"Aperta anche nei festivi fino a sera; calcola 1,5 ore.",k:"Niente ascensore: si sale a piedi."},
+ museum:{n:"National Museum of Scotland",c:"extra",lat:55.9470,lng:-3.1892,m:"palace",
+  s:"Il grande museo gratuito della città: dalla pecora Dolly agli scacchi di Lewis, con terrazza sul tetto.",
+  l:"Storia, scienza e natura in un edificio vittoriano con una hall luminosa piena di animali sospesi. Dalla terrazza in cima si vede il castello. A due passi da Greyfriars.",
+  i:"Ingresso gratuito; orari festivi da verificare."},
+ arthur:{n:"Arthur's Seat",c:"extra",lat:55.9441,lng:-3.1618,m:"hill",
+  s:"Il vulcano spento nel parco di Holyrood: 251 metri con vista su città e mare.",
+  l:"La salita classica parte da Holyrood e dura circa un'ora tra andata e ritorno, su sentiero ripido e irregolare. D'inverno c'è spesso vento forte in cima.",
+  k:"Salita vera: con il ginocchio è sconsigliata. Per il panorama scegli Calton Hill."},
+ kilmahog:{n:"Kilmahog",c:"high",lat:56.2430,lng:-4.2385,m:"cow",
+  s:"Villaggio vicino a Callander, porta delle Highlands: qui si incontrano le mucche highland dal pelo rosso.",
+  l:"Prima sosta del pullman, per colazione e foto alle hairy coos nel recinto accanto al negozio di lana."},
+ glencoe:{n:"Three Sisters, Glencoe",c:"high",lat:56.6680,lng:-5.0400,m:"glen",
+  s:"Tre creste gemelle sopra la valle più spettacolare, e più tragica, della Scozia.",
+  l:"Glencoe è nota per il massacro del 1692, quando i soldati ospitati dai MacDonald li uccisero all'alba. Il paesaggio è entrato anche nei film di Harry Potter: la capanna di Hagrid del Prigioniero di Azkaban fu costruita qui."},
+ fortwilliam:{n:"Fort William",c:"high",lat:56.8198,lng:-5.1052,m:"houses",
+  s:"Cittadina sul Loch Linnhe ai piedi del Ben Nevis, la montagna più alta del Regno Unito.",
+  l:"Un'ora di sosta per un caffè e due passi in centro. Con il cielo limpido si vede la cima del Ben Nevis, 1.345 metri."},
+ glenfinnan:{n:"Viadotto di Glenfinnan",c:"high",lat:56.8763,lng:-5.4317,m:"viaduct",
+  s:"Il viadotto curvo a 21 archi su cui corre l'Hogwarts Express nei film.",
+  l:"Costruito negli anni Novanta dell'Ottocento, è la struttura più lunga della West Highland Line. Il treno a vapore Jacobite d'inverno non circola, ma i treni regolari ci passano più volte al giorno. Davanti, sul Loch Shiel, il Glenfinnan Monument ricorda la rivolta giacobita del 1745.",
+  k:"Il punto panoramico è a 15–30 minuti di sentiero in salita, irregolare."},
+ neptune:{n:"Neptune's Staircase",c:"high",lat:56.8455,lng:-5.1010,m:"locks",
+  s:"Otto chiuse in fila sul Caledonian Canal, la scala d'acqua più lunga della Gran Bretagna.",
+  l:"Progettate da Thomas Telford all'inizio dell'Ottocento, alzano le barche di circa 20 metri. Breve sosta con vista sul Ben Nevis."},
+ pitlochry:{n:"Pitlochry",c:"high",lat:56.7024,lng:-3.7349,m:"houses",
+  s:"Cittadina vittoriana del Perthshire, con distillerie e la scala per salmoni sulla diga.",
+  l:"Ultima sosta prima di rientrare a Edimburgo. A gennaio ci arrivate col buio: giusto il tempo di sgranchirsi le gambe."},
+ spean:{n:"Spean Bridge",c:"high",lat:56.8898,lng:-4.9220,m:"glen",
+  s:"Villaggio con il Commando Memorial, monumento ai commando addestrati qui nella Seconda guerra mondiale.",
+  l:"Sosta lunga per pranzo, con vista sul massiccio del Ben Nevis dal memoriale."},
+ fortaugustus:{n:"Fort Augustus",c:"high",lat:57.1450,lng:-4.6810,m:"locks",
+  s:"Villaggio all'estremità sud del Loch Ness, con le chiuse del Caledonian Canal.",
+  l:"Da qui partono le crociere sul lago, facoltative e a pagamento sul posto."},
+ urquhart:{n:"Castello di Urquhart",c:"high",lat:57.3240,lng:-4.4415,m:"loch",
+  s:"Le rovine di un castello medievale su un promontorio del Loch Ness, uno dei luoghi più fotografati della Scozia.",
+  l:"Fu fatto saltare nel 1692 perché non finisse ai giacobiti. Dalla Grant Tower si guarda il lago, dove si cerca Nessie.",
+  i:"D'inverno 9:30–16:30, ultimo ingresso un'ora prima. Ingresso facoltativo nel tour, circa £14,50 alla cassa (meno online).",k:"Discesa e risalita ripide dal centro visite."},
+ inverness:{n:"Inverness",c:"high",lat:57.4778,lng:-4.2247,m:"houses",
+  s:"Capitale delle Highlands sul fiume Ness, con il castello in arenaria rossa.",
+  l:"Un'ora in città, già col buio: passeggiata sul lungofiume e un pasto caldo."},
+ writers:{n:"Writers' Museum",c:"museum",f:1,lat:55.9497,lng:-3.1937,m:"towers",
+  s:"Piccolo museo gratuito in una casa del 1622 dedicato a Burns, Scott e Stevenson, in un vicolo della Royal Mile.",
+  l:"Scale a chiocciola, porte basse e oggetti personali dei tre scrittori, tra cui manoscritti di Stevenson. Fuori, nel Makars' Court, frasi di autori scozzesi sono incise nelle lastre del selciato."},
+ whisky:{n:"Scotch Whisky Experience",c:"museum",f:1,lat:55.9488,lng:-3.1965,m:"lens",
+  s:"Visita guidata nel mondo del whisky accanto al castello, con degustazione e una delle collezioni di bottiglie più grandi al mondo.",
+  l:"Si parte con un giro su un barile e si finisce nella sala con migliaia di bottiglie. Il tour base dura circa 50 minuti con una degustazione; quelli più lunghi ne includono diverse."},
+ surgeons:{n:"Surgeons' Hall Museums",c:"museum",f:1,lat:55.9468,lng:-3.1857,m:"palace",
+  s:"Museo di chirurgia e anatomia con una delle collezioni di patologia più antiche del Regno Unito.",
+  l:"Barattoli, strumenti e la storia della medicina a Edimburgo, compresi i famigerati Burke e Hare. Contiene resti umani: non è per tutti."},
+ oldcollege:{n:"Old College",c:"view",f:1,lat:55.9474,lng:-3.1876,m:"palace",
+  s:"Il cortile neoclassico più antico dell'università, su South Bridge.",
+  l:"Progettato da Robert Adam e completato da William Playfair, è un bel colpo d'occhio in cinque minuti se passate di lì."},
+ heart:{n:"Heart of Midlothian",c:"view",f:1,lat:55.9496,lng:-3.1914,m:"heart",
+  s:"Il cuore di pietre nel selciato davanti a St Giles, dove sorgeva la vecchia prigione.",
+  l:"Segna l'ingresso dell'Old Tolbooth, demolito nel 1817. Per tradizione si sputa sul cuore per buona fortuna: guardatevi intorno prima di farlo."},
+ cockburn:{n:"Cockburn Street",c:"view",f:1,lat:55.9510,lng:-3.1900,m:"houses",
+  s:"La via in curva tra Royal Mile e stazione, con negozi indipendenti e facciate vittoriane.",
+  l:"Comoda per scendere dalla Old Town a Waverley e alla New Town.",k:"In discesa ripida verso la stazione."},
+ canongate:{n:"Canongate Kirkyard",c:"view",f:1,lat:55.9516,lng:-3.1785,m:"graves",
+  s:"Cimitero storico nella parte bassa della Royal Mile, molto più tranquillo di Greyfriars.",
+  l:"Qui è sepolto l'economista Adam Smith. Si abbina bene alla visita di Holyrood."},
+ natgallery:{n:"Scottish National Gallery",c:"museum",f:1,lat:55.9509,lng:-3.1960,m:"palace",
+  s:"La grande pinacoteca sul Mound, gratuita: da Raffaello a Rembrandt e i pittori scozzesi.",
+  l:"A gennaio torna Turner in January, la mostra gratuita degli acquerelli di Turner esposti solo in questo mese. Perfetta per un pomeriggio col buio.",
+  i:"Ingresso gratuito. 1° gennaio 12–17, altri giorni 10–17."},
+ portrait:{n:"Scottish National Portrait Gallery",c:"museum",f:1,lat:55.9553,lng:-3.1934,m:"towers",
+  s:"Galleria di ritratti in un palazzo neogotico in arenaria rossa, con una hall d'ingresso spettacolare.",
+  l:"Anche solo la Great Hall, con il fregio dipinto dei personaggi della storia scozzese, vale la deviazione.",
+  i:"Ingresso gratuito. 1° gennaio 12–17, altri giorni 10–17."},
+ circus:{n:"Circus Lane",c:"north",f:1,lat:55.9573,lng:-3.2063,m:"houses",
+  s:"Il vicolo curvo di Stockbridge con le casette basse e la chiesa in fondo, tra i più fotografati della città.",
+  l:"Stockbridge è il quartiere di bakery e caffè: si abbina bene a Dean Village, a 15 minuti a piedi lungo il fiume."},
+ botanic:{n:"Royal Botanic Garden",c:"north",f:1,lat:55.9653,lng:-3.2091,m:"glass",
+  s:"Giardino botanico gratuito di 28 ettari, con vista sullo skyline e le grandi serre vittoriane.",
+  l:"D'inverno il giardino è spoglio ma la vista sulla città è bella. Le Palm Houses hanno riaperto nell'ottobre 2026 dopo cinque anni di restauri.",
+  i:"Nov–gen 10–16; chiuso il 1° gennaio. Giardino gratuito, serre a pagamento."},
+ modern:{n:"Modern One e Modern Two",c:"museum",f:1,lat:55.9509,lng:-3.2280,m:"palace",
+  s:"Le due sedi di arte moderna, una di fronte all'altra vicino a Dean Village, con sculture nel parco.",
+  l:"Hanno senso se vi piace l'arte moderna e siete già a Dean Village."},
+ britannia:{n:"Royal Yacht Britannia",c:"north",f:1,lat:55.9822,lng:-3.1774,m:"ship",
+  s:"Lo yacht della famiglia reale per 44 anni, ormeggiato a Leith: si visitano cinque ponti.",
+  l:"Appartamenti reali, sala da pranzo di Stato, cabine dell'equipaggio e la sala macchine. Audioguida in molte lingue, compreso l'italiano, e sala da tè sul ponte.",
+  i:"Gennaio: ingresso 10–15, chiude alle 17; chiuso il 1° gennaio. Circa £23 online."},
+ shore:{n:"The Shore, Leith",c:"north",f:1,lat:55.9763,lng:-3.1700,m:"village",
+  s:"Il vecchio porto di Leith, con case dei mercanti sul fiume e ristoranti di pesce.",
+  l:"Bello al tramonto, dopo il Britannia. È anche la zona dei ristoranti più premiati della città."},
+ magic:{n:"Department of Magic",c:"hp",f:1,lat:55.9493,lng:-3.1873,m:"arch",
+  s:"Bar sotterraneo a tema maghi dove si preparano cocktail-pozione, con due escape room per gruppi fino a 6.",
+  l:"In Blair Street, nella Old Town. Non ha legami ufficiali con Harry Potter, ma il tema è quello. L'esperienza cocktail dura circa 1 ora e 15: siete esattamente in sei.",
+  i:"Prenotazione necessaria.",k:"Locale sotterraneo, con scale."},
+ meet:{n:"190 High Street",c:"none",lat:55.9500,lng:-3.1890,m:"spire",s:"Punto di ritrovo della gita sulla Royal Mile.",l:""}
+};
+const CAT = {all:"Tutti",hp:"Harry Potter",view:"Panorami e vie",museum:"Musei e interni",north:"Stockbridge e Leith",high:"Highlands",friend:"Dalla lista dell'amica"};
+const RECAT = {calton:"view",scott:"view",ross:"view",dean:"view",arthur:"view",holyrood:"museum",marykings:"museum",camera:"museum",museum:"museum"};
+for (const k in RECAT) P[k].c = RECAT[k];
+const LAB = ["Bellezza","Imperdibile","Harry Potter","Adatto a gennaio","Facile per il ginocchio"];
+/* [bellezza, imperdibile, hp, gennaio, ginocchio, durata, costo, avviso] */
+const RT = {
+ castle:[5,5,2,4,2,"2–3 ore","A pagamento, prenota"],
+ royalmile:[4,5,1,4,3,"1 ora","Gratis"],
+ victoria:[5,5,5,4,3,"45 min","Gratis"],
+ greyfriars:[4,4,5,2,4,"45 min","Gratis"],
+ elephant:[2,3,5,5,5,"1 ora","Pranzo"],
+ grassmarket:[4,3,1,3,4,"30 min","Gratis"],
+ vennel:[4,3,1,2,1,"15 min","Gratis"],
+ newcollege:[3,2,3,2,4,"15 min","Gratis"],
+ hands:[1,2,4,4,5,"10 min","Gratis"],
+ potterrow:[1,1,3,3,5,"5 min","Gratis"],
+ calton:[5,5,1,2,2,"1 ora","Gratis"],
+ scott:[4,3,1,3,5,"15 min da fuori","£8–9 per salire"],
+ ross:[4,2,1,2,5,"15 min","Gratis"],
+ dean:[5,4,2,2,2,"1 ora","Gratis"],
+ arthur:[5,3,1,1,1,"2–3 ore","Gratis"],
+ holyrood:[4,4,1,5,4,"1 ora e 30","£22–26"],
+ marykings:[3,4,1,5,2,"1 ora","£28–30"],
+ camera:[3,3,1,5,2,"1 ora e 30","A pagamento"],
+ museum:[4,4,1,5,5,"2 ore","Gratis"],
+ writers:[3,2,1,5,3,"45 min","Gratis","Chiuso dal 23 dicembre al 3 gennaio: aperto solo il 4."],
+ whisky:[3,3,1,5,5,"1 ora","Da £25"],
+ surgeons:[3,2,1,5,4,"2 ore","£10","Chiuso per le feste fino al 5 gennaio: per voi non è visitabile."],
+ oldcollege:[3,1,1,2,5,"10 min","Gratis"],
+ heart:[1,2,1,4,5,"2 min","Gratis"],
+ cockburn:[4,2,1,3,2,"15 min","Gratis"],
+ canongate:[3,2,1,2,4,"20 min","Gratis"],
+ natgallery:[4,4,1,5,5,"1–1,5 ore","Gratis"],
+ portrait:[5,3,1,5,5,"1 ora","Gratis"],
+ circus:[4,3,1,2,4,"15 min","Gratis"],
+ botanic:[3,2,1,2,4,"1,5 ore","Gratis, serre a pagamento","Chiuso il 1° gennaio."],
+ modern:[3,2,1,4,4,"1 ora","Gratis"],
+ britannia:[4,4,1,5,3,"2 ore","Circa £23","Chiuso il 1° gennaio; ultimo ingresso alle 15."],
+ shore:[3,2,1,2,5,"45 min","Gratis"],
+ magic:[3,3,5,5,2,"1 ora e 15","A pagamento, prenota"],
+ kilmahog:[3,2,1,3,5,"30 min","Nel tour"],
+ glencoe:[5,5,3,3,5,"15 min","Nel tour"],
+ fortwilliam:[3,2,1,3,5,"1 ora","Nel tour"],
+ glenfinnan:[5,5,5,2,2,"1 ora","Nel tour"],
+ neptune:[3,2,1,2,5,"15 min","Nel tour"],
+ pitlochry:[3,2,1,2,5,"20–30 min","Nel tour"],
+ spean:[3,2,1,3,5,"1 ora e 30","Nel tour"],
+ fortaugustus:[3,3,1,2,5,"Sosta","Crociera extra"],
+ urquhart:[4,4,1,2,2,"1 ora e 30","Circa £14,50, facoltativo"],
+ inverness:[3,2,1,3,5,"1 ora","Nel tour"]
+};
+const CLOSED = {writers:["31","1","2","3"],scott:["1","2"],botanic:["1"],britannia:["1"],surgeons:["31","1","2","3","4"],holyrood:[]};
+const OUT = new Set(["calton","dean","ross","circus","vennel","grassmarket","potterrow","oldcollege","heart","cockburn","canongate","arthur","shore","greyfriars","victoria","hands","scott","newcollege"]);
+const mins = t => { const [h,m]=t.replace("~","").split(":").map(Number); return h*60+m; };
+const walk = (a,b) => { if(!a||!b) return 0; const r=6371,t=Math.PI/180,dl=(b.lng-a.lng)*t,dp=(b.lat-a.lat)*t; const h=Math.sin(dp/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dl/2)**2; return Math.round(2*r*Math.asin(Math.sqrt(h))*1.3/4.5*60); };
+const durMin = t => { if(!t) return 30; const n=parseFloat(t.replace(",",".")); if(/or[ae]/.test(t)) return n*60+(/e 30/.test(t)?30:0); return n||30; };
+const OTHER = (day) => { const o=new Set(); Dy.forEach(d=>{ if(d.k===day||!d.tl) return; d.tl.forEach(e=>{ if(!Array.isArray(e)&&e.slot&&st.pick[e.slot]&&st.pick[e.slot]!=="none") o.add(st.pick[e.slot]); if(!Array.isArray(e)&&e.slot&&!(e.slot in st.pick)&&e.c.length) o.add(e.c[0]); }); }); return o; };
+function rank(slot, day, prev, used){
+ const other = OTHER(day);
+ return slot.c.map(id=>{
+  const r=RT[id]||[3,3,1,3,3], closed=(CLOSED[id]||[]).includes(day), dark=mins(slot.from)>=15*60+45&&OUT.has(id), w=walk(prev,P[id]);
+  const dur=durMin(r[5]), len=mins(slot.to)-mins(slot.from), long=dur>len+20;
+  const score=r[0]+r[1]+r[2]-(dark?3:0)-(r[4]<=1?4:0)-(long?3:0)-Math.max(0,Math.round((w-8)/8))-(used.has(id)?20:0)-(other.has(id)?6:0);
+  return {id,r,closed,dark,w,score,used:used.has(id)};
+ }).sort((a,b)=>(a.closed-b.closed)||(b.score-a.score));
+}
+function mealPlan(){
+ const out={}, used=new Set();
+ Dy.forEach(d=>{ const tl=d.opt?d.opt[st.opt].tl:d.tl; let prev=null;
+  tl.forEach(e=>{ if(Array.isArray(e)){ if(P[e[1]]) prev=P[e[1]]; return; }
+   if(e.slot){ const v=st.pick[e.slot] ?? e.c[0]; if(P[v]) prev=P[v]; return; }
+   if(e.meal){ const v = e.meal in st.pick ? st.pick[e.meal] : frank(e,d.k,prev,used).find(x=>!x.closed)?.id; out[e.meal]=v; if(FD[v]){ used.add(v); prev=FD[v]; } }
+  }); });
+ return {out,used};
+}
+function frank(slot, day, prev, used){
+ return Object.keys(FD).filter(id=>FD[id].ms.includes(slot.k)).map(id=>{
+  const f=FD[id], r=f.r, closed=(f.cl||[]).includes(day), w=walk(prev,f);
+  const late = slot.k==="cen" && day==="2";
+  const score = r[0]+r[1]+r[4] + (late? r[3]*1.5 : slot.k==="pra"? r[3]*0.6 : 0) - (late? r[2]*1.5 : 0) - Math.max(0,(w-6)/4) - (closed?20:0) - (used&&used.has(id)?8:0);
+  return {id,r,closed,w,score};
+ }).sort((a,b)=>(a.closed-b.closed)||(b.score-a.score));
+}
+const stars = n => "★".repeat(n)+"☆".repeat(5-n);
+const FOOD = [
+ ["The Milkman","col","Old Town","Caffè piccolo e fotogenico, ottima pasticceria: colazione veloce prima dei vicoli."],
+ ["Clarinda's Tearoom","col","Canongate","Sala da tè tradizionale per scones, torte e tè."],
+ ["Mimi's Bakehouse","col","Canongate","Torte e pasticceria, in alcune sedi anche brunch salato."],
+ ["Coro Chocolate Cafe","col","Frederick Street","Pancake, waffle, crêpe e cioccolata: colazione molto dolce."],
+ ["Twelve Triangles","col","Varie sedi","Bakery artigianale: croissant, pane e qualcosa di salato."],
+ ["Snax Cafe","col","Centro","Colazione scozzese salata, abbondante ed economica."],
+ ["Stack & Still","col","New Town","Pancake dolci e salati, buono anche per un brunch tardo."],
+ ["Söderberg","col","Stockbridge, West End","Bakery svedese, cinnamon bun e toast leggeri."],
+ ["Lannan Bakery","col","Stockbridge","Pasticceria tra le più famose della città: spesso c'è coda."],
+ ["Fortitude Coffee","col","Stockbridge, Abbey Mount","Specialty coffee e dolci."],
+ ["Cairngorm Coffee","col","New Town","Caffè di qualità, dolci e toast."],
+ ["Bloom Coffee Bagels","col","Centro","Bagel farciti e caffè."],
+ ["Room & Rumours","col","Vicino a Waverley","Colazione leggera, caffè e dolci."],
+ ["Tempting Tattie","pra","Jeffrey Street","Patate al forno ripiene, veloce e sostanzioso; apre verso le 11."],
+ ["Oink","pra","Victoria Street, Canongate","Panini con maiale arrosto, comodi lungo il giro."],
+ ["Edinburgh Street Food","pra","Centro","Tanti banchi diversi: comodo in sei con gusti diversi."],
+ ["The Last Drop","pra","Grassmarket","Pub storico per un pranzo tradizionale."],
+ ["The Doric","pra","Vicino a Waverley","Gastro-pub pratico e informale."],
+ ["Howies","pra","Waterloo Place","Cucina scozzese, comodo prima di Calton Hill."],
+ ["Noto","pra","Thistle Street","Piatti contemporanei da condividere, anche a cena."],
+ ["The World's End","pra","Royal Mile bassa","Pub tradizionale, anche per cena."],
+ ["Alandas","pra","Forrest Road","Gelateria artigianale per una pausa dolce."],
+ ["The Witchery","cen","Sotto il castello","Ambienti storici e scenografici, cucina raffinata: la cena speciale."],
+ ["Whiski Bar & Restaurant","cen","Royal Mile","Cucina scozzese e tanti whisky."],
+ ["Royal Mile Tavern e The Mitre","cen","Royal Mile","Pub per una cena informale."],
+ ["Frankenstein","cen","Old Town","Locale a tema horror: per divertirsi, non per mangiare bene."],
+ ["The Scran & Scallie","cen","Stockbridge","Gastropub di Tom Kitchin, cucina scozzese moderna."],
+ ["The Spence","cen","St Andrew Square","Elegante, nella Gleneagles Townhouse."],
+ ["Lyla","cen","Royal Terrace","Alta cucina con menu degustazione, soprattutto pesce."],
+ ["Timberyard","cen","West End","Cucina stagionale in un ex magazzino, menu degustazione."],
+ ["The Kitchin","cen","Leith","Stella Michelin di Tom Kitchin. Chiuso domenica e lunedì: il 3 e il 4 non si può."],
+ ["The Little Chartroom","cen","Leith","Cucina contemporanea con menu stagionali."],
+ ["Rose Street Brewery, Queens Arms, Guildford Arms","cen","New Town","Pub food per una serata senza pretese."],
+ ["Department of Magic","dop","Blair Street","Cocktail-pozione a tema maghi: prenotate per sei."],
+ ["Polar Ice Bar","dop","George Street","Bar di ghiaccio stagionale; secondo la lista aperto fino al 2 gennaio, da verificare."],
+ ["The Jolly Botanist","dop","Haymarket","Gin e cocktail."]
+];
+const FD = {
+f_milkman:{"n": "The Milkman", "ms": ["col"], "z": "Cockburn Street, Old Town", "lat": 55.9505, "lng": -3.1891, "s": "Il caffè più fotografato della Old Town, in un'ex bottega di dolciumi che ha tenuto l'insegna originale.", "l": "Due locali sulla stessa via, al 7 e al 52 di Cockburn Street: specialty coffee che cambia spesso, brownie e dolci. I posti a sedere sono pochi, spesso si prende da portare via.", "i": "Lun–sab 8–17, dom 9–17.", "r": [4, 4, 1, 5, 1], "sv": "Bancone o asporto", "pr": "£4–8", "w": "", "cl": []},
+f_clarinda:{"n": "Clarinda's Tearoom", "ms": ["col", "pra"], "z": "69 Canongate, Royal Mile bassa", "lat": 55.9516, "lng": -3.1781, "s": "Sala da tè vintage aperta dal 1976, con tovagliette di pizzo: scones, torte e colazione scozzese.", "l": "È piccola, circa otto tavoli, e non prende prenotazioni: si entra e si aspetta. Comoda prima o dopo Holyrood.", "i": "Senza prenotazione, dalla mattina al pomeriggio.", "r": [4, 3, 2, 2, 2], "sv": "Tavolo, senza prenotazione", "pr": "£10–15", "w": "", "cl": []},
+f_mimis:{"n": "Mimi's Little Bakehouse", "ms": ["col"], "z": "250 Canongate, Royal Mile", "lat": 55.9512, "lng": -3.1806, "s": "Piccola bakery sulla Royal Mile con una vetrina enorme di torte, traybake e scones premiati.", "l": "Soprattutto da asporto, con pochissimi posti. Una colazione dolce mentre scendete verso Holyrood.", "i": "", "r": [3, 3, 1, 5, 2], "sv": "Asporto, pochi posti", "pr": "£4–8", "w": "", "cl": []},
+f_coro:{"n": "Coro Chocolate Cafe", "ms": ["col", "dop"], "z": "13 Frederick Street, New Town", "lat": 55.9534, "lng": -3.1985, "s": "Il paradiso del cioccolato: pancake, waffle, crêpe e fonduta.", "l": "Aperto dalle 10 alle 22, chiuso il martedì, e si può prenotare: va bene anche per un dolce dopo cena.", "i": "Ore 10–22, chiuso il martedì.", "r": [3, 3, 2, 3, 4], "sv": "Tavolo, prenotabile", "pr": "£10–20", "w": "", "cl": ["5"]},
+f_twelve:{"n": "Twelve Triangles", "ms": ["col", "pra"], "z": "Varie sedi, la più comoda a Comely Bank (Stockbridge)", "lat": 55.9601, "lng": -3.2146, "s": "Bakery artigianale famosa per il croissant alle mandorle cotto due volte e i bun al cardamomo.", "l": "Lievito madre a lievitazione lenta e sette sedi in città. Spesso c'è coda e i dolci migliori finiscono presto.", "i": "", "r": [3, 4, 1, 4, 2], "sv": "Bancone o asporto", "pr": "£4–8", "w": "", "cl": []},
+f_snax:{"n": "Snax Cafe", "ms": ["col", "pra"], "z": "West Register Street, dietro Princes Street", "lat": 55.9541, "lng": -3.1906, "s": "Greasy spoon storico: colazione scozzese abbondante e rolls a pochi soldi.", "l": "Niente fronzoli, porzioni enormi, apre presto. Pochissimi posti: perfetto da asporto.", "i": "Apre dalle 6:30–7:30.", "r": [1, 3, 1, 5, 1], "sv": "Bancone o asporto", "pr": "£5–10", "w": "", "cl": []},
+f_stack:{"n": "Stack & Still", "ms": ["col", "pra"], "z": "Hanover Street, New Town", "lat": 55.954, "lng": -3.196, "s": "Pancake in pila, dolci o salati, a colazione e a pranzo.", "l": "Si sceglie impasto, misura e farcitura. Sala grande e prenotazione non necessaria: comodo in sei.", "i": "", "r": [3, 2, 2, 3, 4], "sv": "Tavolo, senza prenotazione", "pr": "£10–15", "w": "", "cl": []},
+f_soderberg:{"n": "Söderberg", "ms": ["col", "pra"], "z": "Deanhaugh Street, Stockbridge (e altre sedi)", "lat": 55.9585, "lng": -3.2085, "s": "Caffè svedese: cinnamon e cardamom bun, toast e pizza a lievito madre.", "l": "Sette locali a Edimburgo. Quello di Stockbridge è a due passi da Dean Village e Circus Lane.", "i": "", "r": [3, 3, 2, 4, 3], "sv": "Tavolo o asporto", "pr": "£6–12", "w": "", "cl": []},
+f_lannan:{"n": "Lannan Bakery", "ms": ["col"], "z": "Hamilton Place, Stockbridge", "lat": 55.9585, "lng": -3.207, "s": "La bakery più famosa di Scozia: croissant e viennoiserie per cui si fa la coda anche un'ora.", "l": "Aperta da giovedì a domenica dalle 8, finché non finisce tutto. Solo asporto.", "i": "Gio–dom dalle 8, fino a esaurimento.", "r": [4, 5, 1, 1, 2], "sv": "Asporto, coda lunga", "pr": "£4–8", "w": "", "cl": ["4", "5"]},
+f_fortitude:{"n": "Fortitude Coffee", "ms": ["col"], "z": "Stockbridge e Abbey Mount", "lat": 55.959, "lng": -3.206, "s": "Uno degli specialty coffee più apprezzati della città, con dolci.", "l": "Due sedi secondo la lista della vostra amica: Stockbridge e Abbey Mount. Verificate quella più comoda.", "i": "", "r": [3, 3, 1, 4, 2], "sv": "Bancone", "pr": "£4–7", "w": "", "cl": []},
+f_cairngorm:{"n": "Cairngorm Coffee", "ms": ["col", "pra"], "z": "Frederick Street, New Town", "lat": 55.9536, "lng": -3.199, "s": "Caffè di qualità e brunch semplice: toast e piatti leggeri.", "l": "Tra i torrefattori storici della città, comodo prima di Princes Street.", "i": "", "r": [3, 2, 2, 4, 2], "sv": "Bancone o pochi tavoli", "pr": "£5–10", "w": "", "cl": []},
+f_bross:{"n": "Bross Bagels", "ms": ["col", "pra"], "z": "Waverley Mall, sopra la stazione", "lat": 55.952, "lng": -3.191, "s": "Bagel stile Montreal ripieni da deli newyorkese.", "l": "Nella lista c'era «Bloom Coffee Bagels», che non ho trovato: Bross è il bagel più famoso della città, con una sede proprio sopra Waverley.", "i": "", "r": [2, 3, 1, 5, 2], "sv": "Asporto o pochi posti", "pr": "£6–10", "w": "", "cl": []},
+f_rumours:{"n": "Room & Rumours", "ms": ["col"], "z": "East Market Street, sotto gli archi vicino a Waverley", "lat": 55.9512, "lng": -3.1868, "s": "Caffè sotto gli archi in mattoni, famoso per ciambelle e cinnamon roll vegani.", "l": "Piccolo e molto fotogenico, a due passi dalla stazione e da Calton Hill.", "i": "Tutti i giorni 8–16:30.", "r": [4, 3, 1, 4, 2], "sv": "Bancone o pochi tavoli", "pr": "£5–10", "w": "", "cl": []},
+f_tattie:{"n": "Tempting Tattie", "ms": ["pra"], "z": "18 Jeffrey Street, vicino a Waverley", "lat": 55.9506, "lng": -3.1854, "s": "Patate al forno ripiene dal 1974: veloce, caldo e sostanzioso.", "l": "Pochi sgabelli al bancone, meglio da asporto. Da provare la Rabbies Tattie con haggis.", "i": "Circa 11:30–20.", "r": [1, 3, 1, 5, 1], "sv": "Asporto", "pr": "£8–13", "w": "", "cl": []},
+f_oink:{"n": "Oink", "ms": ["pra"], "z": "Victoria Street (solo asporto) e 82 Canongate (con posti)", "lat": 55.9483, "lng": -3.194, "s": "Panini con maiale arrosto, intagliato dal maiale intero in vetrina.", "l": "Si sceglie misura, pane, ripieno (salvia e cipolla o haggis) e salsa. Victoria Street è solo asporto, Canongate ha posti a sedere.", "i": "Tutti i giorni 11–17 o fino a esaurimento.", "r": [2, 4, 1, 5, 2], "sv": "Asporto", "pr": "£5–9", "w": "", "cl": []},
+f_streetfood:{"n": "Edinburgh Street Food", "ms": ["pra", "cen"], "z": "Leith Street, Omni Centre", "lat": 55.956, "lng": -3.186, "s": "Mercato coperto con una decina di banchi di street food: ognuno sceglie il suo.", "l": "Tavoli comuni, la soluzione più comoda in sei con gusti diversi. Vicino a Calton Hill.", "i": "Tutti i giorni da mezzogiorno; cucine fino alle 21–22:30.", "r": [2, 3, 2, 4, 5], "sv": "Banchi e tavoli comuni", "pr": "£10–18", "w": "", "cl": []},
+f_lastdrop:{"n": "The Last Drop", "ms": ["pra", "cen"], "z": "Grassmarket", "lat": 55.9475, "lng": -3.1955, "s": "Pub storico sotto il castello, con cucina da pub scozzese.", "l": "Il nome ricorda le impiccagioni che si facevano sulla piazza. Pie, fish & chips e haggis.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo, al banco", "pr": "£15–25", "w": "", "cl": []},
+f_doric:{"n": "The Doric", "ms": ["pra", "cen"], "z": "Market Street, vicino a Waverley", "lat": 55.9509, "lng": -3.191, "s": "Gastro-pub storico e informale a due passi dalla stazione.", "l": "Comodo tra Old Town e New Town, con cucina scozzese semplice.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_howies:{"n": "Howies Waterloo Place", "ms": ["pra", "cen"], "z": "29 Waterloo Place, sotto Calton Hill", "lat": 55.9535, "lng": -3.186, "s": "Cucina scozzese di stagione in una grande sala georgiana, a prezzi onesti.", "l": "Aperto tutti i giorni a pranzo e a cena, con fino a 130 coperti: ottimo per un gruppo. Comodo prima o dopo Calton Hill.", "i": "Pranzo 11:30–14:30, cena dalle 17:15. Prenota.", "r": [4, 3, 2, 3, 5], "sv": "Tavolo, prenota", "pr": "£20–30", "w": "", "cl": []},
+f_noto:{"n": "Noto", "ms": ["pra", "cen"], "z": "47a Thistle Street, New Town", "lat": 55.9545, "lng": -3.198, "s": "Piatti piccoli da condividere con influenze asiatiche, Bib Gourmand Michelin.", "l": "Dello chef Stuart Ralston (lo stesso di Lyla): cucina curata a prezzi sensati. Da provare il bao all'anatra.", "i": "Tutti i giorni 12–14:30 e 17:30–21. Prenota.", "r": [3, 4, 3, 2, 3], "sv": "Tavolo, prenota", "pr": "£35–50", "w": "", "cl": []},
+f_worldsend:{"n": "The World's End", "ms": ["pra", "cen"], "z": "4 High Street, Royal Mile bassa", "lat": 55.9501, "lng": -3.1856, "s": "Pub tradizionale nel punto dove finivano le mura della città.", "l": "Atmosfera da vecchio pub scozzese e cucina semplice.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_alandas:{"n": "Alandas", "ms": ["pra", "dop"], "z": "Forrest Road, vicino a Greyfriars", "lat": 55.9455, "lng": -3.1903, "s": "Gelateria artigianale per una pausa dolce.", "l": "A due passi da Greyfriars e dal National Museum.", "i": "", "r": [2, 2, 1, 5, 3], "sv": "Bancone", "pr": "£4–7", "w": "", "cl": []},
+f_guildford:{"n": "The Guildford Arms", "ms": ["pra", "cen"], "z": "West Register Street", "lat": 55.9537, "lng": -3.1905, "s": "Pub vittoriano con soffitti decoratissimi e cucina da pub.", "l": "Uno dei pub più belli della città, vicino alla stazione.", "i": "", "r": [4, 2, 2, 3, 3], "sv": "Tavolo, al banco", "pr": "£15–25", "w": "", "cl": []},
+f_browns:{"n": "Brown's", "ms": ["pra", "cen"], "z": "131 George Street, New Town", "lat": 55.952, "lng": -3.203, "s": "Brasserie elegante aperta tutto il giorno, dalla colazione alla cena.", "l": "Sala grande e luminosa: facile trovare posto anche in sei.", "i": "Tutti i giorni 9–23.", "r": [4, 2, 3, 3, 5], "sv": "Tavolo", "pr": "£25–40", "w": "", "cl": []},
+f_witchery:{"n": "The Witchery", "ms": ["pra", "cen"], "z": "Castlehill, sotto il castello", "lat": 55.949, "lng": -3.197, "s": "Sale gotiche a lume di candela: la cena più scenografica di Edimburgo.", "l": "A pranzo c'è il menu a 2 portate a £34,50 (12–16:30), per vivere l'atmosfera spendendo meno. A cena alla carta. A Capodanno menu speciale da £180.", "i": "Prenotate subito.", "r": [5, 5, 4, 1, 3], "sv": "Tavolo, prenotare subito", "pr": "£35 pranzo, £70+ cena", "w": "", "cl": []},
+f_whiski:{"n": "Whiski Bar", "ms": ["cen", "dop"], "z": "119 High Street, Royal Mile", "lat": 55.9502, "lng": -3.188, "s": "Cucina scozzese e centinaia di whisky, spesso con musica dal vivo.", "l": "Atmosfera calda da pub, sulla Royal Mile.", "i": "", "r": [3, 3, 3, 3, 3], "sv": "Tavolo", "pr": "£20–35", "w": "", "cl": []},
+f_rmtavern:{"n": "Royal Mile Tavern", "ms": ["cen"], "z": "127 High Street, Royal Mile", "lat": 55.9503, "lng": -3.1873, "s": "Pub sulla Royal Mile con cucina da pub.", "l": "Informale e comodo dopo una giornata in Old Town.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_mitre:{"n": "The Mitre", "ms": ["cen"], "z": "131 High Street, Royal Mile", "lat": 55.9503, "lng": -3.1868, "s": "Pub storico sulla Royal Mile: pie, fish & chips e birre scozzesi.", "l": "Accanto al Royal Mile Tavern: se uno è pieno, provate l'altro.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_frank:{"n": "Frankenstein", "ms": ["cen", "dop"], "z": "26 George IV Bridge", "lat": 55.9475, "lng": -3.1918, "s": "Pub a tema Frankenstein in una ex chiesa, su tre piani, con spettacoli.", "l": "Per divertirsi più che per mangiare bene. Dopo le 20 solo maggiorenni.", "i": "", "r": [3, 2, 2, 3, 4], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_scran:{"n": "The Scran & Scallie", "ms": ["cen", "pra"], "z": "1 Comely Bank Road, Stockbridge", "lat": 55.9601, "lng": -3.214, "s": "Gastropub di Tom Kitchin: cucina scozzese moderna, senza formalità.", "l": "Il modo più accessibile di provare la cucina di Kitchin. Ottimo per il pranzo del 1° gennaio vicino a Dean Village.", "i": "Prenota.", "r": [4, 4, 3, 2, 4], "sv": "Tavolo, prenota", "pr": "£30–45", "w": "", "cl": []},
+f_spence:{"n": "The Spence", "ms": ["col", "pra", "cen"], "z": "39 St Andrew Square", "lat": 55.9545, "lng": -3.1925, "s": "Brasserie nell'ex salone di una banca con cupola: elegante e aperta tutto il giorno.", "l": "Dentro la Gleneagles Townhouse. Bella anche solo per una colazione speciale.", "i": "Colazione 7–10:30, poi 12–22.", "r": [5, 3, 4, 2, 4], "sv": "Tavolo, prenota", "pr": "£40+", "w": "", "cl": []},
+f_lyla:{"n": "Lyla", "ms": ["cen"], "z": "3 Royal Terrace", "lat": 55.9569, "lng": -3.1808, "s": "Stella Michelin: menu degustazione di pesce in 10 portate, in un palazzo georgiano.", "l": "Solo 28 posti. Cena da mercoledì a sabato a £165 a testa; pranzo venerdì e sabato a £65.", "i": "Il 3 e il 4 è chiuso.", "r": [5, 3, 5, 1, 2], "sv": "Tavolo, prenotare mesi prima", "pr": "£165 a testa", "w": "", "cl": ["3", "4", "5"]},
+f_timberyard:{"n": "Timberyard", "ms": ["cen"], "z": "10 Lady Lawson Street", "lat": 55.9465, "lng": -3.201, "s": "Stella Michelin in un ex deposito di legname.", "l": "Menu stagionali e degustazione.", "i": "", "r": [5, 3, 5, 1, 3], "sv": "Tavolo, prenota", "pr": "£80–145", "w": "Chiuso la prima settimana di gennaio: per voi non disponibile.", "cl": ["31", "1", "2", "3", "4", "5"]},
+f_kitchin:{"n": "The Kitchin", "ms": ["pra", "cen"], "z": "78 Commercial Quay, Leith", "lat": 55.9766, "lng": -3.172, "s": "Stella Michelin di Tom Kitchin, cucina scozzese «dalla natura al piatto».", "l": "Sul porto di Leith. Pranzo a prezzo più contenuto della cena.", "i": "", "r": [4, 3, 5, 1, 3], "sv": "Tavolo, prenotare subito", "pr": "£50+ pranzo, £100+ cena", "w": "Chiuso domenica e lunedì: il 3 e il 4 non si può.", "cl": ["3", "4"]},
+f_chartroom:{"n": "The Little Chartroom", "ms": ["pra", "cen"], "z": "14 Bonnington Road, Leith", "lat": 55.97, "lng": -3.1885, "s": "Menu stagionali da 3 o 5 portate: alta cucina a un prezzo più umano.", "l": "Cucina a vista e atmosfera vivace. Il sabato si prenota con mesi di anticipo.", "i": "", "r": [4, 3, 4, 1, 2], "sv": "Tavolo, prenota", "pr": "£50–90", "w": "", "cl": []},
+f_rosebrew:{"n": "Rose Street Brewery", "ms": ["cen"], "z": "55 Rose Street, New Town", "lat": 55.952, "lng": -3.1985, "s": "Pub con birrificio e pub food.", "l": "Rose Street è la via dei pub tra Princes Street e George Street.", "i": "", "r": [3, 2, 2, 3, 4], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_queens:{"n": "The Queens Arms", "ms": ["cen"], "z": "49 Frederick Street, New Town", "lat": 55.9535, "lng": -3.199, "s": "Pub seminterrato accogliente in New Town.", "l": "Informale, ideale per una serata tranquilla.", "i": "", "r": [3, 2, 2, 3, 3], "sv": "Tavolo", "pr": "£15–25", "w": "", "cl": []},
+f_magicbar:{"n": "Department of Magic", "ms": ["dop"], "z": "9 Blair Street, Old Town", "lat": 55.9493, "lng": -3.1873, "s": "Cocktail-pozione a tema maghi: siete esattamente in sei, il massimo per gruppo.", "l": "Locale sotterraneo con escape room e il Magic Potions Tavern. L'esperienza cocktail dura circa 1 ora e 15.", "i": "Prenotazione necessaria.", "r": [3, 3, 2, 2, 5], "sv": "Tavolo, prenota", "pr": "£15–25", "w": "", "cl": []},
+f_polar:{"n": "Polar Ice Bar", "ms": ["dop"], "z": "George Street, New Town", "lat": 55.9525, "lng": -3.202, "s": "Bar di ghiaccio a –8 °C, quest'anno a tema vichingo, con il primo drink incluso.", "l": "Fa parte di Edinburgh's Christmas, che dura fino al 3 gennaio. Sessioni da mezz'ora, solo maggiorenni.", "i": "Fino al 3 gennaio, prenota.", "r": [4, 2, 3, 4, 4], "sv": "In piedi, sessioni da 30 min", "pr": "£15–20", "w": "", "cl": ["4", "5"]},
+f_jolly:{"n": "The Jolly Botanist", "ms": ["dop"], "z": "Morrison Street, Haymarket", "lat": 55.9459, "lng": -3.216, "s": "Gin bar con centinaia di gin e cocktail.", "l": "Un po' fuori dal centro, verso Haymarket.", "i": "", "r": [3, 2, 2, 3, 4], "sv": "Tavolo", "pr": "£8–12 a drink", "w": "", "cl": []}
+};
+const FLAB = ["Bellezza del locale","Imperdibile","Costo a persona","Velocità","Adatto a 6 persone"];
+const MEALN = {col:"Colazione",pra:"Pranzo",cen:"Cena",dop:"Dopocena"};
+const pounds = n => "£".repeat(n)+"<span style=\"opacity:.3\">"+"£".repeat(5-n)+"</span>";
+const fq = id => encodeURIComponent(FD[id].n+", "+FD[id].z.split(",").slice(-1)[0].trim()+", Edinburgh");
+
+
+const Dy = [
+ {k:"31",chip:"Gio 31",sub:"Viaggio e Hogmanay",t:"31 dicembre, viaggio e Hogmanay",
+  d:"Notte in auto fino a Ciampino, volo per Edimburgo, casa e poi la Street Party fino a dopo mezzanotte.",
+  tl:[["03:30","Partenza da Molfetta","Circa 400 km e 4 ore e mezza di autostrada, più una sosta caffè."],
+      ["08:15","Parking Blu, Ciampino","Prenotato dalle 7: lasciate l'auto e prendete la navetta."],
+      ["09:00","In aeroporto","Controlli e gate: Ryanair chiude il gate 30 minuti prima."],
+      ["11:40","Volo Ryanair per Edimburgo","Circa 3 ore e 10 minuti. In Scozia è un'ora indietro."],
+      ["13:50","Atterraggio a Edimburgo","Ora locale. Bagagli e uscita."],
+      ["14:30","Verso casa","In sei con le valigie: due taxi o un Uber XL, circa mezz'ora. In alternativa Airlink 100 fino al centro e poi bus."],
+      ["15:15","Spesa per due giorni","Il 1° gennaio molti negozi sono chiusi: comprate colazioni e qualcosa per il pranzo."],
+      ["16:00","Check-in a Milligan Road","Casa vacanze su Booking, due camere."],
+      {meal:"m31c",k:"cen",from:"18:00",to:"19:15",note:"Cena prima della festa: prenotate, la sera di Hogmanay è tutto pieno"},
+      ["19:30","Bus 14 verso il centro","Dalla fermata Milligan Drive a South Bridge, circa 20 minuti. Dalle 18 c'è il biglietto Hogmanay di Lothian per viaggiare senza limiti. Strati e scarpe impermeabili."],
+      ["20:00","Street Party, apertura cancelli","Controllate sul biglietto quale ingresso vi è assegnato: sono tre. Ultimo ingresso alle 23."],
+      ["00:00","Midnight Moment","Fuochi d'artificio dal castello e Auld Lang Syne."],
+      ["00:50","Fine festa e rientro","Bus H notturni dopo mezzanotte: cercate quello per Greendykes nell'orario Hogmanay di Lothian. I taxi sono quasi introvabili."]],
+  legs:[["Auto Molfetta–Ciampino","car",4.75,"≈ 4 h 45 con sosta"],["Parcheggio e controlli","wait",3.4,"≈ 3 h 25"],["Volo","fly",3.2,"≈ 3 h 10"],["Arrivo e trasferimento","wait",1.4,"≈ 1 h 25"]],
+  tips:["Gli orari di guida sono stime: con nebbia o traffico partite prima.","Biglietti Street Party: 47,50 € a testa, li ha già presi un amico del gruppo.","Internet nella zona della festa può non funzionare: decidete prima un punto d'incontro."]},
+ {k:"1",chip:"Ven 1",sub:"Dean Village e New Town",t:"1° gennaio, Dean Village, New Town e Calton Hill",
+  d:"Giornata lenta dopo la festa, tra il villaggio sul fiume e il tramonto da Calton Hill. Musei e gallerie aprono solo alle 12.",
+  tl:[["11:15","Partenza da casa","Bus 14 fino al centro, poi un altro bus o 15 minuti a piedi fino al West End.",""],
+      ["12:00","dean","Giù da Bells Brae, Well Court e passeggiata sul fiume.","1 ora","",1],
+      {slot:"1a",from:"13:00",to:"13:45",c:["circus","modern","ross"],note:"Vicino a Dean Village"},
+      {meal:"m1p",k:"pra",from:"13:45",to:"14:45",note:"Vicino a Stockbridge. Il 1° gennaio molti locali aprono tardi"},
+      {slot:"1b",from:"14:45",to:"15:25",c:["natgallery","ross","scott","portrait"],note:"Lungo Princes Street"},
+      ["15:30","calton","Il tramonto è verso le 15:50: restate per le luci della città.","45 min","",1],
+      {slot:"1c",from:"17:00",to:"18:00",c:["scott","cockburn","heart"],note:"Serata, con le luci accese"},
+      {meal:"m1c",k:"cen",from:"19:30",to:"21:00",note:"In centro: anche il 1° gennaio i locali aperti si riempiono"}],
+  tips:["Gita il 2: il 1° e il 2 gennaio molti musei comunali e lo Scott Monument sono chiusi, quindi conviene lasciare la città il 2.","In città c'è First Footin', musica dal vivo gratuita in vari locali."]},
+ {k:"2",chip:"Sab 2",sub:"Gita Highlands",t:"2 gennaio, gita nelle Highlands",
+  d:"Una giornata in pullman con guida in italiano. Il 2 gennaio in Scozia è festivo: buona giornata per lasciare la città.",
+  opt:{A:{lab:"Glenfinnan e Glencoe",dur:"12 ore",
+     tl:[["07:15","Bus verso la Royal Mile","Il 2 gennaio i bus hanno l'orario festivo: controllate la prima corsa."],["~08:00","meet","Partenza: l'orario esatto è sul biglietto."],["","kilmahog","30 minuti, colazione."],["","glencoe","15 minuti, sosta foto."],["","fortwilliam","Un'ora."],["","glenfinnan","Un'ora per il viadotto."],["","neptune","15 minuti."],["","pitlochry","20 minuti, già col buio."],["~20:00","Rientro a George Street","Circa 12 ore in tutto."],{meal:"m2c",k:"cen",from:"20:15",to:"21:30",note:"Vicino all'arrivo, qualcosa di veloce"}],
+     route:["meet","kilmahog","glencoe","fortwilliam","glenfinnan","neptune","pitlochry"]},
+   B:{lab:"Loch Ness e Inverness",dur:"13 ore",
+     tl:[["07:00","Bus verso la Royal Mile","Orario festivo: controllate la prima corsa."],["~07:45","meet","Partenza presto: orario sul biglietto."],["","kilmahog","30 minuti, colazione."],["","glencoe","15 minuti, sosta foto."],["","spean","Un'ora e mezza, pranzo."],["","fortaugustus","Crociera sul lago facoltativa."],["","urquhart","Un'ora e mezza, ingresso facoltativo."],["","inverness","Un'ora."],["","pitlochry","30 minuti."],["~21:00","Rientro a Hanover Street","Circa 13 ore in tutto."],{meal:"m2c",k:"cen",from:"21:15",to:"22:15",note:"Vicino all'arrivo, qualcosa di veloce"}],
+     route:["meet","kilmahog","glencoe","spean","fortaugustus","urquhart","inverness","pitlochry"]}},
+  tips:["Meglio il 2 che il 3: il 2 in città molti musei comunali e lo Scott Monument sono chiusi, il 3 invece è tutto aperto. Il 4 resta di riserva per il meteo.","Gita ancora da scegliere con il gruppo: tocca le due opzioni sopra.","Il programma GetYourGuide è indicativo e può cambiare.","Col buio dalle 15:45 le ultime soste si vedono poco: le più belle sono a metà giornata."]},
+ {k:"3",chip:"Dom 3",sub:"Old Town e castello",t:"3 gennaio, Old Town e castello",
+  d:"La giornata Harry Potter: cimitero, Victoria Street, pranzo all'Elephant House, castello e Royal Mile.",
+  tl:[["09:30","Partenza da casa","Bus 14 da Milligan Drive a South Bridge, circa 20 minuti.",""],
+      {slot:"3a",from:"09:50",to:"10:05",c:["potterrow","oldcollege"],note:"Scendendo dal bus"},
+      ["10:10","greyfriars","Presto, prima della folla: le tombe sono oltre la Flodden Wall.","45 min","",1],
+      {slot:"3b",from:"11:00",to:"11:45",c:["vennel","grassmarket","museum"],note:"Tra Greyfriars e Victoria Street"},
+      ["11:50","victoria","Negozi a tema magico e la curva vista dall'alto.","45 min","",1],
+      ["12:40","elephant","Pranzo, con margine per la coda.","1 ora","",1],
+      ["14:00","castle","Slot delle 14 da prenotare. Domenica: niente One O'Clock Gun.","2 ore","",1],
+      {slot:"3c",from:"16:05",to:"17:00",c:["marykings","camera","whisky","newcollege"],note:"Col buio: meglio al coperto"},
+      ["17:05","royalmile","St Giles e i vicoli con le luci della sera.","30 min","",1],
+      {slot:"3d",from:"17:35",to:"18:00",c:["hands","heart","cockburn"],note:"Sulla Royal Mile"},
+      {meal:"m3c",k:"cen",from:"18:30",to:"20:15",note:"Old Town"},
+      {meal:"m3d",k:"dop",from:"20:30",to:"22:00",note:"Dopocena"}],
+  tips:["Circa 3 km a piedi, quasi tutti in salita e discesa.","Il castello va prenotato: è l'unica tappa con orario fisso."]},
+ {k:"4",chip:"Lun 4",sub:"Holyrood e Leith",t:"4 gennaio, Holyrood e Leith",
+  d:"Il palazzo reale in fondo alla Royal Mile, poi lo yacht reale e il porto di Leith al tramonto. In serata valigie.",
+  tl:[["09:30","Partenza da casa","Bus 14 fino a South Bridge, poi 15 minuti a piedi in discesa lungo la Royal Mile.",""],
+      ["10:00","holyrood","Con l'audioguida. Lunedì aperto, martedì e mercoledì no.","1 ora e 30","",1],
+      {slot:"4a",from:"11:30",to:"12:00",c:["canongate","arthur"],note:"Vicino a Holyrood"},
+      {meal:"m4p",k:"pra",from:"12:15",to:"13:15",note:"Royal Mile bassa, prima del bus per Leith"},
+      ["13:15","Bus per Leith","Circa mezz'ora fino a Ocean Terminal.",""],
+      ["13:45","britannia","Ultimo ingresso alle 15: non arrivate dopo le 14.","1 ora e 45","",1],
+      {slot:"4b",from:"15:35",to:"16:30",c:["shore"],note:"A Leith, al tramonto"},
+      {slot:"4c",from:"17:00",to:"18:30",c:["camera","whisky","writers","marykings"],note:"Rientro in centro, al coperto"},
+      {meal:"m4c",k:"cen",from:"19:00",to:"20:30",note:"Ultima sera: poi valigie e taxi prenotato per le 6"}],
+  tips:["Se la gita salta per il meteo, questo giorno fa da riserva.","Britannia e Holyrood si prenotano online e costano meno."]},
+ {k:"5",chip:"Mar 5",sub:"Rientro",t:"5 gennaio, rientro",
+  d:"Sveglia presto, volo alle 9:05 e auto da Ciampino a casa.",
+  tl:[["05:15","Sveglia e check-out","Lasciate la casa in ordine e le chiavi come indicato."],
+      ["06:00","Taxi per l'aeroporto","Prenotato la sera prima: due auto o un XL, circa 30–35 minuti."],
+      ["06:45","In aeroporto","Controlli: al mattino presto a Edimburgo c'è spesso coda."],
+      ["09:05","Volo per Roma Ciampino","Circa 3 ore."],
+      ["13:05","Atterraggio a Ciampino","Ora italiana."],
+      ["13:45","Navetta e ritiro auto","Parcheggio prenotato fino alle 17."],
+      ["14:00","Partenza per Molfetta","Con una sosta per mangiare."],
+      ["~19:00","Arrivo a casa",""]],
+  legs:[["Casa–aeroporto","wait",0.6,"≈ 35 min"],["Attesa e controlli","wait",2.3,"≈ 2 h 20"],["Volo","fly",3,"≈ 3 h"],["Navetta e auto","wait",0.9,"≈ 55 min"],["Auto Ciampino–Molfetta","car",5,"≈ 5 h con sosta"]],
+  tips:["Chi guida al ritorno ha dormito poco: fate i cambi.","Tenete documenti e carte d'imbarco a portata di mano già dalla sera prima."]}
+];
+
+let st = {day:"31",opt:"A",cat:"all",sort:"imp",pick:{},view:"itinerario",fmeal:"all",fsort:"imp"};
+try { const s = JSON.parse(localStorage.getItem("edi2")||"null"); if (s) st = Object.assign(st,s); } catch(e) {}
+const save = () => { try { localStorage.setItem("edi2", JSON.stringify(st)); } catch(e) {} };
+const $ = i => document.getElementById(i);
+const q = p => encodeURIComponent(P[p].n.replace("Impronte di J.K. Rowling","Edinburgh City Chambers")+", "+(P[p].c==="high"?"Scotland":"Edinburgh"));
+
+/* illustrations */
+const SK = {
+ dusk:["#3b2a5c","#c98aa8"], day:["#7c97b8","#dfe6ee"], grey:["#5f6b80","#c7ccd6"], night:["#121c38","#4a3f6b"]
+};
+function art(m, w=320, h=180, id="a"){
+ const sky = {castle:"dusk",graves:"grey",houses:"day",cafe:"grey",square:"dusk",steps:"dusk",towers:"grey",spire:"night",hand:"grey",arch:"night",hill:"dusk",fountain:"day",village:"day",palace:"grey",lens:"dusk",cow:"day",glen:"grey",viaduct:"grey",locks:"day",loch:"dusk"}[m]||"day";
+ const [a,b] = SK[sky];
+ const g = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>`;
+ const hills = `<path d="M0 130 Q60 100 120 122 T240 112 T320 120 V180 H0Z" fill="#2f4a3a" opacity=".55"/><path d="M0 150 Q80 128 160 146 T320 140 V180 H0Z" fill="#26392f"/>`;
+ const stone = "#cbbfae", dark = "#3a3346", win = "#f3c969";
+ const D = {
+  castle:`${hills}<path d="M70 150 L95 112 L150 104 L230 108 L260 150Z" fill="#4b4a58"/><g fill="${stone}"><rect x="110" y="78" width="110" height="30"/><rect x="104" y="70" width="10" height="10"/><rect x="124" y="70" width="10" height="10"/><rect x="144" y="70" width="10" height="10"/><rect x="164" y="70" width="10" height="10"/><rect x="184" y="70" width="10" height="10"/><rect x="204" y="70" width="10" height="10"/><rect x="150" y="52" width="26" height="28"/><rect x="186" y="60" width="18" height="20"/></g><g fill="${win}"><rect x="158" y="62" width="4" height="7"/><rect x="164" y="62" width="4" height="7"/><rect x="122" y="88" width="5" height="8"/><rect x="140" y="88" width="5" height="8"/><rect x="196" y="88" width="5" height="8"/></g>`,
+  graves:`${hills}<rect x="210" y="70" width="70" height="60" fill="${stone}"/><path d="M205 72 L245 40 L285 72Z" fill="#5b5566"/><rect x="238" y="96" width="14" height="34" fill="${dark}"/>${[30,62,94,126,160].map((x,i)=>`<path d="M${x} 160 V${132-i%2*8} a12 12 0 0 1 24 0 V160Z" fill="#8f8a96"/><rect x="${x+10}" y="${138-i%2*8}" width="4" height="12" fill="#6d6878"/><rect x="${x+6}" y="${142-i%2*8}" width="12" height="3" fill="#6d6878"/>`).join("")}`,
+  houses:`<rect y="150" width="320" height="30" fill="#5a5560"/>${["#a8262e","#2f6b8f","#e0a73a","#3f6b4a","#7b3f7c","#d6643a","#2b4a7a","#c9a227"].map((c,i)=>`<rect x="${i*40}" y="${70+(i%3)*12}" width="40" height="${80-(i%3)*12}" fill="${c}"/><rect x="${i*40+8}" y="${86+(i%3)*12}" width="10" height="12" fill="${win}" opacity=".8"/><rect x="${i*40+22}" y="${86+(i%3)*12}" width="10" height="12" fill="${win}" opacity=".8"/><rect x="${i*40+12}" y="128" width="16" height="22" fill="#2a2433"/>`).join("")}`,
+  cafe:`<rect y="40" width="320" height="140" fill="#8a8172"/><rect x="40" y="70" width="240" height="90" fill="#9e2a2b"/><rect x="40" y="62" width="240" height="18" fill="#2a2433"/><text x="160" y="76" text-anchor="middle" font-size="12" fill="#f3e3c3" font-family="Georgia" letter-spacing="2">ELEPHANT HOUSE</text><rect x="58" y="92" width="80" height="58" fill="${win}" opacity=".85"/><rect x="182" y="92" width="80" height="58" fill="${win}" opacity=".85"/><rect x="146" y="98" width="28" height="62" fill="#3a1d1f"/><path d="M80 140 q0-22 20-22 h14 q14 0 14 14 v8 h-6 v-6 q-2 6-8 6 v-2 h-12 v4 h-6 v-4 h-8 v4 h-6Z" fill="#5b5566"/>`,
+  square:`${hills}<rect y="150" width="320" height="30" fill="#6b6170"/><path d="M60 150 L90 96 L150 88 L200 96 L230 150Z" fill="#4b4a58"/><rect x="120" y="68" width="70" height="24" fill="${stone}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i*54}" y="112" width="50" height="40" fill="${["#7a5b4a","#3f5a6b","#6b4a5e","#5a6b4a","#7a6a4a","#4a4f6b"][i]}"/><rect x="${i*54+18}" y="124" width="14" height="12" fill="${win}"/>`).join("")}`,
+  steps:`${hills}<rect x="120" y="44" width="90" height="26" fill="${stone}"/><rect x="150" y="30" width="22" height="16" fill="${stone}"/><path d="M90 74 L120 70 L220 72 L250 100 H80Z" fill="#4b4a58"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${40+i*12}" y="${100+i*10}" width="${240-i*24}" height="10" fill="${i%2?"#8f8696":"#a39aab"}"/>`).join("")}<rect x="20" y="96" width="14" height="84" fill="#6d6878"/><rect x="286" y="96" width="14" height="84" fill="#6d6878"/>`,
+  towers:`<rect y="150" width="320" height="30" fill="#5a5560"/><rect x="70" y="80" width="180" height="70" fill="${stone}"/><g fill="#b3a693"><rect x="96" y="30" width="34" height="120"/><rect x="190" y="30" width="34" height="120"/></g><g fill="#8f8270"><path d="M96 30 l17-18 l17 18Z"/><path d="M190 30 l17-18 l17 18Z"/></g><g fill="${win}"><rect x="106" y="50" width="14" height="22" rx="7"/><rect x="200" y="50" width="14" height="22" rx="7"/><rect x="148" y="100" width="24" height="50" rx="12"/></g>`,
+  spire:`<rect y="150" width="320" height="30" fill="#2a2840"/><path d="M160 14 L176 70 L184 150 H136 L144 70Z" fill="#7a7086"/><path d="M160 14 L168 70 H152Z" fill="#9a90a6"/><g fill="#7a7086"><path d="M122 80 l6-26 l6 26Z"/><path d="M186 80 l6-26 l6 26Z"/><rect x="118" y="80" width="84" height="70"/></g><rect x="146" y="110" width="28" height="40" rx="14" fill="${win}"/><g fill="#dfe0f0">${[[30,30],[70,50],[250,24],[290,60],[220,44]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join("")}</g>`,
+  hand:`<rect width="320" height="180" fill="#8a8396"/>${[0,1,2,3].map(i=>`<rect x="0" y="${i*45}" width="320" height="2" fill="#77708a"/>`).join("")}<rect x="96" y="40" width="128" height="104" rx="6" fill="#a39aab"/><g fill="#d4af37"><path d="M140 128 q-16 0-18-22 l-6-30 q-1-6 4-6 q4 0 5 5 l5 18 l0-34 q0-6 5-6 q5 0 5 6 l1 28 l2-36 q0-6 5-6 q5 0 5 6 l0 36 l3-30 q1-6 6-5 q4 1 4 6 l-2 34 l6-14 q3-5 7-3 q4 3 1 8 l-12 30 q-6 16-26 16Z"/></g>`,
+  arch:`<rect width="320" height="180" fill="#2a2638"/><path d="M60 180 V80 a100 100 0 0 1 200 0 V180Z" fill="#4a4458"/><path d="M95 180 V92 a65 65 0 0 1 130 0 V180Z" fill="#14111e"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*34}" y="${20+Math.abs(2.5-i)*14}" width="30" height="12" fill="#5b5468"/>`).join("")}<circle cx="160" cy="118" r="10" fill="${win}"/><circle cx="160" cy="118" r="26" fill="${win}" opacity=".18"/>`,
+  hill:`<path d="M0 150 Q90 60 200 100 Q260 120 320 112 V180 H0Z" fill="#3f5a4a"/><path d="M0 162 Q120 140 320 156 V180 H0Z" fill="#2c3f34"/>${[0,1,2,3,4,5].map(i=>`<rect x="${70+i*12}" y="78" width="6" height="30" fill="${stone}"/>`).join("")}<rect x="66" y="72" width="70" height="8" fill="${stone}"/><path d="M170 90 l8-40 h6 l8 40Z" fill="${stone}"/><rect x="166" y="88" width="30" height="8" fill="${stone}"/>`,
+  fountain:`${hills}<rect x="210" y="40" width="80" height="22" fill="${stone}" opacity=".7"/><ellipse cx="140" cy="160" rx="90" ry="12" fill="#5d7f96"/><path d="M110 156 h60 l-8-20 h-44Z" fill="#c9a227"/><rect x="134" y="96" width="12" height="40" fill="#3f6b6b"/><ellipse cx="140" cy="96" rx="36" ry="8" fill="#c9a227"/><rect x="136" y="60" width="8" height="36" fill="#3f6b6b"/><circle cx="140" cy="56" r="8" fill="#c9a227"/><path d="M104 98 q-10 30-20 56 M176 98 q10 30 20 56" stroke="#bfe0f0" stroke-width="2" fill="none"/>`,
+  village:`<path d="M0 150 Q160 138 320 150 V180 H0Z" fill="#4f7d93"/>${[["#a8524a",20,70],["#cbbfae",90,60],["#8a6a52",170,76],["#b45a46",240,64]].map(([c,x,y])=>`<rect x="${x}" y="${y}" width="62" height="${150-y}" fill="${c}"/><path d="M${x-4} ${y} l35 -24 l35 24Z" fill="#3a3346"/><rect x="${x+12}" y="${y+18}" width="10" height="12" fill="${win}"/><rect x="${x+38}" y="${y+18}" width="10" height="12" fill="${win}"/>`).join("")}<rect x="118" y="30" width="16" height="34" fill="#cbbfae"/><circle cx="126" cy="42" r="5" fill="#f3e3c3"/><path d="M60 150 q40-26 80 0" stroke="#cbbfae" stroke-width="8" fill="none"/>`,
+  palace:`${hills}<rect x="40" y="70" width="240" height="80" fill="${stone}"/><g fill="#b3a693"><rect x="40" y="46" width="44" height="104"/><rect x="236" y="46" width="44" height="104"/></g><g fill="#8f8270"><path d="M40 46 l6-12 h32 l6 12Z"/><path d="M236 46 l6-12 h32 l6 12Z"/></g><g fill="${win}">${[0,1,2,3,4,5,6].map(i=>`<rect x="${98+i*20}" y="88" width="8" height="14"/><rect x="${98+i*20}" y="118" width="8" height="14"/>`).join("")}</g><rect x="148" y="120" width="24" height="30" fill="#3a3346"/>`,
+  lens:`<rect y="150" width="320" height="30" fill="#4a4458"/><rect x="40" y="80" width="140" height="70" fill="#9a8f84"/><rect x="200" y="64" width="80" height="86" fill="#8a7f74"/><rect x="214" y="30" width="52" height="36" fill="#cbbfae"/><path d="M214 30 a26 18 0 0 1 52 0Z" fill="#3a3346"/><circle cx="240" cy="48" r="8" fill="#5d7f96"/><g fill="${win}">${[0,1,2,3,4].map(i=>`<rect x="${54+i*24}" y="96" width="12" height="16"/><rect x="${54+i*24}" y="122" width="12" height="16"/>`).join("")}</g>`,
+  cow:`${hills}<rect x="20" y="138" width="280" height="4" fill="#7a5b3a"/>${[30,90,150,210,270].map(x=>`<rect x="${x}" y="120" width="4" height="30" fill="#7a5b3a"/>`).join("")}<ellipse cx="160" cy="120" rx="54" ry="30" fill="#b5652e"/><rect x="118" y="140" width="10" height="24" fill="#8a4a22"/><rect x="190" y="140" width="10" height="24" fill="#8a4a22"/><ellipse cx="108" cy="106" rx="22" ry="20" fill="#c4743a"/><path d="M90 94 q-18-6-22-20 q10 10 24 12Z M126 94 q18-6 22-20 q-10 10-24 12Z" fill="#efe3c8"/><path d="M92 98 q16-14 32 0 q-16 10-32 0Z" fill="#9a5426"/><ellipse cx="108" cy="118" rx="10" ry="7" fill="#6b3a1e"/>`,
+  glen:`<path d="M0 160 L50 70 L90 120 L130 50 L180 130 L220 60 L270 125 L320 80 V180 H0Z" fill="#4a5a62"/><path d="M50 70 L64 96 L36 96Z M130 50 L146 80 L114 80Z M220 60 L236 88 L204 88Z" fill="#e8ecf0"/><path d="M0 170 Q160 140 320 168 V180 H0Z" fill="#4f6b3f"/><path d="M0 176 Q160 160 320 176" stroke="#8a6a4a" stroke-width="3" fill="none"/>`,
+  viaduct:`<path d="M0 120 Q80 70 160 96 T320 84 V180 H0Z" fill="#4a5f52"/><path d="M0 178 Q160 150 320 176 V180 H0Z" fill="#5d7f96"/><path d="M10 92 Q160 120 310 92 L310 104 Q160 132 10 104Z" fill="#a39aab"/>${Array.from({length:10},(_,i)=>{const x=24+i*30;const y=100+Math.sin((i+.5)/10*Math.PI)*14;return `<rect x="${x}" y="${y}" width="10" height="${176-y}" fill="#a39aab"/>`}).join("")}<rect x="90" y="88" width="60" height="16" rx="3" fill="#a8262e" transform="rotate(4 120 96)"/><rect x="150" y="92" width="40" height="14" rx="3" fill="#a8262e" transform="rotate(1 170 99)"/><path d="M96 84 q-10-20 6-30 q-4 14 8 20" fill="#e6e6ee" opacity=".8"/>`,
+  locks:`<path d="M0 110 L60 70 L120 100 L190 50 L260 96 L320 70 V180 H0Z" fill="#55666e"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i*54}" y="${120+i*8}" width="54" height="${60-i*8}" fill="#5d7f96"/><rect x="${i*54}" y="${116+i*8}" width="54" height="6" fill="#cbbfae"/><rect x="${i*54+48}" y="${108+i*8}" width="6" height="18" fill="#2a2433"/>`).join("")}`,
+  cup:`<rect width="320" height="180" fill="#6b4a3a"/><rect y="120" width="320" height="60" fill="#8a6a52"/><ellipse cx="160" cy="132" rx="70" ry="14" fill="#f3f1ea"/><path d="M120 70 h80 v40 a40 26 0 0 1 -80 0Z" fill="#f3f1ea"/><path d="M200 80 q26 0 22 20 q-4 16-24 14" fill="none" stroke="#f3f1ea" stroke-width="7"/><ellipse cx="160" cy="72" rx="40" ry="8" fill="#5a3a22"/><path d="M148 58 q-8-14 4-26 M168 58 q-8-14 4-26" stroke="#f3f1ea" stroke-width="3" fill="none" opacity=".6"/>`,
+  plate:`<rect width="320" height="180" fill="#3a3346"/><ellipse cx="160" cy="100" rx="96" ry="50" fill="#f3f1ea"/><ellipse cx="160" cy="100" rx="70" ry="34" fill="#e8e2d4"/><ellipse cx="146" cy="96" rx="30" ry="16" fill="#a8524a"/><ellipse cx="182" cy="104" rx="22" ry="12" fill="#3f6b4a"/><ellipse cx="170" cy="88" rx="14" ry="8" fill="#e0a73a"/><rect x="40" y="70" width="8" height="70" rx="3" fill="#cbbfae"/><rect x="272" y="70" width="8" height="70" rx="3" fill="#cbbfae"/>`,
+  cocktail:`<rect width="320" height="180" fill="#1a1530"/><circle cx="60" cy="40" r="30" fill="#7b3f7c" opacity=".35"/><circle cx="270" cy="60" r="40" fill="#13294b" opacity=".6"/><path d="M120 50 h80 l-40 50Z" fill="#c99bd0" opacity=".85"/><rect x="157" y="100" width="6" height="40" fill="#e6e6ee"/><rect x="138" y="140" width="44" height="6" rx="3" fill="#e6e6ee"/><circle cx="186" cy="56" r="9" fill="#a8262e"/><path d="M186 56 l14-22" stroke="#3f6b4a" stroke-width="3"/>`,
+  heart:`<rect width="320" height="180" fill="#7d7584"/>${Array.from({length:60},(_,i)=>`<rect x="${(i%12)*27+2}" y="${Math.floor(i/12)*36+2}" width="24" height="33" rx="3" fill="#8f8696"/>`).join("")}<path d="M160 150 C90 104 104 52 140 62 C152 66 158 76 160 84 C162 76 168 66 180 62 C216 52 230 104 160 150Z" fill="#a8262e" stroke="#5b1a1f" stroke-width="3"/>`,
+  glass:`${hills}<path d="M70 150 V98 Q160 30 250 98 V150Z" fill="#cfe3ea" opacity=".85" stroke="#e8eef0" stroke-width="3"/>${[100,130,160,190,220].map(x=>`<path d="M${x} 150 V${80+Math.abs(160-x)/3}" stroke="#e8eef0" stroke-width="2"/>`).join("")}<path d="M120 150 q10-40 30-50 q-6 30 4 50Z M180 150 q-6-34 14-46 q0 26-4 46Z" fill="#3f6b4a"/>`,
+  ship:`<rect y="128" width="320" height="52" fill="#3d5f7a"/><path d="M30 120 L290 120 L270 150 L50 150Z" fill="#1f2e4d"/><rect x="70" y="96" width="170" height="24" fill="#f3f1ea"/><rect x="100" y="78" width="110" height="18" fill="#f3f1ea"/><rect x="140" y="54" width="22" height="24" fill="#c9a227"/><path d="M90 78 V30 M220 78 V36" stroke="#3a3346" stroke-width="3"/><g fill="#2a2433">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${84+i*20}" cy="108" r="3"/>`).join("")}</g>`,
+  loch:`<path d="M0 100 Q80 60 160 84 T320 70 V180 H0Z" fill="#3f5a4a"/><rect y="118" width="320" height="62" fill="#3d5f7a"/><path d="M0 130 h320 M0 146 h320 M0 162 h320" stroke="#5d7f96" stroke-width="2" opacity=".6"/><path d="M150 120 L170 96 L260 100 L280 120Z" fill="#4b4a58"/><path d="M196 100 V54 h12 v-6 h6 v6 h6 v-6 h6 v6 h6 V100Z" fill="${stone}"/><rect x="214" y="70" width="6" height="12" fill="#2a2433"/><path d="M196 54 l-4 10 M232 60 l6 14" stroke="#3a3346" stroke-width="3"/><path d="M60 140 q8-14 16 0 q8-10 16 0 q6-18 18-18" stroke="#2a3f4a" stroke-width="5" fill="none"/>`
+ };
+ return `<svg viewBox="0 0 320 180" role="img" aria-label="Illustrazione">${g}${D[m]||D.houses}</svg>`;
+}
+
+const ORDER = {kilmahog:[5,2,1,4,3],spean:[5,1,2,4,3],magic:[1,3,4,2,5]};
+const NPH = 5;
+const FPH = new Set(["f_alandas", "f_bross", "f_browns", "f_cairngorm", "f_chartroom", "f_clarinda", "f_coro", "f_doric", "f_fortitude", "f_frank", "f_guildford", "f_howies", "f_jolly", "f_kitchin", "f_lannan", "f_lastdrop", "f_lyla", "f_magicbar", "f_milkman", "f_mimis", "f_mitre", "f_noto", "f_oink", "f_polar", "f_queens", "f_rmtavern", "f_rosebrew", "f_rumours", "f_scran", "f_snax", "f_soderberg", "f_spence", "f_stack", "f_streetfood", "f_tattie", "f_timberyard", "f_twelve", "f_whiski", "f_witchery", "f_worldsend"]);
+const phs = id => P[id] && id!=="meet" ? (ORDER[id]||[1,2,3,4,5]).slice(0,NPH) : [];
+const cover = (id, cls="ph") => phs(id).length ? `<img class="${cls}" src="img/${id}_${phs(id)[0]}.jpg" alt="${P[id].n}" loading="lazy" decoding="async">` : art(P[id].m,320,180,cls+id);
+const gallery = id => { const l=phs(id); if(!l.length) return art(P[id].m,320,180,"d"+id); return `<div class="gal"><div class="track" id="trk">${l.map((n,i)=>`<img src="img/${id}_${n}.jpg" alt="${P[id].n}, foto ${i+1} di ${l.length}" ${i?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / ${l.length}</span></div>`; };
+function chips(){
+ $("chips").innerHTML = Dy.map(d=>`<button class="chip" aria-pressed="${d.k===st.day}" data-k="${d.k}"><b>${d.chip}</b><span>${d.sub}</span></button>`).join("");
+}
+
+function proj(pts){
+ let n=-90,s=90,w=180,e=-180; pts.forEach(p=>{n=Math.max(n,p.lat);s=Math.min(s,p.lat);w=Math.min(w,p.lng);e=Math.max(e,p.lng)});
+ const c=Math.cos((n+s)/2*Math.PI/180), span=Math.max((e-w)*c,(n-s)*1.3,0.01);
+ const cx=(w+e)/2, cy=(n+s)/2, W=600,H=420,pad=44, k=Math.min((W-2*pad)/span,(H-2*pad)/(span/1.3));
+ return p => [W/2+(p.lng-cx)*c*k, H/2-(p.lat-cy)*k];
+}
+function map(route){
+ const pts = route.map(id=>P[id]), pr = proj(pts), xy = pts.map(pr);
+ const big = pts.some(p=>p.c==="high");
+ let h = "";
+ if (big){
+  const lochs=[[[57.145,-4.676],[57.23,-4.56],[57.315,-4.44],[57.39,-4.34]],[[56.03,-3.60],[56.00,-3.35],[55.99,-3.10]]];
+  lochs.forEach(l=>{h+=`<polyline points="${l.map(([a,b])=>pr({lat:a,lng:b}).join(",")).join(" ")}" fill="none" stroke="#5d7f96" stroke-width="7" stroke-linecap="round" opacity=".6"/>`});
+  [["Glasgow",55.864,-4.252],["Edimburgo",55.953,-3.188],["Loch Ness",57.25,-4.53]].forEach(([t,a,b])=>{const p=pr({lat:a,lng:b});h+=`<text x="${p[0]+10}" y="${p[1]+18}" font-size="13" fill="currentColor" opacity=".6">${t}</text>`});
+ } else {
+  const ln=[[[55.9508,-3.2075],[55.9530,-3.1990],[55.9548,-3.1880]],[[55.9487,-3.1975],[55.9497,-3.1905],[55.9513,-3.1800],[55.9527,-3.1722]],[[55.9555,-3.2220],[55.9524,-3.2170],[55.9510,-3.2080]]];
+  ln.forEach((l,i)=>{h+=`<polyline points="${l.map(([a,b])=>pr({lat:a,lng:b}).join(",")).join(" ")}" fill="none" stroke="${i===2?"#5d7f96":"currentColor"}" stroke-opacity="${i===2?.6:.15}" stroke-width="${i===2?4:7}" stroke-linecap="round"/>`});
+  [["Princes Street",55.9528,-3.2000],["Royal Mile",55.9506,-3.1850]].forEach(([t,a,b])=>{const p=pr({lat:a,lng:b});h+=`<text x="${p[0]}" y="${p[1]-10}" font-size="12" fill="currentColor" opacity=".5">${t}</text>`});
+ }
+ h += `<polyline points="${xy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#7b3f7c" stroke-width="3" stroke-dasharray="${big?"none":"7 6"}" stroke-linejoin="round"/>`;
+ const seen={};
+ xy.forEach((p,i)=>{const key=Math.round(p[0]/16)+"_"+Math.round(p[1]/16);const d=seen[key]||0;seen[key]=d+1;const x=p[0]+d*16;
+  h+=`<g class="pin" data-id="${route[i]}" style="cursor:pointer"><circle cx="${x}" cy="${p[1]}" r="13" fill="#13294b" stroke="#fff" stroke-width="2"/><text x="${x}" y="${p[1]+4.5}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${i+1}</text></g>`});
+ return `<div class="mapbox"><svg id="map" viewBox="0 0 600 420" role="img" aria-label="Mappa schematica del percorso">${h}</svg><div class="note">Schema in scala delle tappe in ordine: tocca un numero per la scheda. Strade e tempi veri in Google Maps.</div></div>`;
+}
+
+function day(){
+ const d = Dy.find(x=>x.k===st.day) || Dy[0];
+ const o = d.opt ? d.opt[st.opt] : null;
+ const tl = o ? o.tl : d.tl;
+ $("dt").textContent = d.t;
+ $("ds").textContent = d.d + (o ? ` Opzione: ${o.lab}, ${o.dur}.` : "");
+ $("opts").innerHTML = d.opt ? Object.entries(d.opt).map(([k,v])=>`<button class="opt" data-o="${k}" aria-pressed="${k===st.opt}">${v.lab} · ${v.dur}</button>`).join("") : "";
+ const items = [], used = new Set(); let prev = null; const MP = mealPlan();
+ tl.forEach(e=>{
+  if (Array.isArray(e)) { if (P[e[1]]) { prev = P[e[1]]; used.add(e[1]); } items.push({e}); return; }
+  if (e.meal) { const pk = MP.out[e.meal] ?? ""; items.push({meal:e,pick:pk,auto:!(e.meal in st.pick)}); return; }
+  const list = rank(e, d.k, prev, used), pick = st.pick[e.slot] ?? list.find(x=>!x.closed&&!x.used)?.id ?? "";
+  if (pick && pick!=="none") { used.add(pick); }
+  items.push({slot:e, pick, auto: !(e.slot in st.pick)});
+  if (pick && pick!=="none") prev = P[pick];
+ });
+ const rt = o ? o.route : items.filter(x=>!x.meal).map(x=>x.slot?(x.pick&&x.pick!=="none"?x.pick:null):(P[x.e[1]]?x.e[1]:null)).filter(Boolean);
+ const route = rt.length ? rt : null;
+ let n = 0;
+ $("tl").innerHTML = items.map(x=>{
+  if (x.meal){ const m=x.meal, f=FD[x.pick];
+   return `<li class="slot meal"><time>${m.from}–${m.to}</time><span class="badge m">${MEALN[m.k]}${x.auto&&f?" · suggerito":""}</span>${f?`<button class="pl" data-id="${x.pick}">${f.n}</button>`:`<span class="free">Libero</span>`}<p>${m.note}${f?` · ${f.sv} · ${f.pr}`:""}</p><button class="pick" data-meal="${m.meal}">${f?"Cambia":"Scegli"} locale</button></li>`; }
+  if (x.slot){ const sl=x.slot, p=P[x.pick];
+   const num = p ? ++n : 0;
+   return `<li class="slot"><time>${sl.from}–${sl.to}</time><span class="badge s">${x.auto&&p?"Suggerito":p?"Scelto":"Libero"}</span>${p?`<button class="pl" data-id="${x.pick}">${num}. ${p.n}</button>`:`<span class="free">Tappa libera</span>`}<p>${sl.note}${p&&RT[x.pick]?` · ${RT[x.pick][5]}`:""}</p><button class="pick" data-slot="${sl.slot}">${p?"Cambia":"Scegli"} tappa</button></li>`; }
+  const [t,id,note,stay,wk,fx] = x.e, p = P[id];
+  const num = p && route && route.includes(id) ? ++n : 0;
+  const head = p ? `<button class="pl" data-id="${id}">${num?num+". ":""}${p.n}</button>` : `<h3>${id}</h3>`;
+  return `<li class="${p?"go":""}${fx?" fix":""}">${t?`<time>${t}</time>`:""}${fx?`<span class="badge">Fisso</span>`:""}${head}${note?`<p>${note}</p>`:""}${stay?`<span class="dur">Sosta ${stay}</span>`:""}</li>${wk?`<li class="walk">${wk}</li>`:""}`;
+ }).join("") + (items.some(x=>x.slot||x.meal) ? `<li class="walk" style="font-style:normal"><button class="ghost" id="copy">Copia le mie scelte</button> <span id="copied"></span></li>` : "");
+ const side = [];
+ if (route) side.push(map(route));
+ if (d.legs){ const tot=d.legs.reduce((a,l)=>a+l[2],0); side.push(`<div class="legs"><h3 style="font-size:18px">Tempi del viaggio</h3>${d.legs.map(([l,c,v,txt])=>`<div class="leg"><span>${l}</span><div class="bar ${c}" style="width:${Math.max(18,v/tot*100*2.2)}%">${txt}</div></div>`).join("")}</div>`); }
+ side.push(`<div class="tips"><h3>Da sapere</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`);
+ $("side").innerHTML = side.join("");
+ const gm = $("gm");
+ if (route){ const r=route.filter(id=>P[id].c!=="none"); const mode=o?"driving":"walking"; gm.href=`https://www.google.com/maps/dir/?api=1&origin=${q(r[0])}&destination=${q(r[r.length-1])}&waypoints=${r.slice(1,-1).slice(0,9).map(q).join("%7C")}&travelmode=${mode}`; gm.hidden=false; } else gm.hidden=true;
+}
+
+function lib(){
+ $("filters").innerHTML = Object.entries(CAT).map(([k,v])=>`<button class="opt" data-c="${k}" aria-pressed="${k===st.cat}">${v}</button>`).join("");
+ $("sort").value = st.sort;
+ let ids = Object.keys(P).filter(id=>P[id].c!=="none" && (st.cat==="all"||(st.cat==="friend"?P[id].f:P[id].c===st.cat)));
+ const si = {imp:1,bel:0,hp:2,win:3,knee:4}[st.sort];
+ if (si!==undefined) ids.sort((a,b)=>(RT[b]?.[si]||0)-(RT[a]?.[si]||0) || (RT[b]?.[1]||0)-(RT[a]?.[1]||0));
+ $("cards").innerHTML = ids.map(id=>{const p=P[id], r=RT[id];return `<button class="card" data-id="${id}">${cover(id)}<div><span class="tag">${CAT[p.c]}${p.f?" · lista amica":""}</span><h3>${p.n}</h3><p>${p.s}</p>${r?`<dl class="rt">${LAB.map((l,i)=>`<dt>${l}</dt><dd aria-label="${r[i]} su 5">${stars(r[i])}</dd>`).join("")}</dl><span class="meta">${r[5]} · ${r[6]}</span>${r[7]?`<span class="warn">${r[7]}</span>`:""}`:""}</div></button>`}).join("");
+}
+
+function open(id){
+ if (id.startsWith("f_")) return openFood(id);
+ const p = P[id]; if(!p) return;
+ const when = Dy.filter(d=>(d.route||[]).includes(id) || (d.opt&&Object.values(d.opt).some(o=>o.route.includes(id)))).map(d=>d.chip).join(", ");
+ $("dlb").innerHTML = `${gallery(id)}<div class="dl"><h3 id="dlh">${p.n}</h3><p>${p.s}</p>${p.l?`<p>${p.l}</p>`:""}${p.i?`<p class="info">${p.i}</p>`:""}${RT[id]?`<dl class="rt big">${LAB.map((l,i)=>`<dt>${l}</dt><dd>${stars(RT[id][i])}</dd>`).join("")}</dl><p class="info">Durata: ${RT[id][5]} · Costo: ${RT[id][6]}</p>`:""}${RT[id]?.[7]?`<p class="warn">${RT[id][7]}</p>`:""}${p.k?`<p class="knee">${p.k}</p>`:""}${when?`<p class="info">Nel programma: ${when}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${q(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
+ const dlg=$("dlg"); try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+}
+
+function picker(slotId){
+ const d = Dy.find(x=>x.k===st.day); let prev=null; const used=new Set(); let slot=null;
+ for (const e of d.tl){ if(Array.isArray(e)){ if(P[e[1]]){prev=P[e[1]];used.add(e[1]);} continue; }
+  if (e.slot===slotId){ slot=e; break; }
+  const l=rank(e,d.k,prev,used), pk=st.pick[e.slot] ?? l.find(x=>!x.closed&&!x.used)?.id; if(pk&&pk!=="none"){used.add(pk);prev=P[pk];} }
+ const list = rank(slot,d.k,prev,used);
+ const rest = rank({...slot, c:Object.keys(P).filter(id=>id!=="meet"&&P[id].c!=="high"&&!slot.c.includes(id))},d.k,prev,used);
+ const row = c => {const p=P[c.id];return `<li class="${c.closed?"off":""}" data-n="${p.n.toLowerCase()}">${cover(c.id,"th")}<div><b>${p.n}</b><span class="mini">Bellezza ${stars(c.r[0])} · Imperdibile ${stars(c.r[1])} · HP ${stars(c.r[2])}</span><span class="mini">${c.w?`${c.w} min a piedi dalla tappa prima · `:""}${c.r[5]} · ${c.r[6]}</span>${c.closed?`<span class="warn">Chiuso questo giorno</span>`:""}${c.dark?`<span class="warn" style="color:#b45309">All'aperto col buio</span>`:""}${c.used?`<span class="warn" style="color:#b45309">Già in programma oggi</span>`:""}<div class="row"><button class="btn" data-choose="${c.id}" data-s="${slotId}">Scegli</button><button class="ghost" data-info="${c.id}">Dettagli</button></div></div></li>`};
+ $("dlb").innerHTML = `<div class="dl"><h3 id="dlh">Tappa ${slot.from}–${slot.to}</h3><p>${slot.note}. In alto i suggeriti, sotto tutti gli altri luoghi in ordine di convenienza: puoi scegliere quello che vuoi.</p><input id="qs" type="search" placeholder="Cerca un luogo" aria-label="Cerca un luogo"><h4 class="sec">Suggeriti</h4><ul class="cands">${list.map(row).join("")}</ul><h4 class="sec">Tutti gli altri luoghi</h4><ul class="cands">${rest.map(row).join("")}</ul><div class="row"><button class="ghost" data-choose="none" data-s="${slotId}">Lascia libero</button><button class="ghost" data-choose="auto" data-s="${slotId}">Torna al suggerito</button><button class="ghost" id="close">Chiudi</button></div></div>`;
+ $("qs").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();document.querySelectorAll(".cands li").forEach(li=>{li.hidden=!!v&&!li.dataset.n.includes(v);});});
+ const dlg=$("dlg"); if(!dlg.open){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } }
+ dlg.scrollTop=0;
+}
+function fpicker(mealId){
+ const d = Dy.find(x=>x.k===st.day), o=d.opt?d.opt[st.opt]:null, tl=o?o.tl:d.tl; let prev=null, m=null; const used=new Set();
+ for (const e of tl){ if(Array.isArray(e)){ if(P[e[1]]) prev=P[e[1]]; continue; } if(e.meal===mealId){ m=e; break; } if(e.slot){ const l=rank(e,d.k,prev,used), pk=st.pick[e.slot] ?? l.find(x=>!x.closed&&!x.used)?.id; if(pk&&pk!=="none"){used.add(pk);prev=P[pk];} } }
+ const mp = mealPlan(); mp.used.delete(mp.out[mealId]); const list = frank(m,d.k,prev,mp.used);
+ const rest = Object.keys(FD).filter(id=>!FD[id].ms.includes(m.k)).map(id=>({id,r:FD[id].r,closed:(FD[id].cl||[]).includes(d.k),w:walk(prev,FD[id])})).sort((a,b)=>a.w-b.w);
+ const row = c => { const f=FD[c.id]; return `<li class="${c.closed?"off":""}" data-n="${f.n.toLowerCase()}">${fcover(c.id,"th")}<div><b>${f.n}</b><span class="mini">${f.sv} · ${f.pr}</span><span class="mini">Bellezza ${stars(c.r[0])} · Imperdibile ${stars(c.r[1])} · Costo ${FD[c.id].pr}</span><span class="mini">${c.w?`${c.w} min a piedi dalla tappa prima · `:""}${f.z}</span>${c.closed?`<span class="warn">Chiuso questo giorno</span>`:""}<div class="row"><button class="btn" data-fchoose="${c.id}" data-s="${mealId}">Scegli</button><button class="ghost" data-info="${c.id}">Dettagli</button></div></div></li>`; };
+ $("dlb").innerHTML = `<div class="dl"><h3 id="dlh">${MEALN[m.k]} ${m.from}–${m.to}</h3><p>${m.note}. In alto i più adatti, ordinati per bellezza, importanza, posto per sei e distanza; sotto tutti gli altri.</p><input id="qs" type="search" placeholder="Cerca un locale" aria-label="Cerca un locale"><h4 class="sec">Consigliati per ${MEALN[m.k].toLowerCase()}</h4><ul class="cands">${list.map(row).join("")}</ul><h4 class="sec">Altri locali</h4><ul class="cands">${rest.map(row).join("")}</ul><div class="row"><button class="ghost" data-fchoose="none" data-s="${mealId}">Lascia libero</button><button class="ghost" data-fchoose="auto" data-s="${mealId}">Torna al suggerito</button><button class="ghost" id="close">Chiudi</button></div></div>`;
+ $("qs").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();document.querySelectorAll(".cands li").forEach(li=>{li.hidden=!!v&&!li.dataset.n.includes(v);});});
+ const dlg=$("dlg"); if(!dlg.open){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } } dlg.scrollTop=0;
+}
+function fcover(id, cls="ph"){ const f=FD[id]; const k=f.ms[0]; return FPH.has(id) ? `<img class="${cls}" src="img/${id}_1.jpg" alt="${f.n}" loading="lazy">` : art(k==="col"?"cup":k==="dop"?"cocktail":"plate",320,180,cls+id); }
+function openFood(id){
+ const f=FD[id]; if(!f) return;
+ const n = FPH.has(id) ? 5 : 0;
+ const gal = n ? `<div class="gal"><div class="track" id="trk">${[1,2,3,4,5].map(i=>`<img src="img/${id}_${i}.jpg" alt="${f.n}, foto ${i}" ${i>1?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / 5</span></div>` : fcover(id,"ph");
+ $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3><p class="mini" style="font-size:15px">${f.ms.map(x=>MEALN[x]).join(" · ")} · ${f.z}</p><p>${f.s}</p>${f.l?`<p>${f.l}</p>`:""}${f.i?`<p class="info">${f.i}</p>`:""}<dl class="rt big">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><p class="info">Servizio: ${f.sv} · Spesa: ${f.pr} a persona</p>${f.w?`<p class="warn">${f.w}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">Apri in Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${fq(id)}">Foto</a><button class="ghost" id="close">Chiudi</button></div></div>`;
+ const dlg=$("dlg"); try{ if(!dlg.open) dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+}
+function food(){
+ $("ffilters").innerHTML = [["all","Tutti"],...Object.entries(MEALN)].map(([k,v])=>`<button class="opt" data-fm="${k}" aria-pressed="${k===st.fmeal}">${v}</button>`).join("");
+ $("fsort").value = st.fsort;
+ let ids = Object.keys(FD).filter(id=>st.fmeal==="all"||FD[id].ms.includes(st.fmeal));
+ const key = {imp:r=>r[1]*10+r[0], bel:r=>r[0]*10+r[1], cheap:r=>(6-r[2])*10+r[1], fast:r=>r[3]*10+r[1], group:r=>r[4]*10+r[1]}[st.fsort];
+ ids.sort((a,b)=>key(FD[b].r)-key(FD[a].r));
+ $("fmap").innerHTML = fmap(ids);
+ $("fcards").innerHTML = ids.map(id=>{const f=FD[id];return `<button class="card" data-id="${id}">${fcover(id)}<div><span class="tag">${f.ms.map(x=>MEALN[x]).join(" · ")}</span><h3>${f.n}</h3><p>${f.s}</p><dl class="rt">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl><span class="meta">${f.sv} · ${f.pr}</span><span class="mini">${f.z}</span>${f.w?`<span class="warn">${f.w}</span>`:""}</div></button>`}).join("");
+}
+function fmap(ids){
+ const pts = ids.map(id=>FD[id]).filter(f=>f.lat>55.94&&f.lat<55.99), pr = proj(pts.length?pts:[{lat:55.95,lng:-3.19}]);
+ const col = {col:"#c08a12",pra:"#3f6b4a",cen:"#7b3f7c",dop:"#13294b"};
+ let h = "";
+ [[[55.9508,-3.2075],[55.9530,-3.1990],[55.9548,-3.1880]],[[55.9487,-3.1975],[55.9497,-3.1905],[55.9513,-3.1800],[55.9527,-3.1722]]].forEach(l=>{h+=`<polyline points="${l.map(([a,b])=>pr({lat:a,lng:b}).join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="7" stroke-linecap="round"/>`});
+ [["Princes Street",55.9528,-3.2000],["Royal Mile",55.9506,-3.1850],["Stockbridge",55.9590,-3.2100],["Leith",55.9750,-3.1750]].forEach(([t,a,b])=>{const p=pr({lat:a,lng:b});h+=`<text x="${p[0]}" y="${p[1]-12}" font-size="12" fill="currentColor" opacity=".5">${t}</text>`});
+ ids.forEach(id=>{const f=FD[id]; if(!(f.lat>55.94&&f.lat<55.99)) return; const p=pr(f); h+=`<g class="pin" data-id="${id}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${col[f.ms[0]]}" stroke="#fff" stroke-width="2"/></g>`});
+ return `<div class="mapbox"><svg viewBox="0 0 600 420" role="img" aria-label="Mappa schematica dei locali">${h}</svg><div class="note">Pallini: <span style="color:#c08a12">●</span> colazione · <span style="color:#3f6b4a">●</span> pranzo · <span style="color:#7b3f7c">●</span> cena · <span style="color:#13294b">●</span> dopocena. Tocca un pallino per la scheda.</div></div>`;
+}
+function view(){ document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==st.view); document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view)); }
+function draw(){ chips(); day(); lib(); food(); view(); }
+document.addEventListener("scroll",e=>{ if(e.target.id==="trk"){ const t=e.target; $("gc").textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${t.children.length}`; } },true);
+document.addEventListener("keydown",e=>{ const t=$("trk"); if(!t||!$("dlg").open) return; if(e.key==="ArrowRight") t.scrollBy({left:t.clientWidth,behavior:"smooth"}); if(e.key==="ArrowLeft") t.scrollBy({left:-t.clientWidth,behavior:"smooth"}); });
+const hov = $("hov"); let ht;
+const fine = !!window.matchMedia?.("(hover:hover) and (pointer:fine)")?.matches;
+function showHov(el){
+ const id=el.dataset.id; clearTimeout(ht);
+ if (id.startsWith("f_")) { const f=FD[id]; if(!f) return; hov.innerHTML = `${fcover(id)}<div class="dl" style="padding:12px 14px"><b style="font-size:18px">${f.n}</b><p style="margin:4px 0 0;font-size:15px">${f.s}</p><p class="mini" style="margin-top:6px">${f.sv} · ${f.pr}</p><div class="row" style="margin-top:8px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${fq(id)}">Foto</a><button class="ghost" data-info="${id}">Scheda</button></div></div>`; }
+ else { const p=P[id]; if(!p) return;
+ hov.innerHTML = `${cover(id)}<div class="dl" style="padding:12px 14px"><b style="font-size:18px">${p.n}</b><p style="margin:4px 0 0;font-size:15px">${p.s}</p>${RT[id]?`<p class="mini" style="margin-top:6px">${RT[id][5]} · ${RT[id][6]}</p>`:""}<div class="row" style="margin-top:8px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">Maps</a><a class="ghost" href="https://www.google.com/search?tbm=isch&q=${q(id)}">Foto</a><button class="ghost" data-info="${id}">Scheda</button></div></div>`; }
+ const r=el.getBoundingClientRect(), w=300, x=Math.min(innerWidth-w-12,Math.max(12,r.left)), below=r.bottom+8+330<innerHeight;
+ hov.style.left=x+"px"; hov.style.top=(below?r.bottom+8:Math.max(8,r.top-338))+"px"; hov.hidden=false;
+}
+const hideSoon = () => { ht=setTimeout(()=>{hov.hidden=true;},250); };
+if (fine){
+ document.addEventListener("mouseover",e=>{ const t=e.target.closest(".pl,.pin"); if(t) showHov(t); else if(e.target.closest("#hov")) clearTimeout(ht); });
+ document.addEventListener("mouseout",e=>{ if(e.target.closest(".pl,.pin,#hov") && !e.relatedTarget?.closest?.("#hov")) hideSoon(); });
+}
+
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.day=b.dataset.k;save();chips();day();});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;st.opt=b.dataset.o;save();day();});
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;st.cat=b.dataset.c;save();lib();});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;save();lib();});
+$("fsort").addEventListener("change",e=>{st.fsort=e.target.value;save();food();});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare"].includes(h)){st.view=h;view();}});
+document.addEventListener("click",e=>{
+ const gn=e.target.closest(".gnav"); if(gn){ const t=$("trk"); if(t) t.scrollBy({left:(gn.classList.contains("next")?1:-1)*t.clientWidth,behavior:"smooth"}); return; }
+ const vb=e.target.closest(".vb"); if(vb){ st.view=vb.dataset.v; save(); view(); try{ history.replaceState(null,"","#"+st.view); }catch(err){} try{scrollTo({top:0})}catch(err){}; return; }
+ const fm=e.target.closest("[data-fm]"); if(fm){ st.fmeal=fm.dataset.fm; save(); food(); return; }
+ const fc=e.target.closest("[data-fchoose]"); if(fc){ const v=fc.dataset.fchoose; if(v==="auto") delete st.pick[fc.dataset.s]; else st.pick[fc.dataset.s]=v; save(); day(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
+ const pm=e.target.closest(".pick[data-meal]"); if(pm){fpicker(pm.dataset.meal);return;}
+ const pk=e.target.closest(".pick"); if(pk){picker(pk.dataset.slot);return;}
+ const ch=e.target.closest("[data-choose]"); if(ch){ const v=ch.dataset.choose; if(v==="auto") delete st.pick[ch.dataset.s]; else st.pick[ch.dataset.s]=v; save(); day(); $("dlg").close?.(); $("dlg").removeAttribute("open"); return; }
+ const inf=e.target.closest("[data-info]"); if(inf){open(inf.dataset.info);return;}
+ if(e.target.id==="copy"){ const txt=Dy.flatMap(d=>(d.tl||[]).filter(x=>x.slot||x.meal).map(x=>{const k=x.slot||x.meal, v=st.pick[k]; return `${d.chip} ${x.from}: ${(P[v]||FD[v])?.n||(v==="none"?"libero":"suggerito")}`;})).join("\n"); try{ navigator.clipboard.writeText(txt).then(()=>{$("copied").textContent="Copiato: incollalo in chat";},()=>{$("copied").textContent=txt;}); }catch(err){ $("copied").textContent=txt; } return; }
+ const t=e.target.closest(".pl,.card,.pin"); if(t){open(t.dataset.id);return;}
+ if(e.target.id==="close"){ $("dlg").close?.(); $("dlg").removeAttribute("open"); }
+});
+$("dlg").addEventListener("click",e=>{ if(e.target===e.currentTarget) e.currentTarget.close?.(); });
+
+const h = window.claude?.hot;
+h?.snapshot?.(()=>st);
+const start = d => { if (d && d.day) st = Object.assign(st,d); st.pick = st.pick||{}; const h=location.hash.slice(1); if(["itinerario","luoghi","mangiare"].includes(h)) st.view=h; draw(); };
+h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
