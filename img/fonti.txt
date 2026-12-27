@@ -1,0 +1,54 @@
+film_glenfinnan.jpg
+Film: Harry Potter e la camera dei segreti
+Scena: L'auto volante accanto all'Hogwarts Express sul viadotto
+Pagina fonte: https://www.harrypotter.com/fact-file/objects/the-flying-car
+
+film_glencoe.jpg
+Film: Harry Potter e il prigioniero di Azkaban
+Scena: La capanna di Hagrid tra le montagne, con le zucche in primo piano
+Pagina fonte: https://www.slantmagazine.com/film/week-with-a-wizard-day-3-harry-potter-and-the-prisoner-of-azkaban/
+
+film_greyfriars.jpg
+Film: Harry Potter e il calice di fuoco
+Scena: Il cimitero con la tomba della famiglia Riddle
+Pagina fonte: https://www.vodafone.de/featured/article/zauberhafte-fantasy-filme-und-serien-fuer-weihnachten-und-neujahr-145936
+
+film_victoria.jpg
+Film: Harry Potter e la pietra filosofale
+Scena: La prima visita a Diagon Alley
+Pagina fonte: https://www.harrypotter.com/features/harry-potter-and-the-philosophers-stone-a-book-of-firsts
+
+film_castle.jpg
+Film: Harry Potter e la pietra filosofale
+Scena: Hogwarts vista dalle barche di notte
+Pagina fonte: https://www.harrypotterfanzone.com/pictures/arriving-at-hogwarts/
+
+film_newcollege.jpg
+Film: Harry Potter e la pietra filosofale
+Scena: Harry, Ron ed Hermione nel cortile porticato di Hogwarts
+Pagina fonte: https://www.slashfilm.com/2134580/harry-potter-and-the-philosophers-stone-magical-visuals-still-holds-up-today/
+
+film_royalmile.jpg
+Film: Harry Potter e la camera dei segreti
+Scena: Harry di spalle dentro Borgin and Burkes, a Knockturn Alley
+Pagina fonte: http://bplusmovieblog.com/2013/04/08/fun-with-franchises-harry-potter-and-the-chamber-of-secrets-2002-part-i/
+
+film_vennel.jpg
+Film: Harry Potter e il prigioniero di Azkaban
+Scena: Hogwarts vista da lontano di notte, con i Dissennatori
+Pagina fonte: https://www.harrypotterfanzone.com/pictures/dementors-surround-hogwarts/
+
+film_grassmarket.jpg
+Film: Harry Potter e il prigioniero di Azkaban
+Scena: Harry, Ron ed Hermione in una strada innevata di Hogsmeade
+Pagina fonte: https://www.harrypotterfanzone.com/pictures/the-trio-in-hogsmeade/
+
+film_mcontext.jpg
+Film: Harry Potter e la pietra filosofale
+Scena: Ollivander porge la bacchetta a Harry nel suo negozio
+Pagina fonte: https://www.harrypotterfanzone.com/pictures/harry-receives-his-wand/
+
+film_magic.jpg
+Film: Harry Potter e la pietra filosofale
+Scena: Piton nella prima lezione di Pozioni
+Pagina fonte: https://screenrant.com/harry-potter-slughorn-snape-potion-master/
