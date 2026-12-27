@@ -60,8 +60,16 @@ button{font-family:inherit;line-height:inherit;font-weight:inherit;cursor:pointe
 .hmw{border-left:8px solid #a8262e}
 .ltb>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.ltg{display:inline-block;padding:1px 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}.l-m{background:light-dark(#d5ead2,#1c3a24);color:light-dark(#1d4c29,#a6dab2)}.l-r{background:light-dark(#e6eff5,#17262f);color:light-dark(#1d4f73,#a9d4ee)}.l-v{background:light-dark(#f3ecd0,#332c14);color:light-dark(#6b5410,#e6d08a)}.l-q{background:light-dark(#eceae2,#26312a);color:var(--ink)}.l-x{background:#a8262e;color:#fff}.ltn{margin:10px 0 0!important;font-size:16px}.ltn[hidden]{display:none}
 .film{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.film[hidden]{display:none}.film figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-size:18px;font-weight:800}.film figcaption i{flex:none;padding:1px 8px;border-radius:999px;background:light-dark(#f3ecd0,#332c14);color:light-dark(#6b5410,#e6d08a);font-style:normal;font-size:14px;font-weight:700}.film img{display:block;width:100%;height:auto}.dl .film p{margin:0;padding:10px 14px 12px;font-size:16px;line-height:1.4}
+.dhx{flex:1;width:100%}.dhx .wxb{max-width:520px;margin:8px 0 0}.wsun{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:16px;color:var(--mute);font-variant-numeric:lining-nums}.guide{margin-top:8px!important}.dhx .nowbar{margin-top:8px;padding:6px 12px}
+#day .dtools{margin-top:10px;gap:8px;justify-content:flex-start}.dib{display:inline-flex;align-items:center;gap:6px;min-height:44px}.dib[aria-expanded=true]{background:light-dark(#e6efe3,#16241d);border-color:var(--moss)}.dinf{margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}.dinf[hidden]{display:none}.dinf p{margin:0 0 8px}.dinf p:last-child{margin:0}#ds{font-size:16px;color:var(--mute)}
+@media(max-width:860px){#day .dtools .gml{flex:1 0 100%;min-height:36px}.dtools .seg{flex:1}.dtools .seg button{flex:1}.edtx{display:none}.dgrid{margin-top:14px!important}}
+#dlb>.gal .track img{aspect-ratio:2/1;object-fit:cover}
+.tbk{display:flex;gap:10px;margin-top:10px;padding:10px 12px;border:2px solid #c99a2e;border-radius:8px;background:light-dark(#fbf3dc,#2a2312);font-size:16px;line-height:1.3}.tbk b{display:block;font-size:17px}.tbk .ic{margin-top:2px;color:light-dark(#8a5a12,#e0b85a)}
+.tln{margin-top:8px}.dl .tln p{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:17px;line-height:1.3}.tln .ic{margin-top:2px;color:var(--mute)}.tln i{color:light-dark(#6b5410,#e6d08a)}.tln .x{font-weight:800;color:light-dark(#a8262e,#f0a3a3)}.tln>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tln .io{margin:0}.tln .io .ic,.tln .ht .ic{margin-top:0;color:inherit}
+.dl .tgo{margin:10px 0 0}.tgo .btn{flex:1;justify-content:center;min-height:50px;font-size:18px}.tgo .ghost{min-height:50px}.dl>.vote{margin-top:10px}
+.mob{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.mob>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none}.mob>summary::-webkit-details-marker{display:none}.mob>summary span{flex:1}.mob>summary b{display:block;font-size:18px;line-height:1.25}.mob>summary i{display:block;font-style:normal;font-size:14px;color:var(--mute)}.mob>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.mob[open]>summary::after{margin-top:6px;transform:rotate(225deg)}.mob>div{padding:0 14px 16px}.mob .info,.mob .story{background:var(--card)}
 /* editor */
-body.edm .vnav,body.edm header.tartan,body.edm #wx,body.edm #sun,body.edm #nowb,body.edm #ds,body.edm .dtools,body.edm .dgrid,body.edm .planup,body.edm footer{display:none}
+body.edm .vnav,body.edm header.tartan,body.edm #wx,body.edm #sun,body.edm #nowb,body.edm #dinf,body.edm .dtools,body.edm .dgrid,body.edm .planup,body.edm footer{display:none}
 .edon{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .edtop{position:sticky;top:0;z-index:31;display:flex;align-items:center;gap:8px;margin:0 -16px;padding:8px 12px 8px 16px;background:#1e3a2b;color:#f4ecd6}.edtop[hidden],.edbar[hidden],.edp[hidden]{display:none}
 .edtop b{flex:1;font-size:18px}
@@ -472,13 +480,13 @@ svg.ic{display:inline-block!important;width:1.15em!important;height:1.15em!impor
   <div class="planup" id="planup" role="status" hidden><p><b>Itinerario aggiornato.</b> Ora vedi quello deciso insieme: le tappe che avevi cambiato su questo telefono sono tornate a quelle comuni. <button class="edu" id="edold" data-eold hidden>Copia le modifiche di prima</button></p><button class="ghost" id="planok">Ho capito</button></div>
   <div class="chips daychips" id="chips" aria-label="Giorni del viaggio"></div>
   <section class="day" id="day" aria-live="polite">
-    <div id="wx"></div>
     <div class="dhead">
-      <div><h2 id="dt"></h2><p id="ds"></p><div id="sun"></div><div id="nowb"></div></div>
+      <div class="dhx"><h2 id="dt"></h2><div id="wx"></div><div id="sun"></div><div id="nowb"></div></div>
     </div>
     <div class="opts" id="opts"></div>
     <div class="edp" id="edp" hidden></div>
-    <div class="dtools"><button class="ghost edon" id="edon"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Modifica</button><div class="seg" role="tablist" aria-label="Vista"><button data-dv="lista" role="tab">Lista</button><button data-dv="mappa" role="tab">Mappa</button></div><a class="gml" id="gm" href="#" target="_blank" rel="noopener" hidden>Apri in Google Maps ↗</a><p class="legend2"><span class="lg1">Fisso</span><span class="lg2">Consigliato</span><span class="lg3">Pasto</span><span class="lg4">Spostamento</span><span class="lg5">Prenotato</span></p></div>
+    <div class="dtools"><div class="seg" role="tablist" aria-label="Vista"><button data-dv="lista" role="tab">Lista</button><button data-dv="mappa" role="tab">Mappa</button></div><button class="ghost edon" id="edon" aria-label="Modifica il programma"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><span class="edtx"> Modifica</span></button><button class="ghost dib" id="dib" aria-expanded="false" aria-controls="dinf"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Info</button><a class="gml" id="gm" href="#" target="_blank" rel="noopener" hidden>Apri in Google Maps ↗</a></div>
+    <div class="dinf" id="dinf" hidden><p id="ds"></p><p class="legend2"><span class="lg1">Fisso</span><span class="lg2">Consigliato</span><span class="lg3">Pasto</span><span class="lg4">Spostamento</span><span class="lg5">Prenotato</span></p><p class="mini" id="wxt"></p></div>
     <div id="edl" hidden></div>
     <div class="dgrid">
       <ol class="tl" id="tl"></ol>
@@ -1383,7 +1391,7 @@ function map(route, EXM={}){
 }
 
 const SUN = {"31":["08:44","15:48"],"1":["08:44","15:49"],"2":["08:44","15:50"],"3":["08:43","15:52"],"4":["08:43","15:53"],"5":["08:42","15:54"]};
-const sunBar = d => { const sn=SUN[d.k]; return sn ? `<p class="sunl">${ic("sun")} Luce dalle <b>${sn[0].replace(/^0/,"")}</b> alle <b>${sn[1]}</b></p>${d.k==="31"?`<a class="btn guide" href="#capodanno">Guida alla notte di Capodanno</a>`:""}` : ""; };
+const sunBar = d => d.k==="31"?`<a class="btn guide" href="#capodanno">Guida alla notte di Capodanno</a>`:"";
 const DATE = {"31":"2026-12-31","1":"2027-01-01","2":"2027-01-02","3":"2027-01-03","4":"2027-01-04","5":"2027-01-05"};
 // Meteo live da Open-Meteo: senza connessione (o se il servizio non risponde) non compare nulla.
 let WX = {}, WH = [], wxLast = 0, wxTime = "";
@@ -1391,9 +1399,11 @@ const WXC = [[0,ic("sun"),"Sereno"],[1,ic("mix"),"Quasi sereno"],[2,ic("mix"),"P
 const wxRain = w => w.p==null ? "" : `${ic("drop")}${Math.round(w.p)}%`;
 function wxChip(k){ const w=wxGet(k); return w ? `<span class="wc">${w.i} ${Math.round(w.hi)}° ${wxRain(w)}</span>` : ""; }
 // Riga del meteo: toccandola si apre il Met Office.
-function wxBox(k){ const w=wxGet(k), g=k==="3"; if(!w&&navigator.onLine===false) return "";
- const n=w?`<span class="wi" aria-hidden="true">${w.i}</span><b>${Math.round(w.lo)}°/${Math.round(w.hi)}°</b>${w.p==null?"":`<b class="rain">Pioggia ${Math.round(w.p)}%</b>`}<small${wxDemo?' class="demo"':""}>${wxDemo?"dati di prova":`ore ${w.at}`}</small>`:`<b>Previsioni meteo</b><small></small>`;
- return `<a class="wxb" target="_blank" rel="noopener" href="https://weather.metoffice.gov.uk/forecast/${g?"gfh67znuc":"gcvwr3zrw"}" title="Apri le previsioni complete del Met Office per ${g?"Glencoe":"Edimburgo"}">${n}<span class="go" aria-label="Apri il Met Office">↗</span></a>`; }
+function wxBox(k){ const w=wxGet(k), g=k==="3", sn=SUN[k], sun=sn?`<span class="wsun" aria-label="Luce dalle ${sn[0]} alle ${sn[1]}">${ic("sun")} ${sn[0].replace(/^0/,"")}–${sn[1]}</span>`:"";
+ $("wxt").textContent = w ? (wxDemo?"Meteo: dati di prova. ":`Meteo aggiornato alle ${w.at}. `)+"Accanto, le ore di luce. Toccandolo si apre il Met Office." : "";
+ if(!w&&navigator.onLine===false) return sun?`<div class="wxb">${sun}</div>`:"";
+ const n=w?`<span class="wi" aria-hidden="true">${w.i}</span><b>${Math.round(w.lo)}°/${Math.round(w.hi)}°</b>${w.p==null?"":`<b class="rain">Pioggia ${Math.round(w.p)}%</b>`}`:`<b>Previsioni meteo ↗</b>`;
+ return `<a class="wxb" target="_blank" rel="noopener" href="https://weather.metoffice.gov.uk/forecast/${g?"gfh67znuc":"gcvwr3zrw"}" title="Apri le previsioni complete del Met Office per ${g?"Glencoe":"Edimburgo"}">${n}${sun}</a>`; }
 // Gita del 3: meteo nel luogo di ogni sosta. Gli orari sono STIME (il programma non li indica): correggerli qui se arrivano quelli veri.
 const TOUR = {A:{kilmahog:["09:30","10:00"],glencoe:["11:15","11:30"],fortwilliam:["12:05","13:05"],glenfinnan:["13:35","14:35"],neptune:["15:00","15:15"],pitlochry:["17:15","17:35"]},
  B:{kilmahog:["09:15","09:45"],glencoe:["11:00","11:15"],spean:["12:00","13:30"],fortaugustus:["14:00","14:20"],urquhart:["14:50","16:20"],inverness:["16:45","17:45"],pitlochry:["19:00","19:30"]}};
@@ -1592,7 +1602,7 @@ $("packr").addEventListener("click",()=>{ st.pack={}; save(); pack(); });
 // Conto alla rovescia: fino alla partenza da Molfetta (31/12, 3:00 in Italia), poi fino a mezzanotte di Edimburgo. Dopo sparisce.
 const CDS = [[Date.parse("2026-12-31T02:00:00Z"),"Si parte per Edimburgo tra"],[Date.parse("2027-01-01T00:00:00Z"),"Mezzanotte a Edimburgo tra"]];
 const CDU = [["giorno","giorni"],["ora","ore"],["minuto","minuti"],["secondo","secondi"]];
-function countdown(){ const n=Date.now(), i=CDS.findIndex(x=>x[0]>n), el=$("cd"); el.hidden=i<0; if(i<0){ $("cdm").textContent="31 dic – 5 gen"; return; }
+function countdown(){ const n=Date.now(), i=CDS.findIndex(x=>x[0]>n), el=$("cd"); el.hidden=i<0; if(i<0){ const tk=todayKey(); $("cdm").textContent=tk?`Giorno ${Object.keys(DATE).sort((a,b)=>DATE[a].localeCompare(DATE[b])).indexOf(tk)+1} di 6`:"31 dic – 5 gen"; return; }
  const t=Math.ceil((CDS[i][0]-n)/1000), v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
  const mt=`${i?"Mezzanotte":"Partenza"} tra ${v[0]?`${v[0]} g ${v[1]} h`:v[1]?`${v[1]} h ${v[2]} min`:`${v[2]} min`}`; if($("cdm").textContent!==mt) $("cdm").textContent=mt;
  if(el.dataset.i!==String(i)){ el.dataset.i=i; el.innerHTML=`<p>${CDS[i][1]}</p><div class="fls" aria-hidden="true">${CDU.map((u,k)=>`<div class="fl"${i&&!k?" hidden":""}><div class="fb"><span class="ft"><i></i></span><span class="fd"><i></i></span></div><small></small></div>`).join("")}</div>`; }
@@ -1946,7 +1956,7 @@ function where(){
 // Qui vicino: dalla scheda di un posto, tutti gli altri in ordine di distanza a piedi (stima di walk(), funziona anche offline).
 // Le soste della gita non hanno questo elenco. Filtro e "nascondi" valgono per tutte le schede.
 let nCur=null, nAll=false, nF="see", nFH="all", nTrail=[]; // nFH: filtro della scheda Casa
-const NMAX=30, N0=6, NFL=[["see","Luoghi"],["eat","Mangiare"],["buy","Negozi"],["all","Tutti"]];
+const NMAX=30, N0=3, NH0=6, NFL=[["see","Luoghi"],["eat","Mangiare"],["buy","Negozi"],["all","Tutti"]];
 const nKind = id => P[id] ? (P[id].c==="shop"?"buy":"see") : isShop(id)?"buy":"eat";
 const nCity = id => P[id] ? P[id].c!=="high" : !!FD[id];
 const nSkip = id => vt(id)==="n" || !!(st.stamp||{})[id];
@@ -1958,13 +1968,13 @@ function nearBox(id){
  const row=x=>{ const i=x.id, f=hrDay(i,st.day), dd=a=>[...new Set(a.map(t=>t.split(" (")[0].split(" · ")[0]))].join(", "), sure=dd((W[i]||[]).filter(t=>!/avanza/.test(t))), may=dd((W[i]||[]).filter(t=>/avanza/.test(t)));
   const t=[(st.stamp||{})[i]?"<em>Visitato</em>":"",vt(i)?`<em>${VT[vt(i)][0]}</em>`:"",sure?`In programma ${sure}`:may?`Se avanza tempo ${may}`:"",P[i]?(RT[i]?`visita ${RT[i][5]}`:""):isShop(i)?"":`${FD[i].ms.map(m=>MEALN[m]).filter(Boolean).join("/")} · ${FD[i].pr}`,f&&f.x?`<span class="x">chiuso ${dn}</span>`:""].filter(Boolean).map(z=>`<span>${z}</span>`).join(" · ");
   return `<li><button class="nrw" data-near="${i}">${thb(i)}<span class="nb"><b>${nameOf(i)}</b><small>${t}</small></span><span class="nm">${x.w>NMAX?"oltre 30 min":x.w+" min"}</span></button></li>`; };
- const vis=nAll?l:l.slice(0,N0);
- return `<section class="near" id="near"><h4>Qui vicino</h4><p class="mini">Dal più vicino al più lontano, a piedi. Minuti stimati, senza contare le salite.</p>
- ${hm?`<p class="nbus">${ic("bus")}<span><b>Per il centro</b> bus 14 da Milligan Drive a South Bridge, circa 20 min</span></p>`:`<div class="nhm"><button data-near="home">${ic("home")}<span><b>Casa</b> ${wh>NMAX?"oltre 30 min a piedi":wh+" min a piedi"}</span></button><a class="ghost" href="${HOMEGO}">Portami a casa</a></div>`}
+ const n0=hm?NH0:N0, vis=nAll?l:l.slice(0,n0), full=nAll||hm;
+ return `<section class="near" id="near"><h4>Qui vicino</h4>${full?`<p class="mini">Dal più vicino al più lontano, a piedi. Minuti stimati, senza contare le salite.</p>`:""}
+ ${!full?"":hm?`<p class="nbus">${ic("bus")}<span><b>Per il centro</b> bus 14 da Milligan Drive a South Bridge, circa 20 min</span></p>`:`<div class="nhm"><button data-near="home">${ic("home")}<span><b>Casa</b> ${wh>NMAX?"oltre 30 min a piedi":wh+" min a piedi"}</span></button><a class="ghost" href="${HOMEGO}">Portami a casa</a></div>`}
  <div class="nfl" role="group" aria-label="Cosa mostrare">${NFL.map(([k,t])=>`<button data-nf="${k}" aria-pressed="${k===nf}">${t}</button>`).join("")}</div>
- ${sk?`<label class="nhd"><input type="checkbox" id="nhide" ${st.nhide?"checked":""}> Nascondi visitati e da saltare (${sk})</label>`:""}
+ ${sk&&full?`<label class="nhd"><input type="checkbox" id="nhide" ${st.nhide?"checked":""}> Nascondi visitati e da saltare (${sk})</label>`:""}
  <ul class="nls">${vis.map((x,i)=>(i===far?`<li class="nsep">Più di 30 minuti a piedi</li>`:"")+row(x)).join("")}</ul>
- ${l.length?"":`<p class="mini">Niente da mostrare con questo filtro.</p>`}${l.length>N0?`<button class="ghost nmo" data-nmore>${nAll?"Mostra solo i più vicini":`Mostra tutti (${l.length})`}</button>`:""}</section>`;
+ ${l.length?"":`<p class="mini">Niente da mostrare con questo filtro.</p>`}${l.length>n0?`<button class="ghost nmo" data-nmore>${nAll?"Mostra solo i più vicini":`Mostra tutti (${l.length})`}</button>`:""}</section>`;
 }
 const nDraw = () => { const b=$("near"); if(b) b.outerHTML=nearBox(nCur); };
 const nBack = () => { const b=$("nbk"), l=nTrail[nTrail.length-1]; b.hidden=!l; b.innerHTML=l?`‹ <span>${nameOf(l.id)}</span>`:""; if(l) b.setAttribute("aria-label","Torna a "+nameOf(l.id)); };
@@ -1983,14 +1993,25 @@ const HOMEGO="https://www.google.com/maps/dir/?api=1&destination=Milligan%20Road
 function openHome(){
  $("dlb").innerHTML = `${art("home",320,180,"dhome")}<div class="dl"><h3 id="dlh">Casa</h3><p class="mini" style="font-size:16px">Milligan Road, EH16 4ZD · zona The Wisp, circa 8 km dal centro</p><div class="row"><a class="btn" href="${HOMEGO}">Portami a casa</a><a class="ghost" href="https://www.google.com/maps/search/?api=1&query=${q("home")}">Apri in Maps</a><a class="ghost" href="tel:+441316776626">Chiama l'host</a></div><div class="hrbox"><b>Arrivo e partenza</b><dl><dt>Check-in</dt><dd>gio 31, dalle 16:00</dd><dt>Check-out</dt><dd>mar 5, entro le 11:00</dd><dt>Chiavi</dt><dd>in cassaforte, il codice lo manda l'host</dd></dl></div><p class="info"><b>Di notte, il 31:</b> bus H30e da Surgeons' Hall fino a Niddrie, poi circa 20 minuti a piedi. Verificate gli orari nell'app Bus & Tram.</p>${nearBox("home")}</div>`;
  const dlg=$("dlg"); try{ if(!dlg.open) dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+ dlg.scrollTop=0;
 }
+// Scheda in due livelli: in alto quello che serve sul posto, il resto in "Altre informazioni".
+const topBox = id => { const tk=todayKey(), dk=HRK.includes(tk)?tk:HRK.includes(st.day)?st.day:null, h=HR[id], f=dk&&hrDay(id,dk), b=h&&HRB[h.b], bk=["castle","camera"].includes(id), W=where()[id]||[];
+ const sure=[...new Set(W.filter(t=>!/avanza/.test(t)).map(t=>t.split(" (")[0]))], may=[...new Set(W.filter(t=>/avanza/.test(t)).map(t=>t.split(" (")[0].split(" · ")[0]))];
+ const hh = f ? `<b>${dk===tk?"Oggi":HRN[HRK.indexOf(dk)]}</b> ${f.x?`<span class="x">chiuso</span>`:f.t}${f.q&&!/verificare|trovato|indicato/.test(f.t)?" <i>da verificare</i>":""}` : h&&h.h ? h.h : "";
+ return `${bk?`<div class="tbk">${ic("ticket")}<span><b>Prenotato, sab 2</b>${BKW[id]}</span></div>`:""}<div class="tln">${hh?`<p>${ic("clock")}<span>${hh}</span></p>`:""}${!bk&&(sure.length||may.length)?`<p>${ic("cal")}<span>${sure.length?`In programma ${sure.join(", ")}`:`Se avanza tempo ${may.join(", ")}`}</span></p>`:""}<div>${ioTag(id)}${!bk&&b&&b[1]?`<span class="ht ${b[1]}">${b[0]}</span>`:!bk&&h&&["out","tour"].includes(h.b)?`<span class="ht">${b[0]}</span>`:""}</div></div>`; };
+const moreBox = (sub,html) => `<details class="mob"><summary><span><b>Altre informazioni</b><i>${sub}</i></span></summary><div>${html}</div></details>`;
 function open(id){
  if (id==="home") return openHome();
  if (id.startsWith("f_")) return openFood(id);
  const p = P[id]; if(!p) return;
  const when = (where()[id]||[]).join(", ");
- $("dlb").innerHTML = `${gallery(id)}<div class="dl"><h3 id="dlh">${p.n}</h3>${p.c==="shop"?`<p class="mini" style="font-size:16px">${p.t} · ${p.z}</p>`:""}${p.src?`<p class="srcb">${p.srcu?`<a href="${p.srcu}" target="_blank" rel="noopener" style="color:inherit">${p.src} ↗</a>`:p.src}</p><br>`:""}${p.c==="none"?"":`${ioTag(id)}<p class="mini">${IOT[ioK(id)]}</p><p class="mini" style="margin-top:12px">La tua scelta</p>${vBtns(id)}`}${lookBox(id)}<p>${p.s}</p>${p.l?`<p>${p.l}</p>`:""}${filmBox(id)}${storyBox(id)}${p.c==="none"?"":stBtn(id)}${hrBox(id)}${ltBox(id)}${p.pr?`<p class="info">${p.pr}</p>`:""}${p.i?`<p class="info">${p.i}</p>`:""}${nearBox(id)}${RT[id]?`<h4 class="sech">Voti da 1 a 5</h4><dl class="rt big">${LAB.map((l,i)=>p.c==="shop"&&i===2?"":`<dt>${l}</dt><dd>${stars(RT[id][i])}</dd>`).join("")}</dl>${LGD(p.c==="shop"?LEGS:LEGP)}<p class="info">Durata: ${RT[id][5]} · Costo: ${RT[id][6]}</p>`:""}${RT[id]?.[7]?`<p class="warn">${RT[id][7]}</p>`:""}${p.k?`<p class="walkn">${p.k}</p>`:""}${when?`<p class="inprog">Nel programma: ${when}</p>`:`<p class="mini">${p.c==="high"?"È una gita di un giorno intero: ora non è nel programma.":"Non è nel programma: puoi aggiungerlo con «Modifica» o «Cambia» nell'itinerario."}</p>`}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">Apri in Maps</a>${p.b?`<a class="ghost" target="_blank" rel="noopener" href="${p.b}">Prenota</a>`:""}</div>${seeBox(id,q(id))}</div>`;
+ $("dlb").innerHTML = `${gallery(id)}<div class="dl"><h3 id="dlh">${p.n}</h3>${p.c==="shop"?`<p class="mini" style="font-size:16px">${p.t} · ${p.z}</p>`:""}${topBox(id)}
+ <div class="row tgo"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q(id)}">${ic("map")} Apri in Maps</a>${p.b?`<a class="ghost" target="_blank" rel="noopener" href="${p.b}">Prenota</a>`:""}</div>
+ ${p.c==="none"?"":vBtns(id)}<p>${p.s}</p>${RT[id]?.[7]?`<p class="warn">${RT[id][7]}</p>`:""}${p.k?`<p class="walkn">${p.k}</p>`:""}${lookBox(id)}${ltBox(id)}${nearBox(id)}${p.c==="none"?"":stBtn(id)}
+ ${moreBox([STORY[id]&&"storia","orari","voti","foto e social"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase()),`${p.src?`<p class="srcb">${p.srcu?`<a href="${p.srcu}" target="_blank" rel="noopener" style="color:inherit">${p.src} ↗</a>`:p.src}</p>`:""}${p.l?`<p>${p.l}</p>`:""}${filmBox(id)}${storyBox(id)}${hrBox(id)}${p.pr?`<p class="info">${p.pr}</p>`:""}${p.i?`<p class="info">${p.i}</p>`:""}${RT[id]?`<h4 class="sech">Voti da 1 a 5</h4><dl class="rt big">${LAB.map((l,i)=>p.c==="shop"&&i===2?"":`<dt>${l}</dt><dd>${stars(RT[id][i])}</dd>`).join("")}</dl>${LGD(p.c==="shop"?LEGS:LEGP)}<p class="info">Durata: ${RT[id][5]} · Costo: ${RT[id][6]}</p>`:""}${when?`<p class="inprog">Nel programma: ${when}</p>`:`<p class="mini">${p.c==="high"?"È una gita di un giorno intero: ora non è nel programma.":"Non è nel programma: puoi aggiungerlo con «Modifica» o «Cambia» nell'itinerario."}</p>`}${seeBox(id,q(id))}`)}</div>`;
  const dlg=$("dlg"); try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+ dlg.scrollTop=0;
 }
 
 function picker(slotId, idx=0, fx=null){
@@ -2023,8 +2044,12 @@ function openFood(id){
  const f=FD[id]; if(!f) return;
  const n = FPH.has(id) ? 5 : 0;
  const gal = n ? `<div class="gal"><div class="track" id="trk">${[1,2,3,4,5].map(i=>`<img src="img/${id}_${i}.jpg" alt="${f.n}, foto ${i}" ${i>1?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / 5</span></div>` : fcover(id,"ph");
- $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3><p class="mini" style="font-size:16px">${f.ms.map(x=>MEALN[x]||"Spesa").join(" · ")} · ${f.z}</p>${f.src?`<p class="srcb">${f.src}</p>`:""}<p class="mini" style="margin-top:12px">La tua scelta</p>${vBtns(id)}${lookBox(id)}<p>${f.s}</p>${f.l?`<p>${f.l}</p>`:""}${isShop(id)?"":stBtn(id)}${hrBox(id)}${ltBox(id)}${f.i?`<p class="info">${f.i}</p>`:""}${nearBox(id)}${isShop(id)?`<p class="info">Prezzi: ${f.pr.toLowerCase()}</p>`:`<h4 class="sech">Voti da 1 a 5</h4><dl class="rt big">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl>${LGD(LEGF)}<p class="info">Servizio: ${f.sv} · Spesa: ${f.pr} a persona</p>`}${(()=>{const w=(where()[id]||[]).join(", ");return w?`<p class="inprog">Nel programma: ${w}</p>`:"";})()}${f.w?`<p class="warn">${f.w}</p>`:""}<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">Apri in Maps</a></div>${seeBox(id,fq(id))}</div>`;
+ $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3><p class="mini" style="font-size:16px">${f.ms.map(x=>MEALN[x]||"Spesa").join(" · ")} · ${f.z}</p>${topBox(id)}
+ <div class="row tgo"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">${ic("map")} Apri in Maps</a></div>
+ ${vBtns(id)}<p>${f.s}</p>${f.w?`<p class="warn">${f.w}</p>`:""}${lookBox(id)}<p class="info">${isShop(id)?`Prezzi: ${f.pr.toLowerCase()}`:`${f.pr} a persona · ${f.sv}`}</p>${ltBox(id)}${nearBox(id)}${isShop(id)?"":stBtn(id)}
+ ${moreBox(isShop(id)?"Descrizione, orari, foto":"Piatti, orari, voti, foto e social",`${f.src?`<p class="srcb">${f.src}</p>`:""}${f.l?`<p>${f.l}</p>`:""}${hrBox(id)}${f.i?`<p class="info">${f.i}</p>`:""}${isShop(id)?"":`<h4 class="sech">Voti da 1 a 5</h4><dl class="rt big">${FLAB.map((l,i)=>`<dt>${l}</dt><dd>${i===2?f.pr:stars(f.r[i])}</dd>`).join("")}</dl>${LGD(LEGF)}`}${(()=>{const w=(where()[id]||[]).join(", ");return w?`<p class="inprog">Nel programma: ${w}</p>`:"";})()}${seeBox(id,fq(id))}`)}</div>`;
  const dlg=$("dlg"); try{ if(!dlg.open) dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+ dlg.scrollTop=0;
 }
 function filt(inp, box){ const v=($(inp)?.value||"").trim().toLowerCase(); let n=0; document.querySelectorAll("#"+box+" .card").forEach(c=>{ const ok=!v||c.dataset.q.includes(v); c.hidden=!ok; if(ok) n++; }); let e=$(box+"-none"); if(!e){ e=document.createElement("p"); e.id=box+"-none"; e.className="mini"; $(box).after(e); } e.textContent = n? "" : "Nessun risultato per «"+v+"»."; }
 function food(){
@@ -2257,6 +2282,7 @@ function putTxt(t,b){ const ok=()=>{ const o=b.textContent; b.textContent="Copia
 document.addEventListener("click",e=>{
  const c=s=>e.target.closest(s); let b;
  if(EDM&&c("[data-choose],[data-fchoose]")) snap();
+ if(c("#dib")){ const x=$("dinf"), o=x.hidden; x.hidden=!o; $("dib").setAttribute("aria-expanded",o); return; }
  if(c("#edon")){ edMode(true); return; }
  if(c("#edoff")){ edMode(false); return; }
  if(c("#edun")){ const h=HIST.pop(); if(h){ [st.ed,st.pick,st.extra]=JSON.parse(h); edSave(); } return; }
