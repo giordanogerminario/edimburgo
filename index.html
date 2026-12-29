@@ -1334,13 +1334,17 @@ function art(m, w=320, h=180, id="a"){
  return `<svg viewBox="0 0 320 180" role="img" aria-label="Illustrazione">${g}${D[m]||D.houses}</svg>`;
 }
 
-const ORDER = {islander:[1,2,3,4],kilmahog:[5,2,1,4,3],spean:[5,1,2,4,3],magic:[1,3,4,2,5]};
+const ORDER = {assembly:[1, 2, 3, 4],baabaa:[1, 2, 3, 4],bobby:[1, 2, 3, 4],childhood:[1, 2, 3, 4],gentlymad:[1, 2, 3, 4],ghost:[1, 2, 3, 4],holydist:[1, 2, 3, 4],leithdist:[1, 2, 3, 4],mcontext:[1, 2, 3, 4],people:[1, 2, 3, 4],pottertrail:[1, 2, 3, 4],princes:[1, 2, 3],rsa:[1, 2, 3, 4],warmem:[1, 2, 3, 4],wavbridge:[1, 2, 3, 4],islander:[1,2,3,4],kilmahog:[5,2,1,4,3],spean:[5,1,2,4,3],magic:[1,3,4,2,5]};
 const NPH = 5;
-const FPH = new Set(["f_piemaker", "f_larder", "f_alandas", "f_bross", "f_browns", "f_cairngorm", "f_chartroom", "f_clarinda", "f_coro", "f_doric", "f_fortitude", "f_frank", "f_guildford", "f_howies", "f_jolly", "f_kitchin", "f_lannan", "f_lastdrop", "f_lyla", "f_magicbar", "f_milkman", "f_mimis", "f_mitre", "f_noto", "f_oink", "f_polar", "f_queens", "f_rmtavern", "f_rosebrew", "f_rumours", "f_scran", "f_snax", "f_soderberg", "f_spence", "f_stack", "f_streetfood", "f_tattie", "f_timberyard", "f_twelve", "f_whiski", "f_witchery", "f_worldsend"]);
+const FPH = new Set(["f_cauldron", "f_cult", "f_dishoom", "f_dulse", "f_greenwoods", "f_howiesv", "f_loudons", "f_makars", "f_mosque", "f_scotts", "f_ship", "f_piemaker", "f_larder", "f_alandas", "f_bross", "f_browns", "f_cairngorm", "f_chartroom", "f_clarinda", "f_coro", "f_doric", "f_fortitude", "f_frank", "f_guildford", "f_howies", "f_jolly", "f_kitchin", "f_lannan", "f_lastdrop", "f_lyla", "f_magicbar", "f_milkman", "f_mimis", "f_mitre", "f_noto", "f_oink", "f_polar", "f_queens", "f_rmtavern", "f_rosebrew", "f_rumours", "f_scran", "f_snax", "f_soderberg", "f_spence", "f_stack", "f_streetfood", "f_tattie", "f_timberyard", "f_twelve", "f_whiski", "f_witchery", "f_worldsend"]);
 // nw:1 = novità da scegliere a mano: non entrano da sole tra i suggeriti. Foto dei locali: img/<id>_1.jpg … _5.jpg e id in FPH.
 // Schede ancora senza foto: caricate img/<id>_1.jpg … _5.jpg, togliere l'id da qui.
-const NOPH = new Set(["rsa","warmem","bobby","princes","wavbridge","assembly","people","childhood","holydist","durham","gentlymad","coaster","pottertrail","leithdist","ghost","rosslyn","mcontext","baabaa"]);
-const phs = id => P[id] && P[id].c!=="none" && !NOPH.has(id) ? (ORDER[id]||[1,2,3,4,5]).slice(0,NPH) : [];
+const NOPH = new Set(["durham","coaster","rosslyn"]);
+const FNP = {"f_cauldron": 4, "f_cult": 4, "f_dishoom": 4, "f_dulse": 4, "f_greenwoods": 4, "f_howiesv": 4, "f_loudons": 4, "f_makars": 4, "f_mosque": 3, "f_scotts": 4, "f_ship": 3}; // locali con meno di 5 foto
+// Dentro Claude ci stanno al massimo 512 file: per i posti aggiunti il 29 dicembre lì ci sono solo le prime 2 foto, su GitHub tutte.
+const CORTE = /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? null : new Set(["assembly", "baabaa", "bobby", "childhood", "gentlymad", "ghost", "holydist", "leithdist", "mcontext", "people", "pottertrail", "princes", "rsa", "warmem", "wavbridge"]);
+if(CORTE) for(const k in FNP) FNP[k]=2;
+const phs = id => P[id] && P[id].c!=="none" && !NOPH.has(id) ? (ORDER[id]||[1,2,3,4,5]).slice(0,CORTE&&CORTE.has(id)?2:NPH) : [];
 const cover = (id, cls="ph") => phs(id).length ? `<img class="${cls}" src="img/${id}_${phs(id)[0]}.jpg" alt="${P[id].n}" loading="lazy" decoding="async">` : art(P[id].m,320,180,cls+id);
 const gallery = id => { const l=phs(id); if(!l.length) return art(P[id].m,320,180,"d"+id); return `<div class="gal"><div class="track" id="trk">${l.map((n,i)=>`<img src="img/${id}_${n}.jpg" alt="${P[id].n}, foto ${i+1} di ${l.length}" ${i?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / ${l.length}</span></div>`; };
 function chips(){
@@ -2140,8 +2144,8 @@ function fpicker(mealId){
 function fcover(id, cls="ph"){ const f=FD[id]; const k=f.ms[0]; return FPH.has(id) ? `<img class="${cls}" src="img/${id}_1.jpg" alt="${f.n}" loading="lazy">` : art(k==="col"?"cup":k==="dop"?"cocktail":"plate",320,180,cls+id); }
 function openFood(id){
  const f=FD[id]; if(!f) return;
- const n = FPH.has(id) ? 5 : 0;
- const gal = n ? `<div class="gal"><div class="track" id="trk">${[1,2,3,4,5].map(i=>`<img src="img/${id}_${i}.jpg" alt="${f.n}, foto ${i}" ${i>1?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / 5</span></div>` : fcover(id,"ph");
+ const n = FPH.has(id) ? FNP[id]||5 : 0;
+ const gal = n ? `<div class="gal"><div class="track" id="trk">${Array.from({length:n},(_,k)=>k+1).map(i=>`<img src="img/${id}_${i}.jpg" alt="${f.n}, foto ${i}" ${i>1?'loading="lazy"':''}>`).join("")}</div><button class="gnav prev" aria-label="Foto precedente">‹</button><button class="gnav next" aria-label="Foto successiva">›</button><span class="gcount" id="gc">1 / ${n}</span></div>` : fcover(id,"ph");
  $("dlb").innerHTML = `${gal}<div class="dl"><h3 id="dlh">${f.n}</h3>${whoTop(id)}<p class="mini" style="font-size:16px">${f.ms.map(x=>MEALN[x]||"Spesa").join(" · ")} · ${f.z}</p>${topBox(id)}
  <div class="row tgo"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${fq(id)}">${ic("map")} Apri in Maps</a></div>
  ${vBtns(id)}<p>${f.s}</p>${f.w?`<p class="warn">${f.w}</p>`:""}${lookBox(id)}<p class="info">${isShop(id)?`Prezzi: ${f.pr.toLowerCase()}`:`${f.pr} a persona · ${f.sv}`}</p>${ltBox(id)}${nearBox(id)}${isShop(id)?"":stBtn(id)}
@@ -2324,7 +2328,7 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;save();lib();});
 $("tl").addEventListener("scroll",e=>{ const c=e.target; if(!c.classList||!c.classList.contains("car")) return; const w=c.firstElementChild?.offsetWidth||1; const i=Math.round(c.scrollLeft/(w+10)); const dots=c.closest("li")?.querySelector(".dots"); if(dots) [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i)); }, true);
 try{ if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
-function allAssets(){ const a=["./","index.html","lib/leaflet.js","lib/leaflet.css","manifest.json","icon-192.png","icon-512.png"]; Object.keys(P).forEach(id=>phs(id).forEach(n=>a.push(`img/${id}_${n}.jpg`))); FPH.forEach(id=>{ for(let i=1;i<=5;i++) a.push(`img/${id}_${i}.jpg`); }); Object.keys(DISH).forEach(k=>a.push(`img/d_${k}.jpg`)); return a; }
+function allAssets(){ const a=["./","index.html","lib/leaflet.js","lib/leaflet.css","manifest.json","icon-192.png","icon-512.png"]; Object.keys(P).forEach(id=>phs(id).forEach(n=>a.push(`img/${id}_${n}.jpg`))); FPH.forEach(id=>{ for(let i=1;i<=(FNP[id]||5);i++) a.push(`img/${id}_${i}.jpg`); }); Object.keys(DISH).forEach(k=>a.push(`img/d_${k}.jpg`)); return a; }
 $("dl").addEventListener("click", async ()=>{ const st2=$("dlst");
  if(!("caches" in window) || !/github\.io$/.test(location.hostname)){ st2.textContent="Funziona solo sulla pagina GitHub Pages, non qui dentro Claude."; return; }
  const list=allAssets(); let ok=0, ko=0; const c=await caches.open("edi-img");
