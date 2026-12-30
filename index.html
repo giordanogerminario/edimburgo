@@ -36,6 +36,7 @@ button{font-family:inherit;line-height:inherit;font-weight:inherit;cursor:pointe
 .dgr b{padding:8px 10px 0;font-size:17px;line-height:1.15}.dpv{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:4px 10px 10px}.dpv i{font-style:normal;font-size:14px;color:var(--mute)}
 .pep{color:light-dark(#a8262e,#f0a3a3);white-space:nowrap}
 .dst{position:absolute;right:6px;top:8px;padding:2px 8px;border:2px solid #a8262e;border-radius:4px;background:rgba(250,245,230,.92);color:#a8262e;font-size:14px;font-weight:800;transform:rotate(-6deg)}
+.dph{display:flex!important;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:light-dark(#e8f0ea,#1c2b24);color:light-dark(#2f5a3f,#a6dab2)}.dph.dbig{aspect-ratio:3/2}.dph .ic{width:56px!important;height:56px!important;stroke-width:1.5}
 .dbig{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
 .sayc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:270px;padding:22px 18px;border:0;border-radius:14px;background:#1e3a2b;color:#f4ecd6;text-align:center;touch-action:pan-y}
 .sayc.rev{background:#f4ecd6;color:#1c2a21;box-shadow:inset 0 0 0 2px #1e3a2b}
@@ -664,7 +665,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:
   <div class="games">
    <button data-game="pass"><span><svg class="ic" aria-hidden="true"><use href="#i-stamp"/></svg></span><b>Passaporto</b><i>Un timbro per ogni posto visitato</i><em id="gp"></em></button>
    <button data-game="bingo"><span><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><b>Bingo scozzese</b><i>Vince chi avvista prima una fila di quattro</i><em id="gb"></em></button>
-   <button data-game="dish"><span><svg class="ic" aria-hidden="true"><use href="#i-food"/></svg></span><b>Il menu del coraggio</b><i>Otto assaggi scozzesi, dal facile al temerario</i><em id="gd"></em></button>
+   <button data-game="dish"><span><svg class="ic" aria-hidden="true"><use href="#i-food"/></svg></span><b>Il menu del coraggio</b><i>Dodici assaggi scozzesi, dal facile al temerario</i><em id="gd"></em></button>
    <button data-game="say"><span><svg class="ic" aria-hidden="true"><use href="#i-talk"/></svg></span><b>Parla come loro</b><i>Parole da usare con uno scozzese vero</i><em id="gs"></em></button>
   </div>
 </section>
@@ -1744,7 +1745,7 @@ const BG = {vacca:[ic("cow"),"Mucca delle Highlands"],piper:[ic("music"),"Suonat
 const newBingo = () => { const k=Object.keys(BG); for(let i=k.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [k[i],k[j]]=[k[j],k[i]]; } return {o:k.slice(0,16),x:{}}; };
 const LINES = [...[0,1,2,3].map(i=>[0,1,2,3].map(j=>i*4+j)),...[0,1,2,3].map(i=>[0,1,2,3].map(j=>j*4+i)),[0,5,10,15],[3,6,9,12]];
 const bLines = () => LINES.filter(l=>l.every(i=>st.bingo.x[st.bingo.o[i]]));
-function games(){ const n=stIds().length, b=st.bingo?Object.keys(st.bingo.x).length:0; $("gp").textContent = n===1?"1 timbro":`${n} timbri`; $("gb").textContent = `${b} su 16`; $("gd").textContent = `${eatN()} su 8`; $("gs").textContent = `${saidN()} su ${SAY.length}`; }
+function games(){ const n=stIds().length, b=st.bingo?Object.keys(st.bingo.x).length:0; $("gp").textContent = n===1?"1 timbro":`${n} timbri`; $("gb").textContent = `${b} su 16`; $("gd").textContent = `${eatN()} su ${Object.keys(DISH).length}`; $("gs").textContent = `${saidN()} su ${SAY.length}`; }
 const openDlg = () => { const d=$("dlg"); if(!d.open){ try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } } };
 // Disegni a tratto dei timbri (48×40), usati sia in pagina sia nell'immagine da condividere.
 const SI = {
@@ -1817,11 +1818,20 @@ const DISH = {
  cranachan:["Cranachan",1,"Panna, lamponi, avena tostata, miele e whisky. In un bicchiere.",[],"Cercalo tra i dolci nei ristoranti scozzesi."],
  neeps:["Neeps and tatties",1,"Purè di rapa e di patate: il contorno classico dell'haggis.",[],"Di solito arriva nel piatto insieme all'haggis."],
  stovies:["Stovies",2,"Stufato di patate, cipolla e avanzi di carne.",[],"Chiedilo nei pub con cucina tradizionale."],
+ pie:["Scotch pie",2,"Tortino tondo ripieno di carne macinata e pepe, da mangiare con le mani.",[],"In panetteria o nei pub. The Piemaker ne ha di tanti gusti."],
+ lorne:["Lorne sausage",2,"Salsiccia quadrata, senza budello: fatta apposta per stare in un panino.",[],"A colazione, in un panino morbido o nel piatto completo."],
  cullen:["Cullen skink",2,"Zuppa cremosa di eglefino affumicato, patate e latte.",[],"Cercala tra gli antipasti nei pub e nei ristoranti scozzesi."],
  irnbru:["Irn-Bru",3,"La bibita arancione nazionale. Sa di gomma da masticare.",[],"In qualsiasi supermercato: mettetela nella spesa del 31."],
+ islay:["Whisky torbato",4,"Sa di fumo, mare e cerotto. Chi lo ama non torna più indietro.",["f_whiski"],"Al bancone chiedi un Islay e aggiungi un goccio d'acqua. Mai se guidi."],
  haggis:["Haggis",4,"Frattaglie di pecora, avena e spezie. Sembra un macinato pepato, ed è più buono di come suona.",["f_lastdrop","f_piemaker","f_oink","f_tattie"],""],
- black:["Black pudding",5,"Sanguinaccio a fette, di solito a colazione.",["f_larder"],"Fa parte della colazione scozzese completa."]
+ black:["Black pudding",5,"Sanguinaccio a fette, di solito a colazione.",["f_larder"],"Fa parte della colazione scozzese completa."],
+ mars:["Mars fritto",5,"Una barretta di cioccolato in pastella, tuffata nell'olio del fish and chips.",[],"Chiedilo nei fish and chips: qui si chiama deep-fried Mars bar. Uno in sei basta."]
 };
+// Latte: c = lo contiene, p = può contenerlo. Dove non c'è niente bisogna comunque chiedere.
+const DMK = {tablet:"c",cranachan:"c",cullen:"c",mars:"c",neeps:"p",stovies:"p",pie:"p"};
+const mkTag = k => DMK[k] ? `<span class="ltg ${DMK[k]==="c"?"l-x":"l-v"}">${DMK[k]==="c"?"Contiene latte":"Può avere latte"}</span>` : "";
+const DNOF = new Set(["pie","lorne","islay","mars"]); // piatti ancora senza foto: togliere l'id quando c'è img/d_<id>.jpg
+const dPic = (k,c) => DNOF.has(k) ? `<span class="dph ${c}">${ic(k==="islay"?"wine":"food")}</span>` : `<img${c?` class="${c}"`:""} src="img/d_${k}.jpg" alt="${c?DISH[k][0]:""}" loading="lazy" decoding="async">`;
 const SAY = [
  ["Aye","ài","Quando sei d'accordo","Sì.","Aye, nae bother!","Sì, nessun problema!"],
  ["Wee","uì","Davanti a quasi ogni parola","Piccolo.","A wee dram, please.","Un goccio di whisky, per favore."],
@@ -1833,17 +1843,22 @@ const SAY = [
  ["Haud yer wheesht","hod ier uìscht","Quando qualcuno non smette di parlare","Stai zitto. Solo tra amici.","Haud yer wheesht, pal!","Sta' zitto, amico!"],
  ["Slàinte mhath","slàngia và","Con il bicchiere in mano","Salute! In gaelico.","Slàinte mhath!","Si dice guardandosi negli occhi."],
  ["Ceilidh","chèili","Quando parte la musica","Festa con balli popolari, dove si balla anche senza saper ballare.","Fancy a ceilidh?","Ti va un ceilidh?"],
- ["First footing","fest fùting","Subito dopo mezzanotte, il 31","Il primo che entra in casa porta fortuna, meglio se con un regalo.","Who's first footing?","Chi entra per primo?"]
+ ["First footing","fest fùting","Subito dopo mezzanotte, il 31","Il primo che entra in casa porta fortuna, meglio se con un regalo.","Who's first footing?","Chi entra per primo?"],
+ ["Lang may yer lum reek","lang mei ier lam rìk","A Capodanno, con il bicchiere in mano","Che il tuo camino fumi a lungo: salute e fortuna per l'anno nuovo.","Lang may yer lum reek!","L'augurio perfetto per il 31."],
+ ["Scran","scran","Quando la pancia brontola","Cibo, qualcosa da mangiare.","Time for some scran!","È ora di mangiare!"],
+ ["Cannae","càne","Davanti al terzo haggis","Non posso, non riesco.","I cannae eat any more!","Non riesco a mangiare altro!"],
+ ["Peely-wally","pìli uòli","La mattina del 1° gennaio","Pallido, con l'aria malaticcia.","Ye look peely-wally!","Hai una faccia!"],
+ ["Gonnae no dae that","gòna no dei dat","Quando qualcuno ti ruba le patatine","Puoi non farlo? Cioè: smettila.","Gonnae no dae that, pal!","Smettila, amico!"]
 ];
 let sayI=0, sayF=false, dishBack=false;
 const pep = n => `<span class="pep" role="img" aria-label="coraggio ${n} su 5">${ic("pepper").repeat(n)}</span>`;
 const eatN = () => Object.keys(DISH).filter(k=>(st.eat||{})[k]).length, saidN = () => SAY.filter((_,i)=>(st.said||{})[i]).length;
 function dishes(){ dishBack=false; const n=eatN();
- $("dlb").innerHTML=`<div class="dl"><h3 id="dlh">Il menu del coraggio</h3><p class="bmsg">${n===8?ic("cup")+" Assaggiati tutti: siete scozzesi!":n+" di 8 assaggiati"}</p><p class="mini">Più peperoncini, più coraggio serve per ordinarlo.</p>
- <div class="dgr">${Object.entries(DISH).map(([k,d])=>{ const e=(st.eat||{})[k]; return `<button data-dish="${k}" class="${e?"on":""}"><span class="dim"><img src="img/d_${k}.jpg" alt="" loading="lazy" decoding="async">${e?`<span class="dst">Assaggiato</span>`:""}</span><b>${d[0]}</b><span class="dpv">${pep(d[1])}${e&&e.v?`<i>${e.v==="y"?"Lo riprendo":"Mai più"}</i>`:""}</span></button>`; }).join("")}</div>
- <p class="mini" style="margin-top:14px">Haggis e black pudding di solito contengono avena o orzo, il cranachan avena e whisky, il cullen skink pesce e latte. Per le allergie chiedete sempre.</p></div>`; openDlg(); }
+ $("dlb").innerHTML=`<div class="dl"><h3 id="dlh">Il menu del coraggio</h3><p class="bmsg">${n===Object.keys(DISH).length?ic("cup")+" Assaggiati tutti: siete scozzesi!":n+" di "+Object.keys(DISH).length+" assaggiati"}</p><p class="mini">Più peperoncini, più coraggio serve per ordinarlo.</p>
+ <div class="dgr">${Object.entries(DISH).map(([k,d])=>{ const e=(st.eat||{})[k]; return `<button data-dish="${k}" class="${e?"on":""}"><span class="dim">${dPic(k,"")}${e?`<span class="dst">Assaggiato</span>`:""}</span><b>${d[0]}</b><span class="dpv">${pep(d[1])}${e&&e.v?`<i>${e.v==="y"?"Lo riprendo":"Mai più"}</i>`:""}${mkTag(k)}</span></button>`; }).join("")}</div>
+ <p class="mini" style="margin-top:14px">Haggis e black pudding di solito contengono avena o orzo, il cranachan avena e whisky, il cullen skink pesce. Scotch pie, lorne sausage e Mars fritto hanno di solito glutine. Le ricette cambiano: anche senza segno del latte, chiedete sempre.</p></div>`; openDlg(); }
 function dish(k){ const [n,c,t,w,h]=DISH[k], e=(st.eat||{})[k]; dishBack=true;
- $("dlb").innerHTML=`<img class="dbig" src="img/d_${k}.jpg" alt="${n}"><div class="dl"><h3 id="dlh">${n}</h3><p>${pep(c)}</p><p>${t}</p>
+ $("dlb").innerHTML=`${dPic(k,"dbig")}<div class="dl"><h3 id="dlh">${n}</h3><p>${pep(c)} ${mkTag(k)}</p><p>${t}</p>
  <button class="stbtn" data-eat="${k}" aria-pressed="${!!e}">${e?ic("check")+" Assaggiato, "+dShort(e.d):ic("stamp")+" Assaggiato!"}</button>
  ${e?`<p class="mini" style="margin-top:14px">E quindi?</p><div class="vote" role="group" aria-label="Verdetto"><button data-vote="y" data-ev="y" aria-pressed="${e.v==="y"}">Lo riprendo</button><button data-vote="n" data-ev="n" aria-pressed="${e.v==="n"}">Mai più</button></div>`:""}
  <h4 class="sec">Dove provarlo</h4>${h?`<p style="margin-top:4px">${h}</p>`:""}${w.length?`<div class="row">${w.map(id=>`<button class="ghost" data-info="${id}">${FD[id].n}</button>`).join("")}</div>`:""}
@@ -2334,7 +2349,7 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;save();lib();});
 $("tl").addEventListener("scroll",e=>{ const c=e.target; if(!c.classList||!c.classList.contains("car")) return; const w=c.firstElementChild?.offsetWidth||1; const i=Math.round(c.scrollLeft/(w+10)); const dots=c.closest("li")?.querySelector(".dots"); if(dots) [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i)); }, true);
 try{ if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
-function allAssets(){ const a=["./","index.html","lib/leaflet.js","lib/leaflet.css","manifest.json","icon-192.png","icon-512.png"]; Object.keys(P).forEach(id=>phs(id).forEach(n=>a.push(`img/${id}_${n}.jpg`))); FPH.forEach(id=>{ for(let i=1;i<=(FNP[id]||5);i++) a.push(`img/${id}_${i}.jpg`); }); Object.keys(DISH).forEach(k=>a.push(`img/d_${k}.jpg`)); return a; }
+function allAssets(){ const a=["./","index.html","lib/leaflet.js","lib/leaflet.css","manifest.json","icon-192.png","icon-512.png"]; Object.keys(P).forEach(id=>phs(id).forEach(n=>a.push(`img/${id}_${n}.jpg`))); FPH.forEach(id=>{ for(let i=1;i<=(FNP[id]||5);i++) a.push(`img/${id}_${i}.jpg`); }); Object.keys(DISH).filter(k=>!DNOF.has(k)).forEach(k=>a.push(`img/d_${k}.jpg`)); return a; }
 $("dl").addEventListener("click", async ()=>{ const st2=$("dlst");
  if(!("caches" in window) || !/github\.io$/.test(location.hostname)){ st2.textContent="Funziona solo sulla pagina GitHub Pages, non qui dentro Claude."; return; }
  const list=allAssets(); let ok=0, ko=0; const c=await caches.open("edi-img");
