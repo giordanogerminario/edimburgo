@@ -353,6 +353,10 @@ body.mapv footer,body.mapv.isoff::after{display:none}body.mapv{overflow:hidden}
 .mplg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;font-size:16px}.mplg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
 .mpw{width:100%;justify-content:center;margin-top:16px;min-height:50px}
 @media(max-width:379px){.vb{font-size:13px}.mpf button{padding:0 7px}}
+.gdb{margin-top:12px;width:100%;justify-content:center}@media(min-width:861px){.gdb{width:auto}}
+.gdl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.gdl li{display:flex;gap:12px;font-size:17px;line-height:1.3}.gdl b{display:block;font-size:18px;color:var(--thistle)}.gdl .ic{width:26px!important;height:26px!important;margin-top:1px;color:light-dark(#2f5a3f,#a6dab2)}
+.gdo{margin-top:16px;padding:12px 14px;border:2px solid #c99a2e;border-radius:8px;background:light-dark(#fbf3dc,#2a2312);font-size:16px;line-height:1.35}.gdo b{display:block;font-size:17px}.gdo .edu{padding:0}
+.gdk{width:100%;justify-content:center;min-height:50px;margin-top:14px;font-size:18px}
 .gmwarn{background:#a8262e;color:#fff;padding:10px 16px;font-weight:700}</style>
 </head>
 <body>
@@ -628,6 +632,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:
 
 <section class="wrap lib info" data-view="info">
   <h2>Info utili</h2>
+  <button class="ghost gdb" data-gd="open"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>&nbsp; Come si usa il sito</button>
   <div class="igrid">
    <div class="ibox"><h3>Casa</h3><p><b>Milligan Road, EH16 4ZD</b><br>Zona The Wisp, circa 8 km dal centro.</p><p>Check-in <b>31/12 dalle 16:00</b> · check-out <b>5/1 entro le 11:00</b>. Chiavi in cassaforte: il codice lo manda l'host.</p><div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Milligan%20Road%2C%20EH16%204ZD%2C%20Edinburgh&travelmode=transit">Portami a casa</a><a class="ghost" href="tel:+441316776626">Chiama l'host</a></div><p class="mini">Host: +44 131 677 6626, oppure messaggio da Booking.</p></div>
    <div class="ibox emerg"><h3>Emergenze</h3><p><a href="tel:999"><b>999</b></a> (o 112): ambulanza, polizia, vigili del fuoco.<br><a href="tel:111"><b>111</b></a>: NHS, problemi di salute non urgenti.</p><p>Consolato Generale d'Italia: 32 Melville Street, Edimburgo.</p></div>
@@ -2523,10 +2528,19 @@ document.addEventListener("click",e=>{
  if(b=c("[data-eold]")){ putTxt(st.oldtxt,b); return; }
 },true);
 
+// Guida breve: si apre da sola la prima volta su ogni telefono, poi resta in Info
+function guida(){ const v=(i,t,x)=>`<li>${ic(i)}<span><b>${t}</b>${x}</span></li>`;
+ $("dlb").innerHTML=`<div class="dl"><h3 id="dlh">Come si usa</h3><ul class="gdl">${v("cal","Itinerario","Scegli il giorno e tocca una tappa per orari, foto e indicazioni.")}${v("compass","Esplora","Tutti i posti. Segna «Da fare», «Se c'è tempo» o «Saltiamo».")}${v("map","Mappa","Cosa c'è vicino a te. Posizione sbagliata? Tocca «Cambia».")}${v("info","Info","Casa, bus, prenotazioni, emergenze e valigia.")}${v("play","Giochi","Bingo, passaporto e parole scozzesi.")}</ul>${CORTE?"":`<div class="gdo"><b>Prima di partire, col wifi</b>Scarica tutto, così funziona anche senza internet. <button class="edu" data-gd="off">Vai a scaricare</button></div>`}<button class="btn gdk" data-gd="ok">Ho capito</button><p class="mini">La ritrovi in Info.</p></div>`;
+ openDlg(); $("dlg").scrollTop=0; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-gd]"); if(!b) return; const k=b.dataset.gd; if(k==="open"){ guida(); return; } $("dlg").close();
+ if(k==="off"){ goView("info"); save(); view(); $("offl").scrollIntoView({block:"center"}); } });
+const guida1=()=>{ try{ if(localStorage.getItem("edi_guida")) return; localStorage.setItem("edi_guida","1"); }catch(x){ return; } if(!$("dlg").open) guida(); };
+
 const h = window.claude?.hot;
 h?.snapshot?.(()=>st);
 const start = d => { if (d && d.day) st = Object.assign(st,d); st.pick = st.pick||{}; st.extra = st.extra||{}; planCheck(); applyEd(); const tk=todayKey(); if(tk){ st.day=tk; st.view="itinerario"; TK=tk; } const h=location.hash.slice(1); if(!VIEWS.includes(st.view)) st.view="itinerario"; goView(h); draw(); chipSee(); };
 h?.ready ? h.ready(start) : start(h?.data ?? {});
+setTimeout(guida1,400);
 }
 </script>
 </body>
