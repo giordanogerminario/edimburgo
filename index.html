@@ -1232,16 +1232,16 @@ const Dy = [
   legs:[["Auto Molfetta–Ciampino","car",4.75,"≈ 4 h 45 con sosta"],["Parcheggio e controlli","wait",3.9,"≈ 3 h 55"],["Volo","fly",3.2,"≈ 3 h 10"],["Arrivo e trasferimento","wait",1.4,"≈ 1 h 25"]],
   tips:["Gli orari di guida sono stime: con nebbia o traffico partite prima.","Biglietti Street Party presi: 6 in un unico ordine, East Gate.","Internet nella zona della festa può non funzionare: decidete prima un punto d'incontro (vedi la guida alla notte di Capodanno)."]},
  {k:"1",chip:"Ven 1",sub:"Dean Village",t:"1° gennaio, Dean Village e Calton",
-  d:"Giornata lenta dopo la festa, tra il villaggio sul fiume e il tramonto da Calton Hill. Musei e gallerie aprono solo alle 12.",
-  tl:[["11:15","Partenza da casa","Bus 14 fino al centro, poi un altro bus o 15 minuti a piedi fino al West End.",""],
-      ["12:00","dean","Giù da Bells Brae, Well Court e passeggiata sul fiume.","1 ora","",1],
-      {slot:"1a",from:"13:00",to:"13:45",c:["circus","modern","ross"],note:"Vicino a Dean Village"},
-      {meal:"m1p",k:"pra",from:"13:45",to:"14:45",note:"Vicino a Stockbridge. Il 1° gennaio molti locali aprono tardi"},
-      {slot:"1b",from:"14:45",to:"15:25",c:["natgallery","ross","scott","portrait"],note:"Lungo Princes Street"},
-      ["15:30","calton","Il tramonto è verso le 15:50: restate per le luci della città.","45 min","",1],
+  d:"Si esce alle 12:45: Dean Village con la luce, taxi e tramonto da Calton Hill. Poi al caldo e cena alle 19.",
+  tl:[["12:45","Partenza da casa","Bus 14 fino al centro: oggi passa meno spesso, controllate l'app Bus & Tram. Se non arriva entro 10–15 minuti, prendete un taxi.",""],
+      ["13:30","Arrivo in centro","Qualcosa da mangiare al volo, poi verso Dean Village. Se alle 14:00 siete ancora in centro o già stanchi, saltate Dean Village e andate con calma a Calton Hill.",""],
+      ["14:00","dean","Giù da Bells Brae, Well Court e passeggiata sul fiume.","35 min","",1],
+      ["14:40","Taxi per Calton Hill","Due taxi, siete in sei. A piedi sarebbero 35–40 minuti.",""],
+      ["15:10","calton","Il tramonto è verso le 15:50. Attenzione al ghiaccio e al vento in cima.","50 min","",1],
+      ["16:15","Pausa al caldo","Un caffè o una cioccolata in centro.",""],
       {slot:"1c",from:"17:00",to:"18:30",c:["whisky","marykings"],note:"Col buio, al coperto: la Camera Obscura è prenotata il 2"},
-      {meal:"m1c",k:"cen",from:"19:30",to:"21:00",note:"In centro: anche il 1° gennaio i locali aperti si riempiono"}],
-  tips:["Se piove o siete stanchi: al posto di Dean Village e Calton Hill andate al National Museum (dalle 12 alle 17) e alla National Gallery, gratuiti e al coperto.","Il 1° e il 2 gennaio molti musei comunali e lo Scott Monument sono chiusi. Il 2 è dedicato al castello e alla Old Town, la gita è il 3.","In città c'è First Footin', musica dal vivo gratuita in vari locali."]},
+      {meal:"m1c",k:"cen",from:"19:00",to:"20:30",note:"In centro: prenotate subito, oggi i locali aperti si riempiono"}],
+  tips:["Stanotte i bus notturni non ci sono: controllate l'ultima corsa del 14 prima di cena.","Se oggi saltate Dean Village, recuperatelo lunedì mattina al posto di Canongate o Arthur's Seat, uscendo un po' prima.","Se piove o siete stanchi: al posto di Dean Village e Calton Hill andate al National Museum (dalle 12 alle 17) e alla National Gallery, gratuiti e al coperto.","Il 1° e il 2 gennaio molti musei comunali e lo Scott Monument sono chiusi. Il 2 è dedicato al castello e alla Old Town, la gita è il 3.","In città c'è First Footin', musica dal vivo gratuita in vari locali."]},
  {k:"3",chip:"Dom 3",sub:"Gita Highlands",t:"3 gennaio, Gita nelle Highlands",
   d:"Prenotata: Glenfinnan, Glencoe e Highlands con guida in italiano, 12 ore in pullman. Ritrovo alle 8:00 al 190 High Street, partenza alle 8:15.",
   tl:[["07:15","Partenza da casa","Domenica, orario festivo: controllate la prima corsa del 14 nell'app Bus & Tram. Se è troppo tardi, prenotate un taxi."],["08:00","meet","<b>Prenotato</b>: Glenfinnan, Glencoe e Highlands, guida in italiano (Scozia Tour), già pagata. Ritrovo alle 8:00 al 190 High Street, in cima all'Old Fishmarket Close; nel programma del tour è indicato come Loch Ness Discovery Centre. Partenza alle 8:15. Un solo codice per tutti e sei: ce l'ha Giordano.","","",1],["~09:45","kilmahog","Prima sosta, 30 minuti: colazione e mucche delle Highlands."],["~12:00","glencoe","15 minuti, sosta per le foto."],["~13:00","fortwilliam","Un'ora libera: è il momento giusto per il pranzo."],["~14:35","glenfinnan","Un'ora. Andate subito al punto panoramico, finché c'è luce."],["~15:50","neptune","15 minuti, al tramonto."],["~18:05","pitlochry","20 minuti, già col buio."],["~20:05","Rientro a George Street","Il tour finisce qui, non al punto di partenza. Circa 12 ore in tutto."],{meal:"m2c",k:"cen",from:"20:30",to:"21:30",note:"Vicino all'arrivo, qualcosa di veloce"}],
@@ -1725,7 +1725,9 @@ const planHash = () => { const t=JSON.stringify(BASE.map(d=>[d.k,(d.opt?Object.v
 const PLAN0 = "132isgi"; // versione di partenza (24/12/2026), per chi non ha ancora una versione salvata
 const PLANOK = ["ev8acl","jo4j9g"]; // jo4j9g: 30/12, aggiunti solo gli orari indicativi delle soste della gita del 3
 // // versione del 27/12 mattina: cambiano solo gli orari di cena e dopocena del 2, le scelte sui telefoni restano
-function planCheck(){ const h=planHash(); if((st.plan||PLAN0)!==h&&!PLANOK.includes(st.plan)){ if(Object.keys(st.pick).length||Object.keys(st.extra).length||st.edtxt){ if(st.edtxt) st.oldtxt=st.edtxt; st.pick={}; st.extra={}; ["ed","fz","edtxt","sent","hid"].forEach(k=>delete st[k]); st.planmsg=1; } } st.plan=h; save(); $("planup").hidden=!st.planmsg; $("edold").hidden=!st.oldtxt; }
+const PLANPREV = "pe0f7m"; // 1/1: cambia solo il programma del 1° gennaio, quindi si azzerano solo le scelte di quel giorno
+function planDay1(){ Object.keys(st.pick).forEach(k=>{ if(["1a","1b","m1p"].includes(k)||k.startsWith("fx:1:")) delete st.pick[k]; }); if(st.ed){ delete st.ed["1"]; if(!Object.values(st.ed).some(e=>(e.add||[]).length||Object.keys(e.m||{}).length)){ Object.entries(st.fz||{}).forEach(([k,v])=>{ if(st.pick[k]===v) delete st.pick[k]; }); ["ed","fz","edtxt","sent","hid"].forEach(k=>delete st[k]); } } }
+function planCheck(){ const h=planHash(); if(st.plan===PLANPREV&&h!==PLANPREV){ planDay1(); st.plan=h; } if((st.plan||PLAN0)!==h&&!PLANOK.includes(st.plan)){ if(Object.keys(st.pick).length||Object.keys(st.extra).length||st.edtxt){ if(st.edtxt) st.oldtxt=st.edtxt; st.pick={}; st.extra={}; ["ed","fz","edtxt","sent","hid"].forEach(k=>delete st[k]); st.planmsg=1; } } st.plan=h; save(); $("planup").hidden=!st.planmsg; $("edold").hidden=!st.oldtxt; }
 $("planok").addEventListener("click",()=>{ delete st.planmsg; delete st.oldtxt; save(); $("planup").hidden=true; });
 
 // Passaporto e bingo: salvati su questo telefono (st.stamp, st.bingo).
